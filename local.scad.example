@@ -1,0 +1,3 @@
+// Copy to local.scad (git-ignored) and override any constant from core/standard.scad.
+// Assignments here win because standard.scad includes this file last.
+// FIT_CLEARANCE = 0.25;   // loosen OpenLOCK slots if clips are too tight

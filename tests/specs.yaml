@@ -1,0 +1,30 @@
+# Geometry specs for every catalogue part.
+# Expressions are evaluated with the constants parsed from core/*.scad.
+#
+#   footprint:   expected [x, y] bounding-box size (mm)
+#   height:      expected z bounding-box size (mm)
+#   slots:       number of OpenLOCK ports the part must echo
+#   bridges_z:   z heights of declared bridges, excluded from the overhang test
+#   max_volume_cm3: optional upper bound (print-time proxy)
+
+floor_2x2:
+  footprint: ["2*GRID", "2*GRID"]
+  height: "FLOOR_H + BORDER_H"
+  slots: 8
+  slot_edges: {x: [0, "2*GRID"], y: [0, "2*GRID"]}
+  bridges_z: ["SLOT_ROOF_Z", "SLOT_ROOF_Z + SLOT_RELIEF"]
+
+wall_straight_2:
+  footprint: ["2*GRID", "WALL_T"]
+  height: "WALL_H_TALL"
+  slots: 2
+  slot_edges: {y: [0]}
+  bridges_z: ["SLOT_ROOF_Z", "SLOT_ROOF_Z + SLOT_RELIEF"]
+
+fit_test:
+  footprint: ["GRID", "GRID + FIT_TEST_GAP + WALL_T"]
+  height: "FIT_TEST_WALL_H"
+  slots: 3
+  slot_edges: {y: [0, "GRID", "GRID + FIT_TEST_GAP"]}
+  bridges_z: ["SLOT_ROOF_Z", "SLOT_ROOF_Z + SLOT_RELIEF"]
+  max_volume_cm3: 12
