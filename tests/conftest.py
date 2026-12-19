@@ -32,7 +32,7 @@ def load_constants():
         except Exception:  # non-numeric constants are not needed by tests
             pass
     env["WALK_H"] = lambda h: h + env["TILE_T"]
-    env["FACADE_H"] = lambda h: env["WALK_H"](h) + env["FACADE_LIP"]
+    env["FACADE_H"] = lambda h: env["WALK_H"](h)
     return env
 
 

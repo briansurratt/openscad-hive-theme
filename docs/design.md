@@ -33,7 +33,7 @@ The structure follows the supplied reference system as a pattern, not as a compa
 | 6" module, plus 3" half-length pieces | 27 |
 | Walkway tile 14mm thick | 28 |
 | Push-fit clip slots, as in the reference | 29 |
-| Parapet built into the facade, 2mm above the walkway surface | 30, 31 |
+| Parapet built into the facade, flush with the walkway surface (no lip in the primitive) | 30, 90 |
 | Facade body at least 15mm thick; each sub-pattern adds relief on top | 32 |
 
 ## 3. Assembly
@@ -74,8 +74,7 @@ Every system dimension comes from `core/standard.scad`.
 | `SUPPORT_H_LOW` | 1 × `GRID` = 25.4 | 24 |
 | `TILE_T` | 14 | 28 |
 | `WALK_H(h)` | `h + TILE_T` → 90.2 / 39.4 | 24, 28 |
-| `FACADE_LIP` | 2 | 31 |
-| `FACADE_H(h)` | `WALK_H(h) + FACADE_LIP` → 92.2 / 41.4 | 31 |
+| `FACADE_H(h)` | `WALK_H(h)` → 90.2 / 39.4 | 90 |
 | `FACADE_BODY` | 15 (minimum) | 32 |
 | `FRAME_T` | 12.7 default, parameter (reference uses 12.66) | 35 |
 | `SLOT_MOUTH_W` | 14.0 | reference, 29 |
@@ -126,7 +125,7 @@ Naming: `facade_{tall|low}_{full|half}_{pattern}`.
 
 - **Back:** flat, with slot rows that line up with the support's slots, so a clip bridges the two.
 - **Ends:** slots turned on edge, for facade-to-facade joins (decision 15).
-- **Height:** `FACADE_H(h)`, so the top stands 2mm proud of the walkway as a lip.
+- **Height:** `FACADE_H(h)`, flush with the walkway. The primitive has no lip; a sub-pattern that wants to stand proud of the walkway adds that height itself (decision 90).
 - **Body:** at least 15mm thick, with relief added by the sub-pattern.
 
 Sub-patterns come from the kit sheet. Each one sets its own extra depth (decision 32).
@@ -197,7 +196,7 @@ New tests:
 | Test | Checks |
 |---|---|
 | Assembly alignment | In a shared frame, every facade back slot coincides with a support front slot, and every tile peg hole with a support peg |
-| Heights | Facade top = support + `TILE_T` + `FACADE_LIP`, for both heights |
+| Heights | Facade top = support + `TILE_T` (flush with the walkway), for both heights |
 | Mixed runs | Slots on full and half pieces fall on the 3" pitch, including facades staggered 3" across a support joint (decision 40) |
 | Clip fit | Clip dimensions = slot − clearance on every side |
 | Slot material | At least `MIN_FEATURE` of plastic around every slot, including on-edge end slots in a 15mm body |

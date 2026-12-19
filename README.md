@@ -16,9 +16,9 @@ Parametric OpenSCAD terrain for **exterior** 28–32mm tabletop play, in the sty
 | `support_tall_full` | 152.4 × 152.4 × 80.2 | 296 cm³ | 3" open frame, 45° braces, 4 corner pegs, 16 slots (2 rows × 2 per side) |
 | `tile_full` | 152.4 × 14 × 152.4 | 315 cm³ | Printed on edge; octagon-and-dot paving at 0.5" (12 × 12), 8 edge slots, 4 peg holes |
 | `tile_half` | 76.2 × 14 × 152.4 | 156 cm³ | Printed on edge; octagon-and-dot paving (6 × 12), 6 edge slots, 4 peg holes |
-| `facade_tall_full_plain` | 152.4 × 15 × 92.2 | 207 cm³ | Printed upright; 4 back slots that match the support, 4 on-edge end slots |
+| `facade_tall_full_plain` | 152.4 × 15 × 90.2 | 207 cm³ | Printed upright; 4 back slots that match the support, 4 on-edge end slots |
 
-Stacked heights: support 76.2, plus a 14mm tile, gives a walkway at 90.2mm. The facade top sits 2mm above that, at 92.2mm.
+Stacked heights: support 76.2, plus a 14mm tile, gives a walkway at 90.2mm. The facade top is flush with the walkway, also at 90.2mm (decision 90).
 
 ## Walkway paving
 
