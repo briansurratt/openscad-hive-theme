@@ -66,6 +66,7 @@ Goal: a parametric OpenSCAD component system, printable on FDM in PLA, for recre
 | 51 | 2026-12-19 | Octagon paving release | Merged `explore/octagon-paving` into `master` and adopted it: `tile_full` and `tile_half` use 0.5" octagon-and-dot paving edge to edge; slab paving, `PAVE_*` constants and exploration variants removed; groove width and depth are independent parameters (width ≥ 2 × depth enforced by an OpenSCAD assert and a test); new `tests/test_paving.py`; preview tool `tools/preview_tile.scad`. |
 | 52 | 2026-12-19 | Stacking supports next to a tiled support | New part: a **riser** with the support's footprint, stacked on a support in place of a walkway tile, with the same peg-and-socket as the tile. The second-layer support sits on the riser. Supports also get **sockets in their bottom** so they can sit on a riser's pegs. |
 | 53 | 2026-12-19 | Riser height | **Parameter `RISER_H`, default 14.25mm**: 0.25 above `TILE_T`, for a little wiggle room in vertical alignment. |
+| 54 | 2026-12-19 | Riser shape | **Open frame ring**: `FRAME_T` (12.7) wide square ring, open in the middle, like the support's frame. Pegs on top and sockets underneath at the corner peg positions. |
 
 All design v2 open questions (P1–P7) resolved as of 2026-12-19.
 
