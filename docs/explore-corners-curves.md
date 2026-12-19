@@ -1,6 +1,6 @@
 # Exploration: corners and curves
 
-Status: **exploring** (Q1 and Q1b decided, decisions 62–63), no production code (decision 61). Date: 2026-12-19.
+Status: **exploring** (Q1, Q1b and Q2 decided, decisions 62–64), no production code (decision 61). Date: 2026-12-19.
 Milestones: v0.4 (R4 corners, issues #21, #22) and v0.5 (R5 curves, #23–#25).
 Sketches: `docs/images/explore-corners-curves/`, made by `tools/sketch_corners_curves.py` (plan views, to scale, plain facade depth D = 15mm).
 
@@ -78,7 +78,10 @@ The problem is only the facade depth D (15mm plus relief) standing outside the s
 
 If O4 is wanted, full 6" legs look better than 3" legs on every count except part size.
 
-### 3.4 The plain end zone (proposed rule for v0.3)
+### 3.4 The plain end zone (decided per sub-pattern, decision 64)
+
+**Decision 64:** handled per sub-pattern in v0.3, with one hard rule: a facade's joint edges are never thinner than the 15mm body. The analysis below is kept as input for each sub-pattern.
+ (proposed rule for v0.3)
 
 Every corner option assumes facade ends are the plain 15mm body. If a sub-pattern's relief runs right to the end, then a corner post has to grow to the deepest relief, and an inside corner (below) clashes with relief.
 
@@ -180,7 +183,7 @@ Nothing measured in v0.1 needs to change. Before v0.2's low facades, the end-slo
 ```mermaid
 flowchart TD
     Q1[Q1 Outside corner approach<br/>decided: O1 post, O4b for feature corners] --> Q1b[Q1b Low facade end-slot inset<br/>decided: two slots, about 10mm]
-    Q1b --> Q2[Q2 Plain end zone on facades<br/>rec: yes, length ≥ D]
+    Q1b --> Q2[Q2 Plain end zone on facades<br/>decided: per sub-pattern, ends never under 15mm]
     Q2 --> Q3[Q3 Inside corner approach<br/>rec: I1 shortened facade]
     Q3 --> Q4[Q4 Which curve family first<br/>rec: C1 round corner]
     Q4 --> Q5[Q5 Printer bed size<br/>sets the segment angle]
