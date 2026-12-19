@@ -171,6 +171,8 @@ Brian asked for two more curves: a corner rounded at 3" radius, and a 180° arc 
 
 **Decision 75:** both go in v0.5, before the 6" round corner (issues #37, #38).
 
+**Decision 77: straight ends before the curve.** Each arc facade runs straight for **12.5mm** at both ends before it starts to curve, so the on-edge end slot (10.43 deep) sits entirely in a straight section and the neighbouring facade's clip goes in square. The support follows: a 3" × 3" square whose outer corner is rounded at r = 76.2 − 12.5 = **63.7mm**, with 12.5mm flats where the facade tails sit. It still fills a 3" × 3" footprint, so neighbouring half facades stay standard. (The sketches show this; the tables below say "quarter disc" for the 3" rounded square.)
+
 With the quarter disc as the building block, **the 180° cap is exactly 2× the 90° corner**: two quarter discs share a centre and make a semicircle, and two arc facades join end to end with the standard on-edge end slots.
 
 | Part | C4 round corner | C5 end cap |
@@ -184,7 +186,8 @@ New parts: the 3" quarter-disc support and tile, a **3" × 3" square support and
 
 **Challenges at 3" radius:**
 
-- **Clip on a tight arc:** across a 14mm slot mouth an r = 76.2 arc bows 0.32mm (four times C1's). Probably fine, but worth a print coupon. Fallback: a flat 14mm land at each arc slot on the support and the facade back.
+- **Clip on a tight arc (the 45° slot):** across a 14mm slot mouth an r = 63.7 arc bows about 0.38mm. Probably fine, but worth a print coupon. Fallback: shave a matching flat patch (about 16mm wide) into the support's curve and the facade's back at that slot, so the standard clip seats flush. No custom clip either way.
+- **End slots:** no longer a concern, thanks to the 12.5mm straight tails (decision 77).
 - **Pegs on the quarter disc:** at its square corner (the arc centre) and at the two arc ends, 6.6mm in from the faces, as usual. There's no peg in the middle of the arc.
 - **Frame:** a flat 45° brace can't follow a curve. The arc becomes a solid curved wall section, or curved top and bottom rings with a post at the 45° slot. The 3" square is small enough for a plain ring frame.
 - **Facade relief on a tight convex curve:** flutes and ribs spread apart towards the front. That's a per-sub-pattern detail (decision 64).
