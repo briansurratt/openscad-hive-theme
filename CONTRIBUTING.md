@@ -4,7 +4,7 @@ Work is planned as GitHub issues under one milestone per release (v0.*n* = desig
 
 ## Working on an issue: images are required
 
-These rules apply to everyone who works an issue, people and agents alike (decision 59).
+These rules apply to everyone who works an issue, people and agents alike (decision 60).
 
 1. **Before you start**, if the issue changes an existing component or sub-component, render the component as it exists now and attach the image to the issue.
 2. **When you finish**, if the issue produces a new component or changes one, render the result and attach it to the issue.
