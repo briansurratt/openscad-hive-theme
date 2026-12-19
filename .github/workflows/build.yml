@@ -13,7 +13,7 @@ jobs:
       - name: Install OpenSCAD (headless)
         run: |
           sudo apt-get update
-          sudo apt-get install -y openscad
+          sudo apt-get install -y openscad xvfb
           openscad --version
 
       - uses: actions/setup-python@v5
@@ -28,6 +28,22 @@ jobs:
 
       - name: Geometry tests
         run: python -m pytest -v tests
+
+      - name: Render previews
+        if: always()
+        run: |
+          mkdir -p out/previews
+          for e in 0 25; do
+            xvfb-run -a openscad -o out/previews/stack_explode$e.png --imgsize=1600,1200 \
+              --viewall --autocenter --camera=0,0,0,62,0,325,0 -D explode=$e tools/preview_stack.scad
+          done
+
+      - name: Upload previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: previews-${{ github.sha }}
+          path: out/previews/*.png
 
       - name: Upload STLs
         if: always()

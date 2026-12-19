@@ -72,6 +72,9 @@ module support(L, H) {
                 slot_at([L, s, z], [0, 1, 0], [-1, 0, 0], [0, 0, 1]);         // right
             }
         }
+        // bottom sockets: stand on a riser's pegs (decision 52)
+        for (x = [PEG_INSET, L - PEG_INSET], y = [PEG_INSET, D - PEG_INSET])
+            peg_socket([x, y, 0]);
     }
     for (x = [PEG_INSET, L - PEG_INSET], y = [PEG_INSET, D - PEG_INSET])
         peg([x, y, H]);

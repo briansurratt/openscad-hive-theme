@@ -7,12 +7,13 @@ include <core/standard.scad>
 use <core/clip.scad>
 use <parts/supports/support.scad>
 use <parts/tiles/tile.scad>
+use <parts/risers/riser.scad>
 use <parts/facades/facade.scad>
 use <parts/test/fit_test.scad>
 
-part = "support_tall_full"; // [clip, fit_test, support_tall_full, tile_full, tile_half, facade_tall_full_plain]
+part = "support_tall_full"; // [clip, fit_test, support_tall_full, tile_full, tile_half, facade_tall_full_plain, riser_full]
 
-PARTS = ["clip", "fit_test", "support_tall_full", "tile_full", "tile_half", "facade_tall_full_plain"];
+PARTS = ["clip", "fit_test", "support_tall_full", "tile_full", "tile_half", "facade_tall_full_plain", "riser_full"];
 
 ID = [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]];
 // Tile: stand on its use y = 0 edge, paving facing -Y in print (decision 38).
@@ -33,6 +34,7 @@ module render_part(name) {
         else if (name == "tile_full") tile_full();
         else if (name == "tile_half") tile_half();
         else if (name == "facade_tall_full_plain") facade_tall_full_plain();
+        else if (name == "riser_full") riser_full();
         else assert(false, str("unknown part: ", name, " (known: ", PARTS, ")"));
     }
 }
