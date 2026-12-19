@@ -1,6 +1,6 @@
 # Exploration: corners and curves
 
-Status: **exploring** (Q1 decided, decision 62), no production code (decision 61). Date: 2026-12-19.
+Status: **exploring** (Q1 and Q1b decided, decisions 62–63), no production code (decision 61). Date: 2026-12-19.
 Milestones: v0.4 (R4 corners, issues #21, #22) and v0.5 (R5 curves, #23–#25).
 Sketches: `docs/images/explore-corners-curves/`, made by `tools/sketch_corners_curves.py` (plan views, to scale, plain facade depth D = 15mm).
 
@@ -63,7 +63,7 @@ The problem is only the facade depth D (15mm plus relief) standing outside the s
 - **Finding: the end slots cross.** Both facades put their end slots at the same heights, 7.5mm from the back. Inside a 15mm post the two pockets meet in the middle (red square). This doesn't depend on the post size: both pockets lie within 10.43mm of the corner, so a bigger post doesn't help.
 - **Fix: one clip per facade, at alternating heights.** Face A takes the facade's bottom end slot, face B takes the top one. Each facade still has its full set of clips into the support, plus one into the post, and the post holds by two clips in two planes, as Brian expected. No change to the facades or to v0.1.
 - **No left and right hands:** every outside corner is the same geometry turned, so one post per height fits all four corners of a square rampart.
-- **Low height finding:** at 41.4mm, the 0.75" end-slot inset puts the two 14mm-tall end slots 3.3mm apart, so they merge into one pocket. The low facade (issue #10, v0.2) needs its own inset; about 10mm gives two separate slots (3mm below, 7mm between, 3.4mm above). The sketch uses 10mm. This is the one measurement this exploration says to change, and it is a v0.2 part, not v0.1.
+- **Low height finding:** at 41.4mm, the 0.75" end-slot inset puts the two 14mm-tall end slots 3.3mm apart, so they merge into one pocket. The low facade (issue #10, v0.2) needs its own inset; about 10mm gives two separate slots (3mm below, 7mm between, 3.4mm above). **Decided (decision 63): two slots, about 10mm inset.** This is the one measurement this exploration says to change, and it is a v0.2 part, not v0.1.
 
 #### L-shaped facade (O4), for feature corners
 
@@ -179,7 +179,7 @@ Nothing measured in v0.1 needs to change. Before v0.2's low facades, the end-slo
 
 ```mermaid
 flowchart TD
-    Q1[Q1 Outside corner approach<br/>decided: O1 post, O4b for feature corners] --> Q1b[Q1b Low facade end-slot inset<br/>rec: about 10mm, two slots]
+    Q1[Q1 Outside corner approach<br/>decided: O1 post, O4b for feature corners] --> Q1b[Q1b Low facade end-slot inset<br/>decided: two slots, about 10mm]
     Q1b --> Q2[Q2 Plain end zone on facades<br/>rec: yes, length ≥ D]
     Q2 --> Q3[Q3 Inside corner approach<br/>rec: I1 shortened facade]
     Q3 --> Q4[Q4 Which curve family first<br/>rec: C1 round corner]
