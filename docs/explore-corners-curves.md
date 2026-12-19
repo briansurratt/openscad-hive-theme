@@ -76,7 +76,17 @@ The problem is only the facade depth D (15mm plus relief) standing outside the s
 - **Size:** about 167 × 167mm in plan and 92mm tall, printed upright. That fits a 250mm-class bed.
 - **Cost:** one L per sub-pattern and height, so keep it for sub-patterns where a wrapped corner matters (a buttressed tower corner, for example).
 
-If O4 is wanted, full 6" legs look better than 3" legs on every count except part size.
+**Decision 67:** make the outside L in both versions, full 6" legs and 3" legs, the same as the inside L (decision 66).
+
+#### Corner parts summary
+
+| Part | Per | Legs | Clips into the support |
+|---|---|---|---|
+| Corner post | height | n/a | none; one end clip from each facade |
+| Outside L | sub-pattern and height | 6" or 3" | 2 columns per leg (6"), 1 column (3") |
+| Inside L | sub-pattern and height | 6" or 3" | 2 columns per leg (6"), 1 column (3") |
+
+No corner supports. 3" legs are followed by half facades.
 
 ### 3.4 The plain end zone (decided per sub-pattern, decision 64)
 
