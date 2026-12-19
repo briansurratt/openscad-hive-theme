@@ -1,6 +1,6 @@
 # Exploration: corners and curves
 
-Status: **exploring** (Q1–Q5 decided, decisions 62–69), no production code (decision 61). Date: 2026-12-19.
+Status: **exploring** (Q1–Q6 decided, decisions 62–70), no production code (decision 61). Date: 2026-12-19.
 Milestones: v0.4 (R4 corners, issues #21, #22) and v0.5 (R5 curves, #23–#25).
 Sketches: `docs/images/explore-corners-curves/`, made by `tools/sketch_corners_curves.py` (plan views, to scale, plain facade depth D = 15mm).
 
@@ -175,7 +175,7 @@ Chord and depth (sagitta) of the outer arc, in mm:
 
 ![paving](images/explore-corners-curves/paving-on-curve.svg)
 
-Recommended: **world-aligned octagons, clipped to the curved tile.** The curve centre sits on a module corner, which is also a dot centre, so the pattern on a curved tile continues straight on from every neighbouring straight tile and across segment joins. No new paving code beyond a clip.
+**Decided (decision 70): world-aligned octagons, clipped to the curved tile, no arc border.** The curve centre sits on a module corner, which is also a dot centre, so the pattern on a curved tile continues straight on from every neighbouring straight tile and across segment joins. No new paving code beyond a clip.
 
 The alternative, octagons bent to follow the arc (polar), looks more "designed" but distorts the stones, needs new code, and breaks phase where it meets straight tiles.
 
@@ -207,7 +207,7 @@ flowchart TD
     Q2 --> Q3[Q3 Inside corner approach<br/>decided: inside L, 6-inch and 3-inch legs]
     Q3 --> Q4[Q4 Which curve family first<br/>decided: C1 round corner]
     Q4 --> Q5[Q5 Printer bed size<br/>decided: 256mm, 45-degree sweep segments]
-    Q5 --> Q6[Q6 Paving on curves<br/>rec: world-aligned, clipped]
+    Q5 --> Q6[Q6 Paving on curves<br/>decided: straight grid, clipped]
     Q6 --> Q7[Q7 Concave facades in scope?]
     Q7 --> Q8[Q8 Slot positions on arcs]
 ```

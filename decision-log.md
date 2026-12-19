@@ -76,6 +76,7 @@ Goal: a parametric OpenSCAD component system, printable on FDM in PLA, for recre
 | 67 | 2026-12-19 | Outside L leg length | **Make both**: full 6" legs (O4b) and 3" legs (O4) (Brian). Corner set per sub-pattern and height: outside L 6" and 3", inside L 6" and 3"; plus one corner post per height for any sub-pattern. |
 | 68 | 2026-12-19 | Q4: Which curve family first? | **Round corner first** (C1): quarter disc of 6" radius in one module, replacing a square outside corner, convex facade. It tests arc slots, curved paving and a curved facade without segmenting; the 2x2 sweep (C2) follows and reuses those rules. |
 | 69 | 2026-12-19 | Q5: Printer bed size | **256 × 256mm or larger** (Brian). The round corner's parts print whole; the 2x2 sweep splits into 45° segments, two per quarter. |
+| 70 | 2026-12-19 | Q6: Paving on curved tiles | **Straight grid, clipped** (Brian): the same world-aligned octagon grid as straight tiles, cut at the arc, so it continues seamlessly from neighbouring tiles. No arc border. Slivers thinner than `MIN_FEATURE` along the arc are to be checked when the tile is built. |
 
 All design v2 open questions (P1–P7) resolved as of 2026-12-19.
 
