@@ -6,3 +6,4 @@ numpy>=1.26
 shapely>=2
 rtree>=1
 scipy>=1.11
+networkx>=3
