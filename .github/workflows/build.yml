@@ -38,6 +38,10 @@ jobs:
               --viewall --autocenter --camera=0,0,0,62,0,325,0 -D explode=$e tools/preview_stack.scad
           done
 
+      - name: Dump previews to log (temporary)
+        if: always()
+        run: for f in out/previews/*.png; do echo "BEGIN64 $f"; base64 -w0 "$f"; echo; echo "END64"; done
+
       - name: Upload previews
         if: always()
         uses: actions/upload-artifact@v4
