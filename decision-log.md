@@ -82,6 +82,7 @@ Goal: a parametric OpenSCAD component system, printable on FDM in PLA, for recre
 | 73 | 2026-12-19 | When to build the 2x2 curve sweep (C2)? | **After launch** (Brian). New milestone **Post launch**; issue #36. v0.5 covers the round corner (C1). |
 | 74 | 2026-12-19 | Two more curve concepts | Brian wants a **3" round corner** and a **180° arc spanning a 6" run end**, and asked whether the 180° piece is distinct or 2× the 90°. Explored (doc §4.1b): both built from 3" half pieces with r = 3" rounded corners; the **facade is shared** (a 90° r = 3" arc facade; the cap uses two), while the cap's support and tile are their own half piece (both corners rounded). Challenges: clip on a tight arc (0.32mm bow), corner peg moves onto the diagonal, curved frame section. |
 | 75 | 2026-12-19 | Which release for the 3" round corner and 180° end cap? | **v0.5, before the 6" round corner** (Brian): smallest curved parts and the hardest arc for clips, so they find the risks first. Issues #37 (3" round corner) and #38 (end cap). |
+| 76 | 2026-12-19 | Support for the 3" round corner | **A 3" × 3" quarter-disc support** (Brian), like the 6" round corner (C1) scaled to 3", replacing the half-with-rounded-corner idea from decision 74. The 6" corner module becomes quarter disc + a new 3" × 3" square support + a standard half. The 180° end cap is then exactly two quarter discs (supports, tiles and facades). |
 
 All design v2 open questions (P1–P7) resolved as of 2026-12-19.
 

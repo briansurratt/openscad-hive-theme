@@ -337,32 +337,39 @@ def arc_slot(s, cx, cy, r, a):
     face_slots(s, (c[0] - t[0] * 7, c[1] - t[1] * 7), (c[0] + t[0] * 7, c[1] + t[1] * 7), n, (7,))
 
 
+def quarter_disc(s, cx, cy, r, a0):
+    s.poly([(cx, cy)] + arc_pts(cx, cy, r, a0, a0 + 90, 24), SUPPORT)
+
+
 def round_corner_3in():
-    """C4: 6" corner module = rounded half (r = 3") + standard half."""
-    s = Sketch(-25, -25, M + 25, M + 25, "C4 3\" round corner: rounded half + standard half, arc facade + half facades", 2)
+    """C4: 6" corner = 3" quarter disc + 3" x 3" square + standard half."""
+    s = Sketch(-25, -25, M + 25, M + 25, "C4 3\" round corner: 3\" quarter disc + 3\" square + half, arc facade + half facades", 2)
     s.grid()
-    rounded_half(s, 0, 0, {"low"})
+    quarter_disc(s, H, H, H, 180)
+    s.rect(0, H, H, H, SUPPORT)
     s.rect(H, 0, H, M, SUPPORT)
     s.poly(annulus(H, H, H, H + D, 180, 270), FACADE_ALT)
     s.rect(-D, H, D, H, FACADE)
     s.rect(H, -D, H, D, FACADE)
     arc_slot(s, H, H, H, 225)
-    face_slots(s, (0, 0), (0, M), (-1, 0), (4.5 * G,))
-    face_slots(s, (0, 0), (M, 0), (0, -1), (4.5 * G,))
-    s.text(H / 2 + 6, M * 0.7, "rounded half", 6)
+    face_slots(s, (0, H), (0, M), (-1, 0), (1.5 * G,))
+    face_slots(s, (H, 0), (M, 0), (0, -1), (1.5 * G,))
+    s.text(H * 0.62, H * 0.62, "3\" quarter disc", 5)
+    s.text(H / 2, 1.5 * H, "3\" square", 6)
     s.text(1.5 * H, M * 0.7, "standard half", 6)
     s.text(-D - 2, H / 2 - 18, "90° arc", 5, "start")
     s.text(-D - 2, H / 2 - 24, "facade", 5, "start")
-    s.text(-D / 2, 1.5 * H, "half", 5)
+    s.text(-D / 2 - 8, 1.5 * H, "half", 5)
     s.text(1.5 * H, -D - 6, "half facade", 5)
     s.save("c4-round-corner-3in.svg")
 
 
 def end_cap():
-    """C5: 180° end cap = half with both corners rounded + two 90° arc facades."""
-    s = Sketch(-40, -25, M + H + 10, M + 25, "C5 180° end cap: half with two rounded corners + two 90° arc facades", 2)
+    """C5: 180° end cap = two 3" quarter discs + two 90° arc facades."""
+    s = Sketch(-40, -25, M + H + 10, M + 25, "C5 180° end cap: two 3\" quarter discs + two 90° arc facades", 2)
     s.grid()
-    rounded_half(s, 0, 0, {"low", "high"})
+    quarter_disc(s, H, H, H, 180)
+    quarter_disc(s, H, H, H, 90)
     s.rect(H, 0, M, M, SUPPORT)
     s.poly(annulus(H, H, H, H + D, 180, 270), FACADE_ALT)
     s.poly(annulus(H, H, H, H + D, 90, 180), FACADE_ALT)
@@ -370,7 +377,8 @@ def end_cap():
     s.rect(H, M, M, D, FACADE)
     arc_slot(s, H, H, H, 225)
     arc_slot(s, H, H, H, 135)
-    s.text(H / 2 + 4, H, "end cap", 6)
+    s.text(H / 2 + 6, H / 2 + 4, "quarter disc", 5)
+    s.text(H / 2 + 6, 1.5 * H - 4, "quarter disc", 5)
     s.text(H + M / 2, M / 2, "straight run (standard support)", 6)
     s.text(-D - 2, H + 26, "2 × arc facade", 5, "start")
     s.save("c5-end-cap.svg")

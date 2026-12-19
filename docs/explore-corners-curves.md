@@ -163,7 +163,7 @@ The round corner (C1) has no concave face: its inside is a sharp corner. A conca
 
 ### 4.1b 3" round corner and 180° end cap (decision 74)
 
-Brian asked for two more curves: a corner rounded at 3" radius, and a 180° arc spanning a whole 6" run end. Both can be built from **3" half-module pieces with r = 3" rounded corners**, plus one shared facade.
+Brian asked for two more curves: a corner rounded at 3" radius, and a 180° arc spanning a whole 6" run end. **Decision 76:** both are built from a **3" × 3" quarter-disc support** (C1 scaled down to 3"), with a matching quarter-disc tile, and a shared 90° arc facade.
 
 | C4 3" round corner | C5 180° end cap |
 |---|---|
@@ -171,24 +171,22 @@ Brian asked for two more curves: a corner rounded at 3" radius, and a 180° arc 
 
 **Decision 75:** both go in v0.5, before the 6" round corner (issues #37, #38).
 
-**The shared part is a 90° arc facade, r = 3".** The 180° cap is two of them end to end: their radial ends meet with the standard on-edge end slots. So the cap's facade is "2× the corner", but its support and tile are not.
+With the quarter disc as the building block, **the 180° cap is exactly 2× the 90° corner**: two quarter discs share a centre and make a semicircle, and two arc facades join end to end with the standard on-edge end slots.
 
 | Part | C4 round corner | C5 end cap |
 |---|---|---|
-| Support | Standard half + **rounded half** (one corner rounded) | **Capped half** (both far corners rounded, which makes a semicircle) |
-| Tile | Same split: standard half tile + rounded half tile | Capped half tile |
+| Support | 3" quarter disc + **3" × 3" square** + standard half | 2 × 3" quarter disc |
+| Tile | Quarter-disc tile + 3" square tile + half tile | 2 × quarter-disc tile |
 | Facade | 1 arc facade + a standard half facade on each 3" flat | 2 arc facades |
 | Arc slots | One column at 45° (as decision 72) | One per arc, at 45° and 135° |
 
-So the new parts are: a half support with one or two rounded corners (one parametric module), the matching half tiles, and one arc facade per sub-pattern and height. The corner's 3" flats take standard half facades, and their slots sit 4.5" from the corner, on the existing slot grid.
-
-Why halves rather than a 6" piece with a rounded corner: a half is the smallest piece the frame and pegs already work at, and splitting this way makes the end cap a sibling of the corner piece instead of a separate design.
+New parts: the 3" quarter-disc support and tile, a **3" × 3" square support and tile** (a new size, needed to fill out the 6" corner module), and one 90° arc facade (r = 3") per sub-pattern and height. The quarter disc's radial faces are 3" long, with one standard slot at 1.5", so it clips to the square, a half, or another quarter disc. The corner's 3" flats take standard half facades, with their slots on the existing grid.
 
 **Challenges at 3" radius:**
 
 - **Clip on a tight arc:** across a 14mm slot mouth an r = 76.2 arc bows 0.32mm (four times C1's). Probably fine, but worth a print coupon. Fallback: a flat 14mm land at each arc slot on the support and the facade back.
-- **Peg at the rounded corner:** the usual corner peg (6.6mm in from both faces) falls outside the curve. Move it onto the diagonal, 6.6mm in from the arc: about 27mm from each outer face. The tile's hole moves with it.
-- **Frame:** a flat 45° brace can't follow a curve. The rounded part becomes a solid curved wall section, or curved top and bottom rings with a post at the 45° slot.
+- **Pegs on the quarter disc:** at its square corner (the arc centre) and at the two arc ends, 6.6mm in from the faces, as usual. There's no peg in the middle of the arc.
+- **Frame:** a flat 45° brace can't follow a curve. The arc becomes a solid curved wall section, or curved top and bottom rings with a post at the 45° slot. The 3" square is small enough for a plain ring frame.
 - **Facade relief on a tight convex curve:** flutes and ribs spread apart towards the front. That's a per-sub-pattern detail (decision 64).
 - **Printing:** all parts are small and convex; tiles stand on a straight edge, facades upright. No segmenting.
 - **No corner post needed:** a rounded corner has no gap.
