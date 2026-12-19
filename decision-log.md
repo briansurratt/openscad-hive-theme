@@ -101,6 +101,7 @@ Goal: a parametric OpenSCAD component system, printable on FDM in PLA, for recre
 | 86 | 2026-12-19 | #39: bowl detail in the first version | **Smooth shallow dish with rim spikes only** (Brian). Ribs, rolled rim and lid go to follow-up issue #50. |
 | 87 | 2026-12-19 | #39: share the plinth with braziers (#30) and covers (#41)? | **No, a bowl-only plinth for now** (Brian). Extract a shared module when #30 or #41 actually needs it. |
 | 88 | 2026-12-19 | #39: what's in the bowl | **Empty dish** (Brian). Water, fire or plants come from paint or later issues. |
+| 89 | 2026-12-19 | What do the image checkboxes in the component issue template mean? | **Unticked = still to make; ticked = made and attached.** The issue isn't done until every box that applies is ticked. The "before" box applies only when an existing component or sub-component changes, and is deleted for a brand-new part. Template reworded to say so (Brian: "sure"). |
 
 All design v2 open questions (P1–P7) resolved as of 2026-12-19.
 
