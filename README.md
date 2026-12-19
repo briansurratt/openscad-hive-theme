@@ -1,17 +1,22 @@
 # Hive Ramparts
 
-Parametric OpenSCAD terrain for 28–32mm tabletop wargaming, in the style of the jade Hive ramparts. Every piece is OpenLOCK / OpenForge compatible and prints on FDM in PLA without supports.
+Parametric OpenSCAD terrain for **exterior** 28–32mm tabletop play, in the style of the jade Hive ramparts. Unthemed **supports** carry **walkway tiles**, and themed **facades** clip onto the front. The structure follows a reference plinth system as a pattern only; it is not interchangeable with it. Everything prints on FDM in PLA without supports.
 
-- Design: [docs/design.md](docs/design.md)
+- Design: [docs/design.md](docs/design.md) (design v2)
+- Reference measurements: [docs/reference-plinth-system.md](docs/reference-plinth-system.md)
 - Decisions: [decision-log.md](decision-log.md)
 
-## Release 1: walking skeleton
+## Release 1 (design v2): fit test and tall walking skeleton
 
-| Part | Size (mm) | Notes |
-|---|---|---|
-| `floor_2x2` | 50.8 × 50.8 × 8.8 | 6mm base, 2mm stone top, 0.8mm raised border band to paint; 8 OpenLOCK ports |
-| `wall_straight_2` | 50.8 × 18 × 76.2 | Stands on the floor surface inside the tile edge, outer face flush with the grid edge; 2 ports on the outer face |
-| `fit_test` | 25.4 × 48.4 × 12 | 1-cell floor sample (2 ports) and a wall stub (1 port), about 8 cm³ |
+| Part | Print size (mm) | Volume | Notes |
+|---|---|---|---|
+| `clip` | 13.6 × 20.46 × 3.8 | 0.9 cm³ | Prints flat; fits every slot, flat or on edge |
+| `fit_test` | 103 × 12.5 × 24 | 9.6 cm³ | 2 flat-slot coupons, 2 on-edge-slot coupons, peg and hole coupons |
+| `support_tall_full` | 152.4 × 152.4 × 80.2 | 296 cm³ | 3" open frame, 45° braces, 4 corner pegs, 16 slots (2 rows × 2 per side) |
+| `tile_full` | 152.4 × 14 × 152.4 | 303 cm³ | Printed on edge; 4 × 4 Hive paving, 8 edge slots, 4 peg holes |
+| `facade_tall_full_plain` | 152.4 × 15 × 92.2 | 207 cm³ | Printed upright; 4 back slots that match the support, 4 on-edge end slots |
+
+Stacked heights: support 76.2, plus a 14mm tile, gives a walkway at 90.2mm. The facade top sits 2mm above that, at 92.2mm.
 
 ## Use
 
@@ -21,31 +26,27 @@ pip install -r tests/requirements.txt
 
 tools/render_all.sh                       # all parts -> out/*.stl
 tools/render_all.sh fit_test              # one part
-openscad -o out/x.stl -D 'part="floor_2x2"' catalogue.scad
+openscad -o out/x.stl -D 'part="tile_full"' catalogue.scad
 
 python -m pytest -v tests                 # renders and checks every part
 ```
 
-## Tuning the fit
+## Tuning the fit (do this first)
 
-1. Print `fit_test` twice and join the two plates with official OpenLOCK 5.4 clips.
-2. If the clips are too tight or too loose, copy `local.scad.example` to `local.scad` and adjust `FIT_CLEARANCE` (default 0.2). Every mating surface moves with it.
-3. The OpenLOCK slot dimensions in `core/openlock.scad` are marked `UNVERIFIED` until this print confirms them.
+1. Print `fit_test` and three `clip`s.
+2. Join the two flat-slot coupons with a clip, then the two on-edge coupons. A clip should snap past the slot's detent and hold without forcing.
+3. Drop the hole coupon over the peg coupon.
+4. If something is too tight or too loose, copy `local.scad.example` to `local.scad` and adjust `FIT_CLEARANCE` (default 0.2). It sets the clip's and the peg hole's play; the slot keeps the reference shape.
 
 ## Layout
 
 ```text
-catalogue.scad   part= selector, the only render entry point
-core/            standard.scad (constants) · grid.scad · openlock.scad · base.scad
-hive/            Hive primitives (R2)
-parts/           floors/ · walls/ · test/
-tests/           specs.yaml · test_geometry.py · test_checks.py · checks.py
+catalogue.scad   part= selector, the only render entry point (sets $print_tf per part)
+core/            standard.scad (constants) · grid.scad · slot.scad · peg.scad · clip.scad
+hive/            Hive shape primitives (R3)
+parts/           supports/ · tiles/ · facades/ · test/
+tests/           specs.yaml · test_geometry.py · test_assembly.py · checks.py · conftest.py
 tools/           render_all.sh
-.github/         CI: render, test, upload STLs
 ```
 
-## Adding a part (TDD)
-
-1. Add a row to `tests/specs.yaml` (footprint, height, slots, slot edges, bridges).
-2. Add the name to `PARTS` and `render_part()` in `catalogue.scad`; run `pytest` and watch it fail.
-3. Build the module under `parts/` until the tests pass.
+Each part echoes its slots (`SLOT`), pegs (`PEG`) and holes (`HOLE`) in its use frame and its print frame. The tests parse those echoes to check slot pitch, plastic around each slot, overhangs, and how parts line up when assembled.

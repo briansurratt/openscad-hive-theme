@@ -3,3 +3,5 @@ trimesh>=4
 numpy-stl>=3
 pyyaml>=6
 numpy>=1.26
+shapely>=2
+rtree>=1

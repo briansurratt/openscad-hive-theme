@@ -1,31 +1,68 @@
-// Hive Ramparts — dimensional standard.
+// Hive Ramparts — dimensional standard (design v2, decisions 16–40).
 // Every system dimension lives here; parts never hard-code these numbers.
-// See docs/design.md §3 and decision-log.md.
 // Constants are UPPER_CASE so tests/conftest.py can parse them.
+// Functions here are mirrored in tests/conftest.py.
 
-// --- Grid and heights (decisions 3, 6, 7, 8) ---------------------------------
-GRID          = 25.4;          // 1 inch, OpenLOCK spec (decision 6)
-BASE_H        = 6.0;           // OpenForge base height (≤ 6.5)
-WALL_T        = 18;            // wall thickness, inside the tile edge (decision 7)
-WALL_H_TALL   = 3 * GRID;      // 76.2, above the floor surface (decision 8)
-WALL_H_SHORT  = 1 * GRID;      // 25.4 (decision 8)
+// --- Grid, module and heights ------------------------------------------------
+GRID           = 25.4;          // 1 inch (decision 6)
+MODULE         = 6 * GRID;      // 152.4, full module (decision 27)
+HALF           = 3 * GRID;      // 76.2, half module (decision 27)
+SUPPORT_H_TALL = 3 * GRID;      // 76.2 (decision 24)
+SUPPORT_H_LOW  = 1 * GRID;      // 25.4 (decision 24)
+TILE_T         = 14;            // walkway tile thickness (decision 28)
+FACADE_LIP     = 2;             // facade top above the walkway surface (decision 31)
+FACADE_BODY    = 15;            // minimum facade body depth (decision 32)
+FRAME_T        = 12.7;          // support frame member thickness, tunable (decision 35)
 
-// --- Floor tile (decision 11: single colour, painted border) ----------------
-FLOOR_TOP_T   = 2.0;           // stone top above the base
-FLOOR_H       = BASE_H + FLOOR_TOP_T;   // 8.0, floor surface height
-BORDER_W      = 2.0;           // raised border band width
-BORDER_H      = 0.8;           // raised border band height (4 layers at 0.2)
+function WALK_H(h)   = h + TILE_T;              // walkway surface height
+function FACADE_H(h) = WALK_H(h) + FACADE_LIP;  // facade top height
 
-// --- Print rules (decision 4, design §6) ------------------------------------
-MIN_FEATURE   = 1.6;           // 4 perimeters at 0.4 mm
-MAX_OVERHANG  = 45;            // degrees from vertical
-FIT_CLEARANCE = 0.2;           // the one fit knob for every mating surface
-FIT_CLEARANCE_BASELINE = 0.2;  // clearance already built into OpenLOCK slot dims
-EPS           = 0.01;          // CSG overlap, never visible
+// --- Clip slots: push-fit tapered pocket, measured from the reference --------
+// Profile across the mouth (width) vs depth into the part. See
+// reference-plinth-system.md; values re-measured on PlinthSupport.stl.
+SLOT_MOUTH_W   = 14.0;          // width at the face
+SLOT_MOUTH_D   = 2.0;           // straight lead-in depth
+SLOT_TAPER_W   = 13.5;          // width where the taper starts (after a 0.25 step)
+SLOT_NECK_W    = 10.5;          // width after the taper and behind the detent
+SLOT_NECK_D    = 4.1;           // depth where the taper reaches SLOT_NECK_W
+SLOT_DETENT_W  = 10.0;          // narrowest width (barb the clip snaps past)
+SLOT_DETENT_D0 = 5.0;           // depth where the detent reaches SLOT_DETENT_W
+SLOT_DETENT_D1 = 5.9;           // depth where the slot steps back out to SLOT_NECK_W
+SLOT_D         = 10.43;         // total depth
+SLOT_H         = 4.2;           // slot height (clip thickness + play)
+SLOT_PITCH     = 3 * GRID;      // 76.2 between slots along a face (decision 34)
+SLOT_FIRST     = 1.5 * GRID;    // 38.1 from a piece's end to its first slot (decision 34)
+SLOT_ROW_LOW   = 5.0;           // bottom slot row centre above the table (reference 5.03)
+SLOT_ROW_TOP_DROP = 4.6;        // top slot row centre below the support top (reference 4.62)
+SLOT_ROW_TILE  = TILE_T / 2;    // tile edge slots at mid-thickness
 
-// --- Fit test plate ------------------------------------------------------------
-FIT_TEST_GAP    = 5;           // gap between floor sample and wall stub
-FIT_TEST_WALL_H = 12;          // wall stub height
+// --- Pegs and holes (walkway tile on support, decision 19) --------------------
+PEG_D          = 5.0;           // reference base ~5.1
+PEG_H          = 4.0;           // reference 76.4 -> 80.4
+PEG_INSET      = 6.6;           // peg centre from both outer faces (reference ~6.6)
+FIT_CLEARANCE  = 0.2;           // the one fit knob for every mating surface
+HOLE_D         = PEG_D + 2 * FIT_CLEARANCE;
+HOLE_DEPTH     = PEG_H + 0.6;
+
+// --- Support frame -----------------------------------------------------------
+RING_H         = FRAME_T;       // bottom ring height
+TOP_H          = FRAME_T;       // top corner piece height
+TOP_LEN        = 2 * GRID;      // top corner piece length along each side (clears top slots)
+BRACE_W        = 10;            // diagonal brace width (perpendicular)
+
+// --- Facade ------------------------------------------------------------------
+END_SLOT_INSET = 0.75 * GRID;   // end-slot centre from the facade's bottom and top
+
+// --- Walkway paving (decision 11: painted) ------------------------------------
+PAVE_PITCH     = 1.5 * GRID;    // 38.1 slabs, 4 × 4 per full tile
+PAVE_BORDER_W  = 3;             // raised border band width
+PAVE_RECESS    = 0.8;           // slab field below the border (45° chamfered edge)
+PAVE_GROOVE    = 1.0;           // V-groove depth between slabs (45° flanks)
+
+// --- Print rules (decision 4) -------------------------------------------------
+MIN_FEATURE    = 1.6;           // 4 perimeters at 0.4 mm
+MAX_OVERHANG   = 45;            // degrees from vertical
+EPS            = 0.01;          // CSG overlap, never visible
 
 // Local overrides (git-ignored). Later assignments win, so this must stay last.
 include <../local.scad>

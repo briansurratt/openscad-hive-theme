@@ -1,27 +1,37 @@
 // Catalogue: the single entry point for rendering parts.
-//   openscad -o out/floor_2x2.stl -D 'part="floor_2x2"' catalogue.scad
+//   openscad -o out/support_tall_full.stl -D 'part="support_tall_full"' catalogue.scad
 // Every part is rendered in its print orientation, sitting on the bed at the origin.
+// $print_tf maps a part's use frame to its print frame; slot_at() echoes both.
 
 include <core/standard.scad>
-use <parts/floors/floor.scad>
-use <parts/walls/wall_straight.scad>
+use <core/clip.scad>
+use <parts/supports/support.scad>
+use <parts/tiles/tile.scad>
+use <parts/facades/facade.scad>
 use <parts/test/fit_test.scad>
 
-part = "floor_2x2"; // [floor_2x2, wall_straight_2, fit_test]
+part = "support_tall_full"; // [clip, fit_test, support_tall_full, tile_full, facade_tall_full_plain]
 
-PARTS = ["floor_2x2", "wall_straight_2", "fit_test"];
+PARTS = ["clip", "fit_test", "support_tall_full", "tile_full", "facade_tall_full_plain"];
 
-// Print orientation per part. R1 parts all print as modelled:
-//   floor_2x2       flat, top up
-//   wall_straight_2 standing on its base edge (outer face toward -Y)
-//   fit_test        as modelled
-module print_orient(name) children();
+ID = [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]];
+// Tile: stand on its use y = 0 edge, paving facing -Y in print (decision 38).
+TILE_TF = [[1,0,0,0],[0,0,-1,TILE_T],[0,1,0,0],[0,0,0,1]];
+// Clip: centred on its joint plane in use; shift so it sits at the origin.
+CLIP_TF = [[1,0,0,SLOT_MOUTH_W / 2 - FIT_CLEARANCE],[0,1,0,SLOT_D - FIT_CLEARANCE],[0,0,1,0],[0,0,0,1]];
+
+function print_tf(name) =
+    name == "tile_full" ? TILE_TF :
+    name == "clip" ? CLIP_TF : ID;
 
 module render_part(name) {
-    print_orient(name) {
-        if (name == "floor_2x2") floor_2x2();
-        else if (name == "wall_straight_2") wall_straight_2();
+    $print_tf = print_tf(name);
+    multmatrix($print_tf) {
+        if (name == "clip") clip_shape();
         else if (name == "fit_test") fit_test();
+        else if (name == "support_tall_full") support_tall_full();
+        else if (name == "tile_full") tile_full();
+        else if (name == "facade_tall_full_plain") facade_tall_full_plain();
         else assert(false, str("unknown part: ", name, " (known: ", PARTS, ")"));
     }
 }

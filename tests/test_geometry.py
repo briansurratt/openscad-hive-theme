@@ -1,23 +1,22 @@
-"""Geometry tests for every part in specs.yaml.
-
-Each test is parametrised over the catalogue via the `part` fixture.
-"""
-import math
-
+"""Geometry tests for every part in specs.yaml (parametrised via the `part` fixture)."""
 import numpy as np
 import pytest
 
 from conftest import CONST, ev
-from checks import bad_overhang
+from checks import bad_overhang, in_slot_envelope
 
-TOL = 0.05          # mm, bounding-box tolerance
-Z_EPS = 0.02        # mm, how close a face must be to a z level to count as "on" it
-RENDER_BUDGET_S = 60
+TOL = 0.05
+RENDER_BUDGET_S = 120
 
 
 def _ok(r):
     assert r.returncode == 0, f"OpenSCAD failed for {r.part}:\n{r.stderr[-2000:]}"
     assert r.stl.exists() and r.stl.stat().st_size > 0, f"no STL for {r.part}"
+
+
+def _env(slot, pts):
+    return in_slot_envelope(slot, pts, CONST["SLOT_MOUTH_W"] / 2, CONST["SLOT_D"],
+                            CONST["SLOT_H"] / 2)
 
 
 def test_renders_within_budget(part):
@@ -26,20 +25,25 @@ def test_renders_within_budget(part):
     assert r.seconds < RENDER_BUDGET_S, f"{name} took {r.seconds:.1f}s"
 
 
+def test_no_openscad_warnings(part):
+    name, spec, r = part
+    _ok(r)
+    warnings = [l for l in r.stderr.splitlines() if "WARNING" in l]
+    assert not warnings, f"{name}: {warnings}"
+
+
 def test_sits_at_origin(part):
     name, spec, r = part
     _ok(r)
-    lo = r.mesh.bounds[0]
-    assert np.allclose(lo, [0, 0, 0], atol=TOL), f"{name} min corner {lo}"
+    assert np.allclose(r.mesh.bounds[0], [0, 0, 0], atol=TOL), r.mesh.bounds[0]
 
 
 def test_footprint(part):
     name, spec, r = part
     _ok(r)
-    size = r.mesh.extents
     want = [ev(v) for v in spec["footprint"]]
-    assert size[0] == pytest.approx(want[0], abs=TOL), f"x {size[0]} != {want[0]}"
-    assert size[1] == pytest.approx(want[1], abs=TOL), f"y {size[1]} != {want[1]}"
+    assert r.mesh.extents[0] == pytest.approx(want[0], abs=TOL)
+    assert r.mesh.extents[1] == pytest.approx(want[1], abs=TOL)
 
 
 def test_height(part):
@@ -56,67 +60,72 @@ def test_watertight(part):
 
 
 def test_no_overhang_beyond_limit(part):
-    """Area of downward faces steeper than MAX_OVERHANG (from vertical) must be ~0,
-    excluding faces on the bed (z=0) and on declared bridge heights."""
+    """Downward faces steeper than MAX_OVERHANG are allowed only on the bed and inside
+    slot envelopes (slot roofs are short bridges, at most SLOT_MOUTH_W wide)."""
     name, spec, r = part
     _ok(r)
-    allowed_z = [0.0] + [ev(bz) for bz in spec.get("bridges_z", [])]
-    area, zs = bad_overhang(r.mesh, CONST["MAX_OVERHANG"], allowed_z)
-    assert area < 0.5, f"{name}: {area:.2f} mm² of overhang beyond limit at z={zs}"
-
-
-def test_no_openscad_warnings(part):
-    name, spec, r = part
-    _ok(r)
-    warnings = [l for l in r.stderr.splitlines() if "WARNING" in l]
-    assert not warnings, f"{name}: {warnings}"
-
-
-def test_bridges_only_inside_slots(part):
-    """Declared bridges are allowed only as OpenLOCK slot roofs: every ceiling face at a
-    bridge height must lie within the footprint of an echoed slot."""
-    name, spec, r = part
-    _ok(r)
-    m = r.mesh
     slots = r.slots()
-    half_w = CONST["SLOT_CHAMBER_W"] / 2 + TOL
-    depth = CONST["SLOT_DEPTH"] + TOL
-    zs = m.triangles[:, :, 2]
-    for bz in spec.get("bridges_z", []):
-        z = ev(bz)
-        on = np.all(np.abs(zs - z) < Z_EPS, axis=1) & (m.face_normals[:, 2] < -0.99)
-        for c in m.triangles_center[on]:
-            inside = False
-            for (sx, sy, _), rot in slots:
-                a = math.radians(-rot)
-                dx, dy = c[0] - sx, c[1] - sy
-                lx = dx * math.cos(a) - dy * math.sin(a)
-                ly = dx * math.sin(a) + dy * math.cos(a)
-                if abs(lx) <= half_w and -TOL <= ly <= depth:
-                    inside = True
-                    break
-            assert inside, f"{name}: ceiling at {c.round(2)} (z={z}) is outside every slot"
+
+    def exempt(c):
+        m = np.zeros(len(c), dtype=bool)
+        for s in slots:
+            m |= _env(s, c)
+        return m
+
+    area, where = bad_overhang(r.mesh, CONST["MAX_OVERHANG"], exempt)
+    assert area < 0.5, f"{name}: {area:.2f} mm² of overhang beyond limit, e.g. {where}"
 
 
 def test_slot_count(part):
     name, spec, r = part
     _ok(r)
-    assert len(r.slots()) == spec["slots"], f"{name}: slots {r.slots()}"
+    slots = r.slots()
+    assert len(slots) == spec["slots"]
+    for kind, n in spec.get("slot_kinds", {}).items():
+        assert sum(s.kind == kind for s in slots) == n, f"{name}: {kind}"
 
 
-def test_slots_on_grid_edges(part):
-    """Each slot mouth lies on a declared grid edge, centred on a cell (k + 0.5) * GRID."""
+def test_slots_on_pitch(part):
+    """Slots of the listed kinds sit at 1.5" + k * 3" along their face (decision 34)."""
     name, spec, r = part
     _ok(r)
-    g = CONST["GRID"]
-    edges = {k: [ev(v) for v in vs] for k, vs in spec["slot_edges"].items()}
-    for (x, y, z), rot in r.slots():
-        on_x = any(abs(x - e) < TOL for e in edges.get("x", []))
-        on_y = any(abs(y - e) < TOL for e in edges.get("y", []))
-        assert on_x or on_y, f"{name}: slot at {(x, y)} not on a declared edge {edges}"
-        along = y if on_x else x
-        frac = (along / g) % 1.0
-        assert abs(frac - 0.5) < TOL / g, f"{name}: slot at {(x, y)} not centred on a cell"
+    p, first = CONST["SLOT_PITCH"], CONST["SLOT_FIRST"]
+    for s in r.slots():
+        if s.kind not in spec.get("pitch_kinds", []):
+            continue
+        axis = int(np.argmax(np.abs(s.u)))
+        frac = ((s.o[axis] - first) / p) % 1.0
+        assert min(frac, 1 - frac) < TOL / p, f"{name}: slot at {s.o} off the 3\" pitch"
+
+
+def test_slot_material(part):
+    """At least MIN_FEATURE of plastic around every slot: sample points just outside the
+    envelope's sides, top, bottom and back; each must be inside the solid."""
+    name, spec, r = part
+    _ok(r)
+    m, mf = r.mesh, CONST["MIN_FEATURE"] - 0.05
+    hw, d, hh = CONST["SLOT_MOUTH_W"] / 2, CONST["SLOT_D"], CONST["SLOT_H"] / 2
+    for s in r.slots():
+        pts = []
+        for v in np.linspace(0.5, d, 6):
+            for w in np.linspace(-hh, hh, 3):
+                pts += [(hw + mf, v, w), (-hw - mf, v, w)]
+            for u in np.linspace(-hw, hw, 5):
+                pts += [(u, v, hh + mf), (u, v, -hh - mf)]
+        for u in np.linspace(-hw + 1, hw - 1, 4):
+            for w in np.linspace(-hh, hh, 3):
+                pts.append((u, d + mf, w))
+        loc = np.array(pts)
+        world = s.po + loc[:, :1] * s.pu + loc[:, 1:2] * s.pv + loc[:, 2:] * s.pw
+        inside = m.contains(world)
+        assert inside.all(), f"{name}: thin wall near slot at {s.o}: {world[~inside][:3].round(2)}"
+
+
+def test_peg_and_hole_counts(part):
+    name, spec, r = part
+    _ok(r)
+    assert len(r.pegs()) == spec.get("pegs", 0)
+    assert len(r.holes()) == spec.get("holes", 0)
 
 
 def test_volume_budget(part):

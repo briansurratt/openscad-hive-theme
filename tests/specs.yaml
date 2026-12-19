@@ -1,30 +1,47 @@
-# Geometry specs for every catalogue part.
-# Expressions are evaluated with the constants parsed from core/*.scad.
+# Geometry specs for every catalogue part (design v2, R1).
+# Expressions are evaluated with the constants parsed from core/standard.scad.
 #
-#   footprint:   expected [x, y] bounding-box size (mm)
-#   height:      expected z bounding-box size (mm)
-#   slots:       number of OpenLOCK ports the part must echo
-#   bridges_z:   z heights of declared bridges, excluded from the overhang test
-#   max_volume_cm3: optional upper bound (print-time proxy)
+#   footprint:       expected [x, y] bounding-box size of the printed part (mm)
+#   height:          expected z bounding-box size of the printed part (mm)
+#   slots:           number of clip slots the part must echo
+#   slot_kinds:      expected count per kind ("flat" or "edge")
+#   pitch_kinds:     slot kinds whose along-face position must sit on the 3" pitch
+#   pegs / holes:    number of pegs / peg holes the part must echo
+#   max_volume_cm3:  optional upper bound (print-time proxy)
 
-floor_2x2:
-  footprint: ["2*GRID", "2*GRID"]
-  height: "FLOOR_H + BORDER_H"
-  slots: 8
-  slot_edges: {x: [0, "2*GRID"], y: [0, "2*GRID"]}
-  bridges_z: ["SLOT_ROOF_Z", "SLOT_ROOF_Z + SLOT_RELIEF"]
-
-wall_straight_2:
-  footprint: ["2*GRID", "WALL_T"]
-  height: "WALL_H_TALL"
-  slots: 2
-  slot_edges: {y: [0]}
-  bridges_z: ["SLOT_ROOF_Z", "SLOT_ROOF_Z + SLOT_RELIEF"]
+clip:
+  footprint: ["SLOT_MOUTH_W - 2*FIT_CLEARANCE", "2*(SLOT_D - FIT_CLEARANCE)"]
+  height: "SLOT_H - 2*FIT_CLEARANCE"
+  slots: 0
 
 fit_test:
-  footprint: ["GRID", "GRID + FIT_TEST_GAP + WALL_T"]
-  height: "FIT_TEST_WALL_H"
-  slots: 3
-  slot_edges: {y: [0, "GRID", "GRID + FIT_TEST_GAP"]}
-  bridges_z: ["SLOT_ROOF_Z", "SLOT_ROOF_Z + SLOT_RELIEF"]
-  max_volume_cm3: 12
+  footprint: ["2*18 + 2*9 + 2*12 + 5*5", "12.5"]
+  height: "24"
+  slots: 4
+  slot_kinds: {flat: 2, edge: 2}
+  pegs: 1
+  holes: 1
+  max_volume_cm3: 15
+
+support_tall_full:
+  footprint: ["MODULE", "MODULE"]
+  height: "SUPPORT_H_TALL + PEG_H"
+  slots: 16
+  slot_kinds: {flat: 16}
+  pitch_kinds: [flat]
+  pegs: 4
+
+tile_full:
+  footprint: ["MODULE", "TILE_T"]
+  height: "MODULE"
+  slots: 8
+  slot_kinds: {flat: 8}
+  pitch_kinds: [flat]
+  holes: 4
+
+facade_tall_full_plain:
+  footprint: ["MODULE", "FACADE_BODY"]
+  height: "FACADE_H(SUPPORT_H_TALL)"
+  slots: 8
+  slot_kinds: {flat: 4, edge: 4}
+  pitch_kinds: [flat]
