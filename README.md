@@ -5,6 +5,7 @@ Parametric OpenSCAD terrain for **exterior** 28–32mm tabletop play, in the sty
 - Design: [docs/design.md](docs/design.md) (design v2)
 - Reference measurements: [docs/reference-plinth-system.md](docs/reference-plinth-system.md)
 - Decisions: [decision-log.md](decision-log.md)
+- Contributing (issue workflow, required renders): [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Release 1 (design v2): fit test and tall walking skeleton
 
