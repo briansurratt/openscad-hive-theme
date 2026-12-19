@@ -147,6 +147,13 @@ Hive shapes (pointed arch, flutes, spikes, ribs, inset panel) live in `hive/` as
 
 - **Corners:** inside and outside corner supports and facades (R4).
 - **Curves:** curved supports, facades and tiles on 6" radii (R5).
+
+Corners and curves were explored in `docs/explore-corners-curves.md` (decisions 61–79):
+
+- **Corners need no new supports.** Outside corners: a corner post per height (one end clip from each facade, at alternating heights), or an outside L facade with 6" or 3" legs. Inside corners: an inside L facade with 6" or 3" legs.
+- **Curves in v0.5:** first a 3" round corner (3" × 3" support rounded at r = 63.7mm, arc facade with 12.5mm straight ends) and a 180° end cap (two of the 3" pieces), then the 6" round corner (quarter disc, one arc slot at 45°). Paving is the straight octagon grid clipped to the curve.
+- **Later:** concave (inside) round corners (pinned) and the 2x2 sweep (Post launch, #36).
+- **Low facades** use an end-slot inset of about 10mm (decision 63).
 - **Level links:** stairs and ramps from the ground up to the walkway, and between the low and tall levels (decision 17; R6).
 - **Dressing:** lanterns and braziers (R7).
 

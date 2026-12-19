@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="415" height="443" viewBox="-45 -176.39999999999998 207.39999999999998 221.39999999999998">
+<rect x="-45" y="-176.39999999999998" width="207.39999999999998" height="221.39999999999998" fill="white"/>
+<text x="-42" y="-166.39999999999998" font-size="8.00" font-family="sans-serif" font-weight="bold">O4 L-shaped corner facade</text>
+<defs></defs>
+<g transform="scale(1,-1)">
+<line x1="-50.80" y1="-45.00" x2="-50.80" y2="162.40" style="stroke:#e6e6e6;stroke-width:0.4"/>
+<line x1="-25.40" y1="-45.00" x2="-25.40" y2="162.40" style="stroke:#e6e6e6;stroke-width:0.4"/>
+<line x1="0.00" y1="-45.00" x2="0.00" y2="162.40" style="stroke:#b0b0b0;stroke-width:0.8;stroke-dasharray:4 3"/>
+<line x1="25.40" y1="-45.00" x2="25.40" y2="162.40" style="stroke:#e6e6e6;stroke-width:0.4"/>
+<line x1="50.80" y1="-45.00" x2="50.80" y2="162.40" style="stroke:#e6e6e6;stroke-width:0.4"/>
+<line x1="76.20" y1="-45.00" x2="76.20" y2="162.40" style="stroke:#e6e6e6;stroke-width:0.4"/>
+<line x1="101.60" y1="-45.00" x2="101.60" y2="162.40" style="stroke:#e6e6e6;stroke-width:0.4"/>
+<line x1="127.00" y1="-45.00" x2="127.00" y2="162.40" style="stroke:#e6e6e6;stroke-width:0.4"/>
+<line x1="152.40" y1="-45.00" x2="152.40" y2="162.40" style="stroke:#b0b0b0;stroke-width:0.8;stroke-dasharray:4 3"/>
+<line x1="-45.00" y1="-50.80" x2="162.40" y2="-50.80" style="stroke:#e6e6e6;stroke-width:0.4"/>
+<line x1="-45.00" y1="-25.40" x2="162.40" y2="-25.40" style="stroke:#e6e6e6;stroke-width:0.4"/>
+<line x1="-45.00" y1="0.00" x2="162.40" y2="0.00" style="stroke:#b0b0b0;stroke-width:0.8;stroke-dasharray:4 3"/>
+<line x1="-45.00" y1="25.40" x2="162.40" y2="25.40" style="stroke:#e6e6e6;stroke-width:0.4"/>
+<line x1="-45.00" y1="50.80" x2="162.40" y2="50.80" style="stroke:#e6e6e6;stroke-width:0.4"/>
+<line x1="-45.00" y1="76.20" x2="162.40" y2="76.20" style="stroke:#e6e6e6;stroke-width:0.4"/>
+<line x1="-45.00" y1="101.60" x2="162.40" y2="101.60" style="stroke:#e6e6e6;stroke-width:0.4"/>
+<line x1="-45.00" y1="127.00" x2="162.40" y2="127.00" style="stroke:#e6e6e6;stroke-width:0.4"/>
+<line x1="-45.00" y1="152.40" x2="162.40" y2="152.40" style="stroke:#b0b0b0;stroke-width:0.8;stroke-dasharray:4 3"/>
+<polygon points="0.00,0.00 152.40,0.00 152.40,152.40 0.00,152.40" style="fill:#d9d9d9;stroke:#555;stroke-width:0.8"/>
+<text x="76.20" y="-76.20" transform="scale(1,-1)" font-size="8" font-family="sans-serif" text-anchor="middle" fill="#222">standard support</text>
+<polygon points="-15.00,-15.00 76.20,-15.00 76.20,0.00 0.00,0.00 0.00,76.20 -15.00,76.20" style="fill:#c3e3d5;stroke:#2f6b55;stroke-width:0.8"/>
+<polygon points="76.20,-15.00 152.40,-15.00 152.40,0.00 76.20,0.00" style="fill:#8cc7ae;stroke:#2f6b55;stroke-width:0.8"/>
+<polygon points="-15.00,76.20 0.00,76.20 0.00,152.40 -15.00,152.40" style="fill:#8cc7ae;stroke:#2f6b55;stroke-width:0.8"/>
+<polygon points="76.20,-9.60 76.20,-5.40 86.63,-5.40 86.63,-9.60" style="fill:#222"/>
+<polygon points="76.20,-9.60 76.20,-5.40 65.77,-5.40 65.77,-9.60" style="fill:#222"/>
+<polygon points="-9.60,76.20 -5.40,76.20 -5.40,86.63 -9.60,86.63" style="fill:#222"/>
+<polygon points="-9.60,76.20 -5.40,76.20 -5.40,65.77 -9.60,65.77" style="fill:#222"/>
+<text x="-17.00" y="25.00" transform="scale(1,-1)" font-size="6" font-family="sans-serif" text-anchor="start" fill="#222">L facade, 3" legs + half facades</text>
+<polygon points="31.10,0.00 45.10,0.00 45.10,10.43 31.10,10.43" style="fill:#222"/>
+<polygon points="107.30,0.00 121.30,0.00 121.30,10.43 107.30,10.43" style="fill:#222"/>
+<polygon points="0.00,31.10 0.00,45.10 10.43,45.10 10.43,31.10" style="fill:#222"/>
+<polygon points="0.00,107.30 0.00,121.30 10.43,121.30 10.43,107.30" style="fill:#222"/>
+</g></svg>

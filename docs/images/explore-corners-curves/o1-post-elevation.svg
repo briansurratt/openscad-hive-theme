@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="306" height="323" viewBox="-8 -101.555 102.0 107.555">
+<rect x="-8" y="-101.555" width="102.0" height="107.555" fill="white"/>
+<text x="-5" y="-97.73" font-size="3.06" font-family="sans-serif" font-weight="bold">Post faces unfolded: one clip per facade, alternating height</text>
+<defs></defs>
+<g transform="scale(1,-1)">
+<polygon points="0.00,0.00 15.00,0.00 15.00,92.20 0.00,92.20" style="fill:#3f8f72;stroke:#1d4a3a;stroke-width:0.8"/>
+<polygon points="5.40,12.05 9.60,12.05 9.60,26.05 5.40,26.05" style="fill:#222"/>
+<polygon points="5.40,66.15 9.60,66.15 9.60,80.15 5.40,80.15" style="fill:none;stroke:#888;stroke-dasharray:1.5 1;stroke-width:0.5"/>
+<text x="7.50" y="4.50" transform="scale(1,-1)" font-size="3.5" font-family="sans-serif" text-anchor="middle" fill="#222">face A</text>
+<polygon points="17.00,0.00 32.00,0.00 32.00,92.20 17.00,92.20" style="fill:#3f8f72;stroke:#1d4a3a;stroke-width:0.8"/>
+<polygon points="22.40,12.05 26.60,12.05 26.60,26.05 22.40,26.05" style="fill:none;stroke:#888;stroke-dasharray:1.5 1;stroke-width:0.5"/>
+<polygon points="22.40,66.15 26.60,66.15 26.60,80.15 22.40,80.15" style="fill:#222"/>
+<text x="24.50" y="4.50" transform="scale(1,-1)" font-size="3.5" font-family="sans-serif" text-anchor="middle" fill="#222">face B</text>
+<polygon points="40.00,0.00 55.00,0.00 55.00,41.40 40.00,41.40" style="fill:#3f8f72;stroke:#1d4a3a;stroke-width:0.8"/>
+<polygon points="45.40,3.00 49.60,3.00 49.60,17.00 45.40,17.00" style="fill:#222"/>
+<polygon points="45.40,24.40 49.60,24.40 49.60,38.40 45.40,38.40" style="fill:none;stroke:#888;stroke-dasharray:1.5 1;stroke-width:0.5"/>
+<text x="47.50" y="4.50" transform="scale(1,-1)" font-size="3.5" font-family="sans-serif" text-anchor="middle" fill="#222">face A</text>
+<polygon points="57.00,0.00 72.00,0.00 72.00,41.40 57.00,41.40" style="fill:#3f8f72;stroke:#1d4a3a;stroke-width:0.8"/>
+<polygon points="62.40,3.00 66.60,3.00 66.60,17.00 62.40,17.00" style="fill:none;stroke:#888;stroke-dasharray:1.5 1;stroke-width:0.5"/>
+<polygon points="62.40,24.40 66.60,24.40 66.60,38.40 62.40,38.40" style="fill:#222"/>
+<text x="64.50" y="4.50" transform="scale(1,-1)" font-size="3.5" font-family="sans-serif" text-anchor="middle" fill="#222">face B</text>
+<text x="16.00" y="-92.70" transform="scale(1,-1)" font-size="3.5" font-family="sans-serif" text-anchor="middle" fill="#222">tall 92.2</text>
+<text x="58.00" y="-42.90" transform="scale(1,-1)" font-size="3.5" font-family="sans-serif" text-anchor="middle" fill="#222">low 41.4</text>
+</g></svg>
