@@ -1,6 +1,6 @@
 # Exploration: corners and curves
 
-Status: **exploring** (Q1–Q8 decided or pinned, decisions 62–72), no production code (decision 61). Date: 2026-12-19.
+Status: **settled** for corners and single-module curves (decisions 61–79). Concave curves pinned (71); 2x2 sweep post launch (73, #36).
 Milestones: v0.4 (R4 corners, issues #21, #22) and v0.5 (R5 curves, #23–#25).
 Sketches: `docs/images/explore-corners-curves/`, made by `tools/sketch_corners_curves.py` (plan views, to scale, plain facade depth D = 15mm).
 
