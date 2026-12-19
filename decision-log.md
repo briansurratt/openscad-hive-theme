@@ -79,6 +79,7 @@ Goal: a parametric OpenSCAD component system, printable on FDM in PLA, for recre
 | 70 | 2026-12-19 | Q6: Paving on curved tiles | **Straight grid, clipped** (Brian): the same world-aligned octagon grid as straight tiles, cut at the arc, so it continues seamlessly from neighbouring tiles. No arc border. Slivers thinner than `MIN_FEATURE` along the arc are to be checked when the tile is built. |
 | 71 | 2026-12-19 | Q7: When to design concave (inside-curve) facades? | **Inside round corners are definitely needed** (Brian), but pinned for now; timing (fillet with the round corner, or with the sweep) to be settled later. The fillet (C3) needs an arc radius under 6" to avoid knife-edge tips. |
 | 72 | 2026-12-19 | Q8: Clip slots on the round corner's arc | **One slot column at 45°** (Brian), the middle of the arc, instead of two at 22.5° and 67.5°. Tall: two clips (one per row); low: one. The curved facade is also held at both ends by end clips to the straight facades. |
+| 73 | 2026-12-19 | When to build the 2x2 curve sweep (C2)? | **After launch** (Brian). New milestone **Post launch**; issue #36. v0.5 covers the round corner (C1). |
 
 All design v2 open questions (P1–P7) resolved as of 2026-12-19.
 

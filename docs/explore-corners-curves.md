@@ -146,6 +146,8 @@ The design doc says "curves on 6" radii". That can mean two different pieces:
 | Inside of the turn | Sharp inside corner (use I1) | Curved (concave facade) or bare |
 | Prints in one piece? | Yes (facade chord 237mm, see 4.2) | No, split into segments |
 
+**Decision 73:** the sweep (C2) is deferred to the Post launch milestone (issue #36); v0.5 builds the round corner (C1).
+
 Both families keep their ends on the module grid, so straight runs connect at both ends with standard slots, and the paving stays in phase (4.4).
 
 ### 4.1a Concave curves without the sweep: the fillet (C3)
