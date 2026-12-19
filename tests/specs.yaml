@@ -30,6 +30,7 @@ support_tall_full:
   slot_kinds: {flat: 16}
   pitch_kinds: [flat]
   pegs: 4
+  holes: 4          # bottom sockets for stacking on a riser (decision 52)
 
 tile_full:
   footprint: ["MODULE", "TILE_T"]
@@ -52,4 +53,11 @@ tile_half:
   slots: 6
   slot_kinds: {flat: 6}
   pitch_kinds: [flat]
+  holes: 4
+
+riser_full:
+  footprint: ["MODULE", "MODULE"]
+  height: "RISER_H + PEG_H"
+  slots: 0          # decision 55
+  pegs: 4
   holes: 4

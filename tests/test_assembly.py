@@ -90,3 +90,60 @@ def test_clip_is_slot_minus_clearance():
     # the narrowest part of the clip (its neck) must still pass the slot's detent with clearance
     neck = r.echoes("CLIP_NECK_W")[0][0]
     assert neck == pytest.approx(CONST["SLOT_DETENT_W"] - 2 * c, abs=1e-6)
+
+
+# --- Stacking on a riser (decisions 52-55) ------------------------------------
+
+@pytest.fixture(scope="module")
+def riser():
+    return render("riser_full")
+
+
+def _xy(points):
+    return sorted((round(p[0], 2), round(p[1], 2)) for p in points)
+
+
+def test_riser_height_default():
+    """Decision 53: 0.25 above the tile for wiggle room in vertical alignment."""
+    assert CONST["RISER_H"] == pytest.approx(14.25)
+    assert CONST["RISER_H"] >= CONST["TILE_T"]
+
+
+def test_support_bottom_sockets_under_its_pegs(sup):
+    """A support's bottom sockets line up with the pegs of whatever it stands on."""
+    assert len(sup.holes()) == 4 and _xy(sup.holes()) == _xy(sup.pegs())
+    assert all(abs(h[2]) < TOL for h in sup.holes())
+
+
+def test_riser_sockets_match_support_pegs(sup, riser):
+    assert _xy(riser.holes()) == _xy(sup.pegs())
+    assert all(abs(h[2]) < TOL for h in riser.holes())
+
+
+def test_riser_pegs_match_support_sockets(sup, riser):
+    assert _xy(riser.pegs()) == _xy(sup.holes())
+    assert all(abs(p[2] - CONST["RISER_H"]) < TOL for p in riser.pegs())
+
+
+def test_riser_body_height(riser):
+    assert riser.mesh.extents[2] - CONST["PEG_H"] == pytest.approx(CONST["RISER_H"], abs=TOL)
+
+
+def test_riser_is_open_ring(riser):
+    """Decision 54: open in the middle, solid along the edges."""
+    c, ft, h = CONST["MODULE"] / 2, CONST["FRAME_T"], CONST["RISER_H"] / 2
+    assert not riser.mesh.contains([[c, c, h]])[0]
+    assert riser.mesh.contains([[ft / 2, c, h], [c, ft / 2, h]]).all()
+
+
+def test_second_layer_clears_neighbouring_walkway():
+    """The second-layer support starts RISER_H - TILE_T above the neighbouring walkway."""
+    upper_base = CONST["SUPPORT_H_TALL"] + CONST["RISER_H"]
+    walkway = CONST["WALK_H"](CONST["SUPPORT_H_TALL"])
+    assert upper_base - walkway == pytest.approx(CONST["RISER_H"] - CONST["TILE_T"])
+    assert upper_base >= walkway
+
+
+def test_socket_clears_peg():
+    """Sockets are as deep as tile holes, so a peg never holds the part up."""
+    assert CONST["HOLE_DEPTH"] > CONST["PEG_H"]

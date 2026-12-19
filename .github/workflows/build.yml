@@ -13,7 +13,7 @@ jobs:
       - name: Install OpenSCAD (headless)
         run: |
           sudo apt-get update
-          sudo apt-get install -y openscad
+          sudo apt-get install -y openscad xvfb
           openscad --version
 
       - uses: actions/setup-python@v5
@@ -28,6 +28,29 @@ jobs:
 
       - name: Geometry tests
         run: python -m pytest -v tests
+
+      - name: Check out base branch for before images
+        if: always()
+        run: |
+          git fetch --depth=1 origin ${{ github.base_ref || github.event.repository.default_branch }}
+          git worktree add /tmp/base FETCH_HEAD
+
+      - name: Render previews
+        if: always()
+        run: |
+          if [ -d /tmp/base ]; then export BASE_DIR=/tmp/base; fi
+          xvfb-run -a tools/render_previews.sh
+
+      - name: Dump previews to log
+        if: always() && contains(github.event.head_commit.message, '[dump-previews]')
+        run: for f in out/previews/*.png; do echo "BEGIN64 $f"; base64 -w0 "$f"; echo; echo "END64"; done
+
+      - name: Upload previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: previews-${{ github.sha }}
+          path: out/previews/*.png
 
       - name: Upload STLs
         if: always()

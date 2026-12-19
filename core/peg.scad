@@ -31,3 +31,14 @@ module peg_hole(at) {
     translate([at[0], at[1], at[2] - 1])
         linear_extrude(HOLE_DEPTH + 1) teardrop2d(HOLE_D);
 }
+
+// Socket negative opening downward on a z = at[2] underside, for parts printed
+// with the socket axis vertical (support, riser). Straight for HOLE_DEPTH, then a
+// 45° cone roof so it prints without support or a flat bridge.
+module peg_socket(at) {
+    echo("HOLE", at);
+    r = HOLE_D / 2;
+    // one revolved profile, so there is no seam (and no sliver ledge) at the cone base
+    translate(at) rotate_extrude($fn = 48)
+        polygon([[0, -1], [r, -1], [r, HOLE_DEPTH], [0, HOLE_DEPTH + r]]);
+}

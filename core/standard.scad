@@ -44,6 +44,9 @@ FIT_CLEARANCE  = 0.2;           // the one fit knob for every mating surface
 HOLE_D         = PEG_D + 2 * FIT_CLEARANCE;
 HOLE_DEPTH     = PEG_H + 0.6;
 
+// --- Riser (stacking supports, decisions 52-55) --------------------------------
+RISER_H        = 14.25;         // TILE_T + 0.25 wiggle room (decision 53)
+
 // --- Support frame -----------------------------------------------------------
 RING_H         = FRAME_T;       // bottom ring height
 TOP_H          = FRAME_T;       // top corner piece height
