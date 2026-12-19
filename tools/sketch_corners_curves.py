@@ -259,7 +259,7 @@ def round_corner():
     s.poly(annulus(0, 0, M, M + D, 0, 90), FACADE)
     s.rect(M, -M, D, M, FACADE)
     s.rect(-M, M, M, D, FACADE)
-    for a in (22.5, 67.5):
+    for a in (45,):
         c = (M * math.cos(math.radians(a)), M * math.sin(math.radians(a)))
         t = (-math.sin(math.radians(a)), math.cos(math.radians(a)))
         n = (math.cos(math.radians(a)), math.sin(math.radians(a)))

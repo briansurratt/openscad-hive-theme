@@ -1,6 +1,6 @@
 # Exploration: corners and curves
 
-Status: **exploring** (Q1–Q6 decided, decisions 62–70), no production code (decision 61). Date: 2026-12-19.
+Status: **exploring** (Q1–Q8 decided or pinned, decisions 62–72), no production code (decision 61). Date: 2026-12-19.
 Milestones: v0.4 (R4 corners, issues #21, #22) and v0.5 (R5 curves, #23–#25).
 Sketches: `docs/images/explore-corners-curves/`, made by `tools/sketch_corners_curves.py` (plan views, to scale, plain facade depth D = 15mm).
 
@@ -157,6 +157,7 @@ The round corner (C1) has no concave face: its inside is a sharp corner. A conca
 - At a 6" arc radius the arc meets the cell edges tangentially, so the support, tile and facade all run out to knife-edge tips that can't be printed (red dashed arc).
 - A smaller radius, such as 4.5", leaves 1.5" straight flats at each end, where standard slots and pegs can go, and the facade ends square.
 - It replaces the inside L at a corner where a rounded courtyard is wanted.
+- **Decision 71:** inside round corners are definitely needed; pinned for now.
 
 ### 4.2 Printer bed and segmenting
 
@@ -178,7 +179,7 @@ Chord and depth (sagitta) of the outer arc, in mm:
 
 - **Radial ends:** flat faces, standard slots at 1.5" and 4.5" from the inner edge. They match straight pieces and each other.
 - **Arc faces (facade to support):** slots cut radially into the arc. Across a 14mm slot mouth the arc bows only 0.08mm at r = 305 and 0.16mm at r = 152, so the standard clip works unchanged.
-- **Where on the arc:** a new rule is needed. Simplest: equal angles per segment (for example at 22.5° and 67.5° on C1), so facade segments match support segments one to one.
+- **Where on the arc:** **decided for C1 (decision 72): one slot column at 45°**, the middle of the arc. That gives two clips on the tall height (one per row) and one on the low height, and the curved facade is also held at both ends by end clips to the straight facades. The sweep's rule is still open; one column in the middle of each segment would follow the same idea.
 - **Facade segment ends:** radial faces with the standard on-edge end slots.
 
 ### 4.4 Paving on curves
@@ -218,8 +219,8 @@ flowchart TD
     Q3 --> Q4[Q4 Which curve family first<br/>decided: C1 round corner]
     Q4 --> Q5[Q5 Printer bed size<br/>decided: 256mm, 45-degree sweep segments]
     Q5 --> Q6[Q6 Paving on curves<br/>decided: straight grid, clipped]
-    Q6 --> Q7[Q7 Concave facades in scope?]
-    Q7 --> Q8[Q8 Slot positions on arcs]
+    Q6 --> Q7[Q7 Concave facades in scope?<br/>decided: needed, pinned for later]
+    Q7 --> Q8[Q8 Slot positions on arcs<br/>decided for C1: one column at 45 degrees]
 ```
 
 Answers go in `decision-log.md` from decision 62.
