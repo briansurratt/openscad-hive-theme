@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="465" height="493" viewBox="82.39999999999998 -328.79999999999995 232.39999999999998 246.39999999999998">
 <rect x="82.39999999999998" y="-328.79999999999995" width="232.39999999999998" height="246.39999999999998" fill="white"/>
-<text x="85.39999999999998" y="-318.79999999999995" font-size="8" font-family="sans-serif" font-weight="bold">Inside corner: the problem</text>
+<text x="85.39999999999998" y="-318.79999999999995" font-size="8.00" font-family="sans-serif" font-weight="bold">Inside corner: the problem</text>
 <defs></defs>
 <g transform="scale(1,-1)">
 <line x1="76.20" y1="82.40" x2="76.20" y2="314.80" style="stroke:#e6e6e6;stroke-width:0.4"/>

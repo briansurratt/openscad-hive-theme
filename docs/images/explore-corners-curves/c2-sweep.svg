@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="468" height="665" viewBox="-25 -348.79999999999995 359.79999999999995 511.19999999999993">
 <rect x="-25" y="-348.79999999999995" width="359.79999999999995" height="511.19999999999993" fill="white"/>
-<text x="-22" y="-338.79999999999995" font-size="8" font-family="sans-serif" font-weight="bold">C2 sweep: band from r = 6" to 12" in a 2 × 2 footprint, two 45° segments</text>
+<text x="-22" y="-338.79999999999995" font-size="8.00" font-family="sans-serif" font-weight="bold">C2 sweep: band from r = 6" to 12" in a 2 × 2 footprint, two 45° segments</text>
 <defs></defs>
 <g transform="scale(1,-1)">
 <line x1="-25.40" y1="-162.40" x2="-25.40" y2="334.80" style="stroke:#e6e6e6;stroke-width:0.4"/>

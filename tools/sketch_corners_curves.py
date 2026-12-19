@@ -69,12 +69,13 @@ class Sketch:
 
     def save(self, name):
         w, h = self.x1 - self.x0, self.y1 - self.y0
-        th = 14
+        fs = min(8.0, w / len(self.title) * 1.8)
+        th = fs * 1.75
         svg = [
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{w * self.scale:.0f}" '
             f'height="{(h + th) * self.scale:.0f}" viewBox="{self.x0} {-self.y1 - th} {w} {h + th}">',
             f'<rect x="{self.x0}" y="{-self.y1 - th}" width="{w}" height="{h + th}" fill="white"/>',
-            f'<text x="{self.x0 + 3}" y="{-self.y1 - 4}" font-size="8" font-family="sans-serif" '
+            f'<text x="{self.x0 + 3}" y="{-self.y1 - fs / 2}" font-size="{fs:.2f}" font-family="sans-serif" '
             f'font-weight="bold">{self.title}</text>',
             f"<defs>{''.join(self.defs)}</defs>",
             '<g transform="scale(1,-1)">',
@@ -149,6 +150,11 @@ def outside(name, title, variant):
         end_slot(s, c, (r2, -r2), (r2, r2))
         end_slot(s, c, (-r2, r2), (r2, r2))
         s.text(-D - 2, -D - 10, "45° mitre", 6, "start")
+    elif variant == "wrap_full":
+        s.poly([(-D, -D), (M, -D), (M, 0), (0, 0), (0, M), (-D, M)], FACADE_ALT)
+        end_slot(s, (M, -D / 2), (-1, 0), (0, 1))
+        end_slot(s, (-D / 2, M), (0, -1), (1, 0))
+        s.text(-D - 2, -D - 10, "L facade, full 6\" legs (2 back slots per leg per row)", 6, "start")
     elif variant == "wrap":
         s.poly([(-D, -D), (H, -D), (H, 0), (0, 0), (0, H), (-D, H)], FACADE_ALT)
         s.rect(H, -D, H, D, FACADE)
@@ -196,6 +202,46 @@ def inside(name, title, variant):
     face_slots(s, (M, M), (2 * M, M), (0, 1))
     face_slots(s, (M, M), (M, 2 * M), (1, 0))
     s.save(name)
+
+
+def post_detail():
+    """Close-up of the post: end slots at the same height on both faces cross."""
+    s = Sketch(-D - 14, -D - 14, 30, 30, "Post close-up: same-height end slots cross", 6)
+    s.grid()
+    s.rect(0, 0, 30, 30, SUPPORT)
+    s.rect(0, -D, 30, D, FACADE)
+    s.rect(-D, 0, D, 30, FACADE)
+    s.rect(-D, -D, D, D, POST)
+    end_slot(s, (0, -D / 2), (-1, 0), (0, 1))
+    end_slot(s, (-D / 2, 0), (0, -1), (1, 0))
+    s.rect(-9.6, -9.6, 4.2, 4.2, CLASH)
+    s.text(-D / 2, -D - 6, "clash where both", 3.5)
+    s.text(-D / 2, -D - 10, "slots cross", 3.5)
+    s.save("o1-post-detail.svg")
+
+
+def post_elevation():
+    """Post unfolded: face toward facade A and face toward facade B, tall and low."""
+    def slot(s, x, z):
+        s.rect(x - 2.1, z - 7, 4.2, 14, SLOT)
+
+    def ghost(s, x, z):
+        s.rect(x - 2.1, z - 7, 4.2, 14, "fill:none;stroke:#888;stroke-dasharray:1.5 1;stroke-width:0.5")
+
+    tall, low = 92.2, 41.4
+    s = Sketch(-8, -6, 4 * D + 34, tall + 4, "Post faces unfolded: one clip per facade, alternating height", 3)
+    x = 0
+    for h, zs in ((tall, (19.05, tall - 19.05)), (low, (10.0, low - 10.0))):
+        for face, keep in (("A", 0), ("B", 1)):
+            s.rect(x, 0, D, h, POST)
+            for i, z in enumerate(zs):
+                (slot if i == keep else ghost)(s, x + D / 2, z)
+            s.text(x + D / 2, -4.5, f"face {face}", 3.5)
+            x += D + 2
+        x += 6
+    s.text(D + 1, tall + 0.5, "tall 92.2", 3.5)
+    s.text(3 * D + 13, low + 1.5, "low 41.4", 3.5)
+    s.save("o1-post-elevation.svg")
 
 
 # --------------------------------------------------------------------------- curves
@@ -272,6 +318,9 @@ if __name__ == "__main__":
     outside("o2-extended-end.svg", "O2 extended facade end", "extend")
     outside("o3-mitre.svg", "O3 mitred ends", "mitre")
     outside("o4-wrap.svg", "O4 L-shaped corner facade", "wrap")
+    outside("o4b-wrap-full.svg", "O4b L facade with full-length legs", "wrap_full")
+    post_detail()
+    post_elevation()
     inside("i0-clash.svg", "Inside corner: the problem", "clash")
     inside("i1-shortened.svg", "I1 shortened facade", "short")
     inside("i2-mitre.svg", "I2 mitred ends", "mitre")

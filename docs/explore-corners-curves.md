@@ -1,6 +1,6 @@
 # Exploration: corners and curves
 
-Status: **exploring**, no production code (decision 61). Date: 2026-12-19.
+Status: **exploring** (Q1 decided, decision 62), no production code (decision 61). Date: 2026-12-19.
 Milestones: v0.4 (R4 corners, issues #21, #22) and v0.5 (R5 curves, #23–#25).
 Sketches: `docs/images/explore-corners-curves/`, made by `tools/sketch_corners_curves.py` (plan views, to scale, plain facade depth D = 15mm).
 
@@ -49,7 +49,36 @@ The problem is only the facade depth D (15mm plus relief) standing outside the s
 | O3 mitred ends | Mitred variant of every facade (both hands) | Cleanest seam | Slot sits on a 21mm mitre face, diagonal into the body. Both facades must be the same depth. Doubles the variants. |
 | O4 L-shaped facade | 1 L per sub-pattern and height, plus half facades | Pattern wraps round the corner, like the kit sheet's L pieces | Forces half facades next to every corner. L parts are large and per pattern. |
 
-### 3.3 The plain end zone (proposed rule for v0.3)
+### 3.3 Outside corner: chosen design (decision 62)
+
+**Corner post for most corners**, with the L-shaped facade kept for feature corners.
+
+#### Corner post (O1)
+
+| Post close-up | Post faces unfolded |
+|---|---|
+| ![post detail](images/explore-corners-curves/o1-post-detail.svg) | ![post elevation](images/explore-corners-curves/o1-post-elevation.svg) |
+
+- **Size:** a 15 × 15mm core, `FACADE_H` tall (92.2 tall, 41.4 low). Hive relief (rib, buttress, spire) goes on the two outward faces only, so it never touches a facade.
+- **Finding: the end slots cross.** Both facades put their end slots at the same heights, 7.5mm from the back. Inside a 15mm post the two pockets meet in the middle (red square). This doesn't depend on the post size: both pockets lie within 10.43mm of the corner, so a bigger post doesn't help.
+- **Fix: one clip per facade, at alternating heights.** Face A takes the facade's bottom end slot, face B takes the top one. Each facade still has its full set of clips into the support, plus one into the post, and the post holds by two clips in two planes, as Brian expected. No change to the facades or to v0.1.
+- **No left and right hands:** every outside corner is the same geometry turned, so one post per height fits all four corners of a square rampart.
+- **Low height finding:** at 41.4mm, the 0.75" end-slot inset puts the two 14mm-tall end slots 3.3mm apart, so they merge into one pocket. The low facade (issue #10, v0.2) needs its own inset; about 10mm gives two separate slots (3mm below, 7mm between, 3.4mm above). The sketch uses 10mm. This is the one measurement this exploration says to change, and it is a v0.2 part, not v0.1.
+
+#### L-shaped facade (O4), for feature corners
+
+| 3" legs | Full 6" legs (O4b) |
+|---|---|
+| ![O4](images/explore-corners-curves/o4-wrap.svg) | ![O4b](images/explore-corners-curves/o4b-wrap-full.svg) |
+
+- **3" legs:** each leg covers half a support face, so it lines up with only one support slot column (the slot 1.5" from the corner). That is one clip per leg on the low height and two (one column, two rows) on the tall height. This is the weakness Brian pointed out, and it forces half facades beside the corner.
+- **Full 6" legs (O4b):** each leg covers a whole support face, so it gets both slot columns, the same as a standard facade. It replaces both facades on the corner support plus the corner itself, and its leg ends join standard facades with normal end slots. The pattern wraps the corner with no seam, and nothing crosses, because the corner is solid.
+- **Size:** about 167 × 167mm in plan and 92mm tall, printed upright. That fits a 250mm-class bed.
+- **Cost:** one L per sub-pattern and height, so keep it for sub-patterns where a wrapped corner matters (a buttressed tower corner, for example).
+
+If O4 is wanted, full 6" legs look better than 3" legs on every count except part size.
+
+### 3.4 The plain end zone (proposed rule for v0.3)
 
 Every corner option assumes facade ends are the plain 15mm body. If a sub-pattern's relief runs right to the end, then a corner post has to grow to the deepest relief, and an inside corner (below) clashes with relief.
 
@@ -61,7 +90,7 @@ Proposed rule: **relief stops a fixed distance short of each facade end** (the "
 
 The end-zone length is a question (Q2). A guide: at least D, so a shortened inside facade never touches relief.
 
-### 3.4 Inside corner options
+### 3.5 Inside corner options
 
 | The problem | I1 shortened facade |
 |---|---|
@@ -138,19 +167,20 @@ Open frames like the straight supports: bottom ring and top pieces follow the ar
 | v0.1 measurement | Corners | Curves |
 |---|---|---|
 | `FACADE_BODY` 15 | Unchanged; becomes the end-zone depth | Unchanged |
-| End slots centred in the 15mm depth, 0.75" from bottom and top | Used as is by the O1 post and I1 | Used as is on radial ends |
+| End slots centred in the 15mm depth, 0.75" from bottom and top | Tall: used as is (post takes one per facade). Low: the 0.75" inset makes the two slots overlap at 41.4mm, so the low facade needs about 10mm (v0.2, #10) | Used as is on radial ends |
 | `SLOT_FIRST` 1.5", `SLOT_PITCH` 3" | Unchanged | Radial ends unchanged; arcs need their own rule |
 | Facade length = module | Unchanged (O1); plus one shortened variant (I1) | n/a |
 | Support frame, pegs | Unchanged, no corner supports | New curved frames, same standards |
 | Tile edge slots | Unchanged | Radial ends unchanged |
 
-Nothing measured in v0.1 needs to change. The one rule to add before v0.3 is the plain end zone.
+Nothing measured in v0.1 needs to change. Before v0.2's low facades, the end-slot inset needs a low-height value. Before v0.3, add the plain end zone rule.
 
 ## 6. Questions (asked one at a time)
 
 ```mermaid
 flowchart TD
-    Q1[Q1 Outside corner approach<br/>rec: O1 corner post] --> Q2[Q2 Plain end zone on facades<br/>rec: yes, length ≥ D]
+    Q1[Q1 Outside corner approach<br/>decided: O1 post, O4b for feature corners] --> Q1b[Q1b Low facade end-slot inset<br/>rec: about 10mm, two slots]
+    Q1b --> Q2[Q2 Plain end zone on facades<br/>rec: yes, length ≥ D]
     Q2 --> Q3[Q3 Inside corner approach<br/>rec: I1 shortened facade]
     Q3 --> Q4[Q4 Which curve family first<br/>rec: C1 round corner]
     Q4 --> Q5[Q5 Printer bed size<br/>sets the segment angle]
@@ -159,7 +189,7 @@ flowchart TD
     Q7 --> Q8[Q8 Slot positions on arcs]
 ```
 
-Answers go in `decision-log.md`, starting at decision 62.
+Answers go in `decision-log.md` from decision 62.
 
 ## 7. Cheap print checks before full parts
 

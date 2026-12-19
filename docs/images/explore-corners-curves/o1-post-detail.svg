@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="354" height="381" viewBox="-29.0 -34.425 59.0 63.425">
+<rect x="-29.0" y="-34.425" width="59.0" height="63.425" fill="white"/>
+<text x="-26.0" y="-31.264285714285712" font-size="2.53" font-family="sans-serif" font-weight="bold">Post close-up: same-height end slots cross</text>
+<defs></defs>
+<g transform="scale(1,-1)">
+<line x1="-50.80" y1="-29.00" x2="-50.80" y2="30.00" style="stroke:#e6e6e6;stroke-width:0.4"/>
+<line x1="-25.40" y1="-29.00" x2="-25.40" y2="30.00" style="stroke:#e6e6e6;stroke-width:0.4"/>
+<line x1="0.00" y1="-29.00" x2="0.00" y2="30.00" style="stroke:#b0b0b0;stroke-width:0.8;stroke-dasharray:4 3"/>
+<line x1="25.40" y1="-29.00" x2="25.40" y2="30.00" style="stroke:#e6e6e6;stroke-width:0.4"/>
+<line x1="-29.00" y1="-50.80" x2="30.00" y2="-50.80" style="stroke:#e6e6e6;stroke-width:0.4"/>
+<line x1="-29.00" y1="-25.40" x2="30.00" y2="-25.40" style="stroke:#e6e6e6;stroke-width:0.4"/>
+<line x1="-29.00" y1="0.00" x2="30.00" y2="0.00" style="stroke:#b0b0b0;stroke-width:0.8;stroke-dasharray:4 3"/>
+<line x1="-29.00" y1="25.40" x2="30.00" y2="25.40" style="stroke:#e6e6e6;stroke-width:0.4"/>
+<polygon points="0.00,0.00 30.00,0.00 30.00,30.00 0.00,30.00" style="fill:#d9d9d9;stroke:#555;stroke-width:0.8"/>
+<polygon points="0.00,-15.00 30.00,-15.00 30.00,0.00 0.00,0.00" style="fill:#8cc7ae;stroke:#2f6b55;stroke-width:0.8"/>
+<polygon points="-15.00,0.00 0.00,0.00 0.00,30.00 -15.00,30.00" style="fill:#8cc7ae;stroke:#2f6b55;stroke-width:0.8"/>
+<polygon points="-15.00,-15.00 0.00,-15.00 0.00,0.00 -15.00,0.00" style="fill:#3f8f72;stroke:#1d4a3a;stroke-width:0.8"/>
+<polygon points="0.00,-9.60 0.00,-5.40 -10.43,-5.40 -10.43,-9.60" style="fill:#222"/>
+<polygon points="-9.60,0.00 -5.40,0.00 -5.40,-10.43 -9.60,-10.43" style="fill:#222"/>
+<polygon points="-9.60,-9.60 -5.40,-9.60 -5.40,-5.40 -9.60,-5.40" style="fill:#e05a5a;fill-opacity:0.55;stroke:#a00;stroke-width:0.6"/>
+<text x="-7.50" y="21.00" transform="scale(1,-1)" font-size="3.5" font-family="sans-serif" text-anchor="middle" fill="#222">clash where both</text>
+<text x="-7.50" y="25.00" transform="scale(1,-1)" font-size="3.5" font-family="sans-serif" text-anchor="middle" fill="#222">slots cross</text>
+</g></svg>
