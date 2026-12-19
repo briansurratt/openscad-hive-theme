@@ -92,6 +92,15 @@ Goal: a parametric OpenSCAD component system, printable on FDM in PLA, for recre
 | 77 | 2026-12-19 | Facade end slots on the 3" curve | **Straight 12.5mm ends before the curve** (Brian): the arc facade stays straight until there's room for the adjacent wall's end clip, rather than a custom clip. The 3" support becomes a 3" × 3" square with its outer corner rounded at r = 63.7mm (76.2 − 12.5), with 12.5mm flats under the facade tails. The 45° arc slot keeps the standard clip; a small flat patch at that slot is the fallback if the print coupon shows a poor seat. |
 | 78 | 2026-12-19 | Straight ends on the 6" round corner too? | **No, only the 3" pieces** (Brian). Checked: a straight 10.43mm end slot in the 6" arc facade drifts 0.34mm outward over its depth, leaving 5.1mm of wall in front and 5.7mm behind (5.4 nominal). For comparison, the 3" arc without tails would leave 4.8mm, so the tails there are margin (for front relief), not a necessity. |
 | 79 | 2026-12-19 | Validate the 3" curve by print | **Test print during #37** (Brian): a coupon of the 3" curve to check the end clip in the 12.5mm straight end (and whether the tails are needed) and the 45° arc clip seat. Added to #37 with the `pending-print` label. |
+| 80 | 2026-12-19 | #39 bowls: bowl diameter | **2" (50.8mm)** (Brian). A small bowl, well inside the plinth top. |
+| 81 | 2026-12-19 | #39: plinth height | **3" (76.2mm)** (Brian), the tall support height. |
+| 82 | 2026-12-19 | #39: plinth shape | **Tapered pedestal** (Brian): 3" × 3" foot narrowing to about a 2" top under the bowl, like the white pedestals in the issue's reference. Taper kept within 45° so it prints without supports. |
+| 83 | 2026-12-19 | #39: how the bowl locates on the plinth and the 3" × 3" tile | **The bowl's flat foot drops into a shallow round pocket** (Brian), sized with FIT_CLEARANCE. The bowl still stands flat on a bare table, and lifts off. |
+| 84 | 2026-12-19 | #39: the special 3" × 3" floor tile | **A standard 14mm octagon-paved ground tile at 3" × 3"** (Brian), with clip slots on all four edges and the bowl pocket in the middle; also fits the 3" × 3" support (decision 76). |
+| 85 | 2026-12-19 | #39: plinth base | **Parameter `integrated_base`** (Brian). True: the plinth is built on a 14mm 3" × 3" tile base with the usual edge clip slots, as one part. False: the plinth is built without the base and stands freely on the table or a tile. |
+| 86 | 2026-12-19 | #39: bowl detail in the first version | **Smooth shallow dish with rim spikes only** (Brian). Ribs, rolled rim and lid go to follow-up issue #50. |
+| 87 | 2026-12-19 | #39: share the plinth with braziers (#30) and covers (#41)? | **No, a bowl-only plinth for now** (Brian). Extract a shared module when #30 or #41 actually needs it. |
+| 88 | 2026-12-19 | #39: what's in the bowl | **Empty dish** (Brian). Water, fire or plants come from paint or later issues. |
 
 All design v2 open questions (P1–P7) resolved as of 2026-12-19.
 
