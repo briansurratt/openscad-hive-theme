@@ -53,11 +53,11 @@ BRACE_W        = 10;            // diagonal brace width (perpendicular)
 // --- Facade ------------------------------------------------------------------
 END_SLOT_INSET = 0.75 * GRID;   // end-slot centre from the facade's bottom and top
 
-// --- Walkway paving (decision 11: painted) ------------------------------------
-PAVE_PITCH     = 1.5 * GRID;    // 38.1 slabs, 4 × 4 per full tile
-PAVE_BORDER_W  = 3;             // raised border band width
-PAVE_RECESS    = 0.8;           // slab field below the border (45° chamfered edge)
-PAVE_GROOVE    = 1.0;           // V-groove depth between slabs (45° flanks)
+// --- Walkway paving: octagon-and-dot, 4.8.8 (decisions 46-50) --------------------
+OCT_PITCH      = 0.5 * GRID;    // 12.7: 12 x 12 octagons per full tile, 6 x 12 per half
+OCT_GROOVE_W   = 2.0;           // groove width at the stone tops (>= 2 * depth: 45° flanks or flatter)
+OCT_GROOVE_D   = 1.0;           // groove depth below the octagon tops
+OCT_DOT_DROP   = 0.6;           // dots sit this far below the octagon tops (jade accent)
 
 // --- Print rules (decision 4) -------------------------------------------------
 MIN_FEATURE    = 1.6;           // 4 perimeters at 0.4 mm

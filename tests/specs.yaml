@@ -45,3 +45,11 @@ facade_tall_full_plain:
   slots: 8
   slot_kinds: {flat: 4, edge: 4}
   pitch_kinds: [flat]
+
+tile_half:
+  footprint: ["HALF", "TILE_T"]
+  height: "MODULE"
+  slots: 6
+  slot_kinds: {flat: 6}
+  pitch_kinds: [flat]
+  holes: 4

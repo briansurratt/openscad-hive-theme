@@ -87,6 +87,9 @@ Every system dimension comes from `core/standard.scad`.
 | `SLOT_PITCH` | 3 × `GRID` = 76.2, first slot at 1.5" from a module end | 34 |
 | `PEG_D` / `PEG_H` / `PEG_INSET` | ~5 / ~4 / ~6 (from the reference; dome-tipped) | reference |
 | `FIT_CLEARANCE` | 0.2 (one knob for every mating surface) | — |
+| `OCT_PITCH` | 0.5 × `GRID` = 12.7 (octagon paving) | 46 |
+| `OCT_GROOVE_W` / `OCT_GROOVE_D` | 2.0 / 1.0, parameters (width ≥ 2 × depth) | 50 |
+| `OCT_DOT_DROP` | 0.6 | 49 |
 | `MIN_FEATURE`, `MAX_OVERHANG` | 1.6, 45° | 4 |
 
 **Clip** (derived): two mirror-image tapered halves, each matching the slot minus `FIT_CLEARANCE`. About 20.9 long, 14 wide at the middle, 4.2 − 2 × clearance thick.
@@ -115,7 +118,7 @@ All four have corner pegs on top, and clip slots on all four outer faces at `SLO
 | `tile_full` | 6" × 6" × 14 | Peg holes underneath at the corners; edge slots at mid-thickness at `SLOT_PITCH`; recesses underneath for clearance over the support's top clips (as in the reference) |
 | `tile_half` | 3" × 6" × 14 | |
 
-The top surface is Hive paving: stone slabs with a raised border band, painted (decision 11).
+The top surface is octagon-and-dot (4.8.8) paving on a 0.5" pitch: 12 × 12 octagons per full tile, 6 × 12 per half, with the dots sunk 0.6mm for jade accents. There is no raised border; the pattern runs edge to edge and continues seamlessly across tile joints (decisions 46–50). Painted (decision 11). Background: `docs/explore-octagon-paving.md`.
 
 ### 5.4 Facades (one family per height)
 

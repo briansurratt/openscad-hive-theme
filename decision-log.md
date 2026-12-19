@@ -54,6 +54,17 @@ Goal: a parametric OpenSCAD component system, printable on FDM in PLA, for recre
 
 | 41 | 2026-12-19 | Where do project resources live? | GitHub repo **briansurratt/openscad-hive-theme**. Move the project there once the v2 R1 agent finishes, bringing the full local history (old R1 + v2). |
 
+| 42 | 2026-12-19 | Review of v2 R1 | Brian: "all looks good." V2R1-1…13 accepted as implemented. Physical fit test (`fit_test` + clips) to be printed and verified by Brian later; results may revise clip interference, slot roofs, or tile printing (brim). |
+| 43 | 2026-12-19 | Keep tile edge slots, given pegged tiles can't slide onto clips? | **Keep them for now.** As in the reference, the same walkway tiles are also laid directly on the table as ground tiles (cf. decision 18), and there they join edge to edge with clips. On supports, tile-to-tile clips are optional: pegs and the clipped supports hold the tiles in line. Underside pockets stay omitted (V2R1). |
+| 44 | 2026-12-19 | Physical check: support + tile | **Verified by print.** Brian printed `support_tall_full` and `tile_full`; they fit well together. `FIT_CLEARANCE` 0.2 confirmed for peg/hole. Still to verify by print: clip snap and strength, flat and on-edge slots (`fit_test`), facade. |
+| 45 | 2026-12-19 | Does paving need to work as a movement grid? | **No.** Brian plays wargames that measure absolute distances, not square-based movement, so lining up with a grid is not a criterion for paving scale. Octagon paving exploration continues; a 0.5" (12.7mm) spacing preview has been rendered. |
+| 46 | 2026-12-19 | Octagon paving spacing | **0.5" (12.7mm) pitch**: 12×12 octagons on a full tile, 6×12 on a half; octagons ~10.7mm across, dots ~3.3mm with 2mm grooves; seamless across tile joints. |
+| 47 | 2026-12-19 | Octagon paving vs 4×4 slabs | **Replace the slabs.** Octagon paving (0.5") is the only walkway tile surface. |
+| 48 | 2026-12-19 | Tile border with octagon paving | **Drop the 3mm raised border**: the pattern runs edge to edge and continues across joints. Supersedes the border part of decision 11 and V2R1 paving. |
+| 49 | 2026-12-19 | Octagon paving dots | **Sunk 0.6mm** below the octagon tops (as prototyped, `OCT_DOT_DROP`). |
+| 50 | 2026-12-19 | Octagon groove size | **Parameter**: groove width and depth adjustable, default **2mm wide × 1mm deep**, 45° sides. Width must stay ≥ `MIN_FEATURE` and keep dots ≥ `MIN_FEATURE`. Implied by decisions 46–48: dots on tile edges are split between neighbouring tiles. Still to verify by print: the exactly-45° groove sides when printed on edge. |
+| 51 | 2026-12-19 | Octagon paving release | Merged `explore/octagon-paving` into `master` and adopted it: `tile_full` and `tile_half` use 0.5" octagon-and-dot paving edge to edge; slab paving, `PAVE_*` constants and exploration variants removed; groove width and depth are independent parameters (width ≥ 2 × depth enforced by an OpenSCAD assert and a test); new `tests/test_paving.py`; preview tool `tools/preview_tile.scad`. |
+
 All design v2 open questions (P1–P7) resolved as of 2026-12-19.
 
 ## Proposed in the design doc (awaiting review)

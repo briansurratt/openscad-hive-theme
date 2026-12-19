@@ -10,9 +10,9 @@ use <parts/tiles/tile.scad>
 use <parts/facades/facade.scad>
 use <parts/test/fit_test.scad>
 
-part = "support_tall_full"; // [clip, fit_test, support_tall_full, tile_full, facade_tall_full_plain]
+part = "support_tall_full"; // [clip, fit_test, support_tall_full, tile_full, tile_half, facade_tall_full_plain]
 
-PARTS = ["clip", "fit_test", "support_tall_full", "tile_full", "facade_tall_full_plain"];
+PARTS = ["clip", "fit_test", "support_tall_full", "tile_full", "tile_half", "facade_tall_full_plain"];
 
 ID = [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]];
 // Tile: stand on its use y = 0 edge, paving facing -Y in print (decision 38).
@@ -21,7 +21,7 @@ TILE_TF = [[1,0,0,0],[0,0,-1,TILE_T],[0,1,0,0],[0,0,0,1]];
 CLIP_TF = [[1,0,0,SLOT_MOUTH_W / 2 - FIT_CLEARANCE],[0,1,0,SLOT_D - FIT_CLEARANCE],[0,0,1,0],[0,0,0,1]];
 
 function print_tf(name) =
-    name == "tile_full" ? TILE_TF :
+    (len(name) > 4 && name[0] == "t" && name[1] == "i") ? TILE_TF :  // every tile_* part
     name == "clip" ? CLIP_TF : ID;
 
 module render_part(name) {
@@ -31,6 +31,7 @@ module render_part(name) {
         else if (name == "fit_test") fit_test();
         else if (name == "support_tall_full") support_tall_full();
         else if (name == "tile_full") tile_full();
+        else if (name == "tile_half") tile_half();
         else if (name == "facade_tall_full_plain") facade_tall_full_plain();
         else assert(false, str("unknown part: ", name, " (known: ", PARTS, ")"));
     }
