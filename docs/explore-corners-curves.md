@@ -1,6 +1,6 @@
 # Exploration: corners and curves
 
-Status: **exploring** (Q1–Q3 decided, decisions 62–65), no production code (decision 61). Date: 2026-12-19.
+Status: **exploring** (Q1–Q4 decided, decisions 62–68), no production code (decision 61). Date: 2026-12-19.
 Milestones: v0.4 (R4 corners, issues #21, #22) and v0.5 (R5 curves, #23–#25).
 Sketches: `docs/images/explore-corners-curves/`, made by `tools/sketch_corners_curves.py` (plan views, to scale, plain facade depth D = 15mm).
 
@@ -203,7 +203,7 @@ flowchart TD
     Q1[Q1 Outside corner approach<br/>decided: O1 post, O4b for feature corners] --> Q1b[Q1b Low facade end-slot inset<br/>decided: two slots, about 10mm]
     Q1b --> Q2[Q2 Plain end zone on facades<br/>decided: per sub-pattern, ends never under 15mm]
     Q2 --> Q3[Q3 Inside corner approach<br/>decided: inside L, 6-inch and 3-inch legs]
-    Q3 --> Q4[Q4 Which curve family first<br/>rec: C1 round corner]
+    Q3 --> Q4[Q4 Which curve family first<br/>decided: C1 round corner]
     Q4 --> Q5[Q5 Printer bed size<br/>sets the segment angle]
     Q5 --> Q6[Q6 Paving on curves<br/>rec: world-aligned, clipped]
     Q6 --> Q7[Q7 Concave facades in scope?]
