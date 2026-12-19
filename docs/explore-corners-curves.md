@@ -1,6 +1,6 @@
 # Exploration: corners and curves
 
-Status: **exploring** (Q1, Q1b and Q2 decided, decisions 62–64), no production code (decision 61). Date: 2026-12-19.
+Status: **exploring** (Q1–Q3 decided, decisions 62–65), no production code (decision 61). Date: 2026-12-19.
 Milestones: v0.4 (R4 corners, issues #21, #22) and v0.5 (R5 curves, #23–#25).
 Sketches: `docs/images/explore-corners-curves/`, made by `tools/sketch_corners_curves.py` (plan views, to scale, plain facade depth D = 15mm).
 
@@ -107,6 +107,12 @@ The end-zone length is a question (Q2). A guide: at least D, so a shortened insi
 | I2 mitred ends | Mitred inside variant of every facade (both hands) | Cleanest seam | Same costs as O3. |
 | I3 inside L facade | 1 L per pattern and height, plus half facades | Pattern wraps | Same costs as O4. |
 
+#### Chosen: inside L facade (decision 65)
+
+![I3b](images/explore-corners-curves/i3b-wrap-full.svg)
+
+Brian chose the inside L: one custom piece instead of two, the simplest to use, and probably the easiest to theme, at the cost of a bigger print. Proposed: **full 6" legs** (I3b), like the outside L (O4b). Each leg covers a whole inner support face, so it gets both slot columns, and no half facades are needed beside the corner. The leg ends join standard facades with normal end slots. About 152 × 152mm in plan, 92mm tall, printed upright: fits a 250mm-class bed. One per sub-pattern and height.
+
 With the end zone rule, I1 is a parameter on the existing facade module (`end_trim = FACADE_BODY` at one end), not new geometry.
 
 ## 4. Curves
@@ -184,7 +190,7 @@ Nothing measured in v0.1 needs to change. Before v0.2's low facades, the end-slo
 flowchart TD
     Q1[Q1 Outside corner approach<br/>decided: O1 post, O4b for feature corners] --> Q1b[Q1b Low facade end-slot inset<br/>decided: two slots, about 10mm]
     Q1b --> Q2[Q2 Plain end zone on facades<br/>decided: per sub-pattern, ends never under 15mm]
-    Q2 --> Q3[Q3 Inside corner approach<br/>rec: I1 shortened facade]
+    Q2 --> Q3[Q3 Inside corner approach<br/>decided: inside L, full 6-inch legs]
     Q3 --> Q4[Q4 Which curve family first<br/>rec: C1 round corner]
     Q4 --> Q5[Q5 Printer bed size<br/>sets the segment angle]
     Q5 --> Q6[Q6 Paving on curves<br/>rec: world-aligned, clipped]

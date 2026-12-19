@@ -194,6 +194,11 @@ def inside(name, title, variant):
         end_slot(s, c, (r2, -r2), (r2, r2))
         end_slot(s, c, (-r2, r2), (r2, r2))
         s.text(M + D + 4, M + D + 6, "45° mitres", 6, "start")
+    elif variant == "wrap_full":
+        s.poly([(M, M), (2 * M, M), (2 * M, M + D), (M + D, M + D), (M + D, 2 * M), (M, 2 * M)], FACADE_ALT)
+        end_slot(s, (2 * M, M + D / 2), (-1, 0), (0, 1))
+        end_slot(s, (M + D / 2, 2 * M), (0, -1), (1, 0))
+        s.text(M + D + 4, M + D + 6, "inside L facade, full 6\" legs", 6, "start")
     elif variant == "wrap":
         s.poly([(M, M), (M + H, M), (M + H, M + D), (M + D, M + D), (M + D, M + H), (M, M + H)], FACADE_ALT)
         s.rect(M + H, M, H, D, FACADE)
@@ -325,6 +330,7 @@ if __name__ == "__main__":
     inside("i1-shortened.svg", "I1 shortened facade", "short")
     inside("i2-mitre.svg", "I2 mitred ends", "mitre")
     inside("i3-wrap.svg", "I3 inside L facade", "wrap")
+    inside("i3b-wrap-full.svg", "I3b inside L facade, full-length legs", "wrap_full")
     round_corner()
     sweep()
     paving()
