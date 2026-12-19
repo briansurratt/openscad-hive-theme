@@ -72,6 +72,7 @@ Goal: a parametric OpenSCAD component system, printable on FDM in PLA, for recre
 | 63 | 2026-12-19 | Q1b: End slots on the low (41.4mm) facades | **Two slots per end, inset about 10mm** from the bottom and top (3mm below, 7mm between, 3.4mm above), instead of the tall facade's 0.75". Low corner posts and low end joins keep two clips. Applies when the low facades are built (issue #10, v0.2). |
 | 64 | 2026-12-19 | Q2: Should relief stop short of facade ends (plain end zone)? | **Decide per sub-pattern, with one hard rule** (Brian): a facade's joint edges are never thinner than the 15mm body, so no theming cuts into the body at an end. Whether raised relief may run to the end, and what that means for posts and inside corners, is worked out for each sub-pattern in v0.3. |
 | 65 | 2026-12-19 | Q3: How do facades meet at an inside corner? | **Inside L-shaped facade** (Brian): simplest to use, one custom piece instead of two, and likely easiest to theme, though more expensive to print. Proposed legs: full 6" (I3b), so each leg gets both support slot columns and no half facades are needed; about 152 × 152mm in plan. One per sub-pattern and height. Inside corners need no new supports. |
+| 66 | 2026-12-19 | Inside L leg length | **Make both**: full 6" legs (I3b) and 3" legs (I3) (Brian: 3" legs allow more layout options). A 3" leg lines up with one support slot column and is followed by a half facade. |
 
 All design v2 open questions (P1–P7) resolved as of 2026-12-19.
 

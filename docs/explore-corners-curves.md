@@ -113,6 +113,8 @@ The end-zone length is a question (Q2). A guide: at least D, so a shortened insi
 
 Brian chose the inside L: one custom piece instead of two, the simplest to use, and probably the easiest to theme, at the cost of a bigger print. Proposed: **full 6" legs** (I3b), like the outside L (O4b). Each leg covers a whole inner support face, so it gets both slot columns, and no half facades are needed beside the corner. The leg ends join standard facades with normal end slots. About 152 × 152mm in plan, 92mm tall, printed upright: fits a 250mm-class bed. One per sub-pattern and height.
 
+**Decision 66:** also make the inside L with **3" legs** (I3 above), for more layout options. A 3" leg lines up with one support slot column and is followed by a half facade.
+
 With the end zone rule, I1 is a parameter on the existing facade module (`end_trim = FACADE_BODY` at one end), not new geometry.
 
 ## 4. Curves
@@ -190,7 +192,7 @@ Nothing measured in v0.1 needs to change. Before v0.2's low facades, the end-slo
 flowchart TD
     Q1[Q1 Outside corner approach<br/>decided: O1 post, O4b for feature corners] --> Q1b[Q1b Low facade end-slot inset<br/>decided: two slots, about 10mm]
     Q1b --> Q2[Q2 Plain end zone on facades<br/>decided: per sub-pattern, ends never under 15mm]
-    Q2 --> Q3[Q3 Inside corner approach<br/>decided: inside L, full 6-inch legs]
+    Q2 --> Q3[Q3 Inside corner approach<br/>decided: inside L, 6-inch and 3-inch legs]
     Q3 --> Q4[Q4 Which curve family first<br/>rec: C1 round corner]
     Q4 --> Q5[Q5 Printer bed size<br/>sets the segment angle]
     Q5 --> Q6[Q6 Paving on curves<br/>rec: world-aligned, clipped]
