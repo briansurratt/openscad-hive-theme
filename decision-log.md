@@ -1,0 +1,117 @@
+# Decision Log — Hive Rampart Modular Terrain (OpenSCAD)
+
+Goal: a parametric OpenSCAD component system, printable on FDM in PLA, for recreating the jade Hive rampart kit from *Destiny 2: The Witch Queen* (walls, arches, curved walls, buttresses, cornices, trim, floor tiles).
+
+## Givens
+- 2026-12-18 — Printer: FDM, PLA (known from earlier work).
+- 2026-12-18 — Tooling: OpenSCAD; STLs rendered in the workspace and sent as files.
+
+## Questions and decisions
+| # | Date | Question | Answer / decision |
+|---|------|----------|-------------------|
+| 1 | 2026-12-18 | What scale and use is the terrain for? | 28–32mm tabletop wargaming |
+| 2 | 2026-12-18 | How should pieces join each other? | OpenLOCK clips |
+| 3 | 2026-12-18 | Should walls and floors match OpenForge's grid and bases? | Match OpenForge: 1" grid, standard bases, walls on tile edges, curves in whole grid squares |
+| 4 | 2026-12-18 | How detailed should the spiky Hive trim be? | Support-free stylized: overhangs ≥45°, print in wall orientation, sturdy for table use |
+| 5 | 2026-12-18 | What goes in the first release? | Design doc first: architecture and module plan in Markdown/Mermaid before any code |
+
+| 6 | 2026-12-18 | Q1: Grid pitch 25.4mm or 25mm? | 25.4mm (OpenLOCK inch spec) |
+| 7 | 2026-12-18 | Q2: Wall placement and thickness? | Fully inside the tile edge (OpenForge edge-wall style); thicker rampart look; `WALL_T` = 18mm |
+| 8 | 2026-12-18 | Q3: Wall heights? | Tall = 3" (76.2mm), short = 1" (25.4mm), excluding base |
+| 9 | 2026-12-18 | Q4: Source of OpenLOCK slot geometry? | Redraw natively in OpenSCAD from published/measured dimensions (target clip v5.4); verified by a physical fit test. No vendored template. |
+| 10 | 2026-12-18 | Q5: Stained-glass windows? | Relief only: pointed window carved into the wall face, painted |
+| 11 | 2026-12-18 | Q6: Two-colour floor tiles? | Paint: single-colour print, raised border band painted jade |
+| 12 | 2026-12-18 | Q7: Narrow corridors with 18mm walls? | Keep 18mm walls everywhere; corridors walled on both sides are at least 3 squares wide (76.2 − 36 = 40.2mm clear). Floor tile sizes must include 3-wide pieces. |
+| 13 | 2026-12-18 | Q8: Source of OpenLOCK slot measurements? | Published dimensions researched online (Claude), confirmed by the physical fit test in R1 |
+| 14 | 2026-12-18 | Must the system interchange with real OpenLOCK / OpenForge pieces? | **No.** OpenLOCK and OpenForge are the foundation patterns (grid, base, clip-and-slot), not a compatibility target. Refines decisions 2, 3, 9 and 13: the slot and clip are the system's own, may diverge from OpenLOCK, and the system supplies its own printable clip. |
+| 15 | 2026-12-18 | How do wall ends join each other? (R1-5 follow-up) | Option 3: rotated slot. Wall ends get the slot turned 90° so the chamber runs vertically within the 18mm thickness; joined wall-to-wall with the system clip. |
+
+| 16 | 2026-12-18 | Intent check | **Revised intent:** the kit is exterior architecture. First objective is a playable surface on the *exterior* of the Hive ramparts, not an interior dungeon. Earlier answers may rest on dungeon-style assumptions, and OpenLOCK/OpenForge were referenced without full knowledge of them. **Decisions 2, 3, 7, 9, 12, 13, 14, 15 and R1-1…R1-11 are under review.** Still standing unless revisited: 1 (28–32mm), 4 (support-free stylized), 5 (design first), 10 (relief windows), 11 (paint). Decisions 6 (grid) and 8 (wall heights) to be re-confirmed. R1 code is paused. |
+| 17 | 2026-12-18 | Where do minis stand and fight? | Both levels: ground level outside the walls, and walkable rampart tops, linked by stairs or ramps. |
+| 18 | 2026-12-18 | What do the walls stand on at ground level? | Depends on the environment: walls must stand freestanding directly on the table, **and** work with optional printed ground tiles. Neither may be required by the other. |
+| 19 | 2026-12-18 | How does the walkway attach to the walls? | Walkways are separate pieces that sit on top of the ramparts: pegs on the rampart tops, matching holes in the walkway's underside. |
+| 20 | 2026-12-18 | Do wall sections join each other at their ends? | Yes, with the system's own printed clips, to keep options open for how pieces connect. Constraint: an end slot must open at the bottom of the wall so the clip can be dropped in; it then rests on the table or ground tile. Clip orientation depends on wall thickness (Q21). |
+| 21 | 2026-12-19 | Wall thickness? | _Superseded:_ Brian supplied a reference system (support / walkway tile / facade; see `reference-plinth-system.md`). The themed part to build is the **facade** (equivalent of PlinthStraight1), which clips onto an unthemed structural support that carries a walkway tile. |
+| 22 | 2026-12-19 | Reference analysis | Recorded facts, not decisions: 150mm module, support frame 76.4 tall with corner pegs, walkway tile 14 thick (surface ~90.4), facade 150 × 21.65 × 184. Push-fit tapered clip slots (14 → 10mm, 4.2 tall, 10.4 deep, no undercut), so decision 20's "open at the bottom" constraint does not apply. Facade end joins use rotated slots (consistent with decision 15). |
+| 23 | 2026-12-19 | Interoperate with the reference system, or use it as a pattern? | **Pattern only.** The supplied files are a reference for structure (support + walkway tile + clip-on facade); the system has its own dimensions. |
+| 24 | 2026-12-19 | Platform heights | Two: **support height 3" (76.2mm)** and **1" (25.4mm)**. The walkway tile sits on top of the support, so walkway surface = support height + tile thickness. |
+| 25 | 2026-12-19 | Do the two heights share supports or facades? | No. Two separate sets of supports and facade (wall) elements, one per height, no overlap between them. |
+| 26 | 2026-12-19 | Walkway tiles per height? | One set of walkway tiles, used on both platform heights. |
+| 27 | 2026-12-19 | Module footprint | **6" (152.4mm)** main module (6 × 6 one-inch squares), plus **3" (76.2mm) half-length** supports, facades and tiles for odd lengths. |
+| 28 | 2026-12-19 | Walkway tile thickness | **14mm** (as reference). Walking surfaces: 76.2 + 14 = **90.2mm** (tall), 25.4 + 14 = **39.4mm** (low). |
+| 29 | 2026-12-19 | Clip and slot shape | **Reference push-fit**: tapered pocket 14 → 10mm wide, 4.2mm tall, ~10.4mm deep, no undercut; system prints its own clip. Used for every join, including rotated (on-edge) slots at facade ends. Supersedes the R1 OpenLOCK-chamber slot (R1-1, R1-3, decisions 9, 13). |
+| 30 | 2026-12-19 | Part above the walkway | **Built into the facade**, like the reference: each facade includes its own parapet above walkway level. |
+| 31 | 2026-12-19 | Parapet height | Hive walls barely rise above the platform: for now the facade top is **2mm above the walkway surface** (support + 14mm tile + 2mm). Facade heights: 76.2 + 14 + 2 = **92.2mm** (tall), 25.4 + 14 + 2 = **41.4mm** (low). |
+| 32 | 2026-12-19 | Facade depth | Facades come in **sub-patterns, each with its own thickness**. Minimum flat body **15mm** (holds the 10.4mm back slots); each sub-pattern adds relief on top as needed. |
+| 33 | 2026-12-19 | First step after the reset | **Update the design doc first** (design v2: support + walkway tile + clip-on facade). v1 kept as `hive-rampart-system-design-v1-superseded.md`. The R1 code is superseded except for the test harness, catalogue pattern and CI. Open questions P1–P7 are listed in design v2 §10. |
+| 34 | 2026-12-19 | P1: Slot positions along a piece | **3" pitch, first slot 1.5" from each end**: full 6" pieces get 2 slots per side, half 3" pieces get 1, and slots line up across mixed full/half runs. |
+| 35 | 2026-12-19 | P2: Support frame member thickness | Parameter `FRAME_T`, default **12.7mm** (1/2"), tunable after test prints. |
+| 36 | 2026-12-19 | P3: Slot rows on the low (1") support | **One row, at the same height as the tall support's bottom row**, so low and tall pieces can clip side by side. Low facades carry the matching single back row. |
+| 37 | 2026-12-19 | P4: Facade print orientation | **Standing upright** (like the reference), on its bottom edge. All relief is designed within the 45° overhang rule. |
+| 38 | 2026-12-19 | P5: Walkway tile print orientation | **On edge** (like the reference). Paving texture and underside features must also satisfy the 45° rule in that orientation. |
+| 39 | 2026-12-19 | P6: Spiked trim vs the 2mm lip | **Spikes may rise higher**: some sub-patterns add thorns above the lip (guide: up to 1" above the walkway), like the reference's spires. The plain lip stays 2mm. |
+| 40 | 2026-12-19 | P7: Facade length vs supports | **Both allowed**: default is matched (full facade on full support, half on half), and the 3" slot pitch also allows staggered placement across support joints. Tests must check alignment at 3" offsets. |
+
+| 41 | 2026-12-19 | Where do project resources live? | GitHub repo **briansurratt/openscad-hive-theme**. Move the project there once the v2 R1 agent finishes, bringing the full local history (old R1 + v2). |
+
+| 42 | 2026-12-19 | Review of v2 R1 | Brian: "all looks good." V2R1-1…13 accepted as implemented. Physical fit test (`fit_test` + clips) to be printed and verified by Brian later; results may revise clip interference, slot roofs, or tile printing (brim). |
+| 43 | 2026-12-19 | Keep tile edge slots, given pegged tiles can't slide onto clips? | **Keep them for now.** As in the reference, the same walkway tiles are also laid directly on the table as ground tiles (cf. decision 18), and there they join edge to edge with clips. On supports, tile-to-tile clips are optional: pegs and the clipped supports hold the tiles in line. Underside pockets stay omitted (V2R1). |
+| 44 | 2026-12-19 | Physical check: support + tile | **Verified by print.** Brian printed `support_tall_full` and `tile_full`; they fit well together. `FIT_CLEARANCE` 0.2 confirmed for peg/hole. Still to verify by print: clip snap and strength, flat and on-edge slots (`fit_test`), facade. |
+| 45 | 2026-12-19 | Does paving need to work as a movement grid? | **No.** Brian plays wargames that measure absolute distances, not square-based movement, so lining up with a grid is not a criterion for paving scale. Octagon paving exploration continues; a 0.5" (12.7mm) spacing preview has been rendered. |
+| 46 | 2026-12-19 | Octagon paving spacing | **0.5" (12.7mm) pitch**: 12×12 octagons on a full tile, 6×12 on a half; octagons ~10.7mm across, dots ~3.3mm with 2mm grooves; seamless across tile joints. |
+| 47 | 2026-12-19 | Octagon paving vs 4×4 slabs | **Replace the slabs.** Octagon paving (0.5") is the only walkway tile surface. |
+| 48 | 2026-12-19 | Tile border with octagon paving | **Drop the 3mm raised border**: the pattern runs edge to edge and continues across joints. Supersedes the border part of decision 11 and V2R1 paving. |
+| 49 | 2026-12-19 | Octagon paving dots | **Sunk 0.6mm** below the octagon tops (as prototyped, `OCT_DOT_DROP`). |
+| 50 | 2026-12-19 | Octagon groove size | **Parameter**: groove width and depth adjustable, default **2mm wide × 1mm deep**, 45° sides. Width must stay ≥ `MIN_FEATURE` and keep dots ≥ `MIN_FEATURE`. Implied by decisions 46–48: dots on tile edges are split between neighbouring tiles. Still to verify by print: the exactly-45° groove sides when printed on edge. |
+| 51 | 2026-12-19 | Octagon paving release | Merged `explore/octagon-paving` into `master` and adopted it: `tile_full` and `tile_half` use 0.5" octagon-and-dot paving edge to edge; slab paving, `PAVE_*` constants and exploration variants removed; groove width and depth are independent parameters (width ≥ 2 × depth enforced by an OpenSCAD assert and a test); new `tests/test_paving.py`; preview tool `tools/preview_tile.scad`. |
+
+All design v2 open questions (P1–P7) resolved as of 2026-12-19.
+
+## Proposed in the design doc (awaiting review)
+- Four layers: core → Hive primitives → parts → catalogue; each depends only on layers below.
+- ~~OpenLOCK slot geometry imported from the official template~~ — superseded by decision 9 (redraw natively).
+- Curves are 90° quadrants with whole-cell radii (r = 2, 3, 4).
+- Pointed arches as the support-free arch form.
+- TDD via pytest on exported STLs (footprint, watertight, overhang, min feature, slot placement), run in GitHub Actions.
+- Release plan R0–R6, R1 = walking skeleton + fit test.
+
+## Open questions
+Q1–Q6 resolved (decisions 6–11).
+
+New, raised by decisions 7 + 9:
+- ~~Q7~~ resolved (decision 12).
+- ~~Q8~~ resolved (decision 13).
+
+All open questions resolved as of 2026-12-18.
+
+## R1 implementation decisions (pending Brian's review)
+| # | Date | Question | Decision taken in R1 |
+|---|------|----------|----------------------|
+| R1-1 | 2026-12-18 | Where do the slot dimensions come from? | `clipcut()` in caitlynb/OpenSCAD-OpenLock (2017). Printable Scenery publishes them only as template STLs. That repo predates clip 5.4, so every dimension is marked UNVERIFIED until the fit test print. |
+| R1-2 | 2026-12-18 | How does FIT_CLEARANCE apply to the slot? | As a delta from a 0.2mm baseline assumed to be in the source dims, so the default reproduces them exactly. |
+| R1-3 | 2026-12-18 | The 14mm slot mouth roof exceeds the 10mm bridge rule | Allowed as the OpenLOCK exception; tests allow flat ceilings only inside echoed slot footprints. No break-off supports. |
+| R1-4 | 2026-12-18 | How does a wall attach to the floor? | Wall is a separate piece standing on the floor surface; no clip between wall and floor in R1. |
+| R1-5 | 2026-12-18 | Where are the wall ports? | Outer face only, one per cell. End ports are impossible: the 18mm slot chamber equals WALL_T and would break through both faces. **Superseded for wall ends by decision 15.** |
+| R1-6 | 2026-12-18 | Floor build-up | 2mm stone top (floor surface at 8mm), border band 2mm wide × 0.8mm raised. The wall rests on the band, leaving a 0.8mm shadow gap along its inner foot. |
+| R1-7 | 2026-12-18 | What does WALL_H_TALL measure? | The wall part's own height (76.2), from the floor surface up. |
+| R1-8 | 2026-12-18 | Fit test contents | 1-cell floor with ports on two opposite edges plus a 1-cell wall stub 12mm tall with one port, 5mm apart (about 8.4 cm³). Uses official clips; no printed clip in R1. **Superseded by decision 14: the system needs its own printable clip.** |
+| R1-9 | 2026-12-18 | Corner cells of floor tiles | Adjacent edge ports' chambers overlap at each corner cell; accepted for R1, to be checked on the fit test. |
+| R1-10 | 2026-12-18 | Floor base infill | Solid base (no hollowing); slicer infill handles material use. |
+| R1-11 | 2026-12-18 | Unused modules | `core/arc.scad` deferred to R4; `hive/` is a placeholder until R2. |
+
+## V2 R1 implementation decisions (pending Brian's review)
+| # | Date | Question | Decision taken in V2 R1 |
+|---|------|----------|-------------------------|
+| V2R1-1 | 2026-12-19 | Exact slot profile | Re-measured on PlinthSupport.stl: mouth 14 wide for 2mm; 0.25 step to 13.5; taper to 10.5 at depth 4.1; continues to a 10.0 **detent** at 5.0–5.9; steps back out to 10.5 to the 10.43 depth. Height 4.2. The detent is a barb the clip snaps past. |
+| V2R1-2 | 2026-12-19 | Where does FIT_CLEARANCE apply? | Only to the clip and the peg hole. Slots keep the reference shape exactly (it already includes play). |
+| V2R1-3 | 2026-12-19 | Clip shape | Slot profile shrunk by 0.2 on every side, including the detent notch: 13.6 × 20.46 × 3.8. The 10.1-wide tip passes the 10.0 detent with 0.05/side interference, so it snaps in; the 9.6 neck rests in the detent. |
+| V2R1-4 | 2026-12-19 | Slot row heights | Bottom row centred 5.0 above the table (reference 5.03); top row centred 4.6 below the support top (reference 4.62), i.e. 71.6 on the tall support. Tile edge slots at mid-thickness (7.0). |
+| V2R1-5 | 2026-12-19 | Overhang rule for slots | Overhangs inside a slot's envelope are exempt (roofs are bridges ≤ 14mm; the 0.25 steps are tiny ledges). Replaces R1's list of declared bridge heights. Everything else stays within 45°. |
+| V2R1-6 | 2026-12-19 | Support frame details | Bottom ring and top corner pieces 12.7 tall; corner posts 12.7 square, full height; top corner pieces 2" along each side (clear the top slots by 5.7) with 45° gussets beneath; one 45° brace (10mm wide) from bottom-centre up toward each post on every side; open top and bottom (no floor). |
+| V2R1-7 | 2026-12-19 | Peg and hole | Peg Ø5, 4 tall (2.5 cylinder + dome), centred 6.6 from both outer faces on the corner posts. Hole Ø5.4, 4.6 deep, teardrop section with its apex pointing up in print. |
+| V2R1-8 | 2026-12-19 | Tile underside recesses (requested in the brief) | **Omitted.** In this design the support's top-row clips sit 2.5mm below the support top, so nothing protrudes for the tile to clear, and recesses at the slot positions would cut into the tile's own edge slots. Can be added if the fit test shows a need. |
+| V2R1-9 | 2026-12-19 | Paving pattern | 4 × 4 slabs on a 1.5" pitch; 3mm raised border band; slab field recessed 0.8 with a 45° chamfer; 1mm V-grooves (45° flanks) between slabs; groove ends tapered at 45° so they print on edge. Painted (decision 11). |
+| V2R1-10 | 2026-12-19 | Tile print edge | Stands on its use y = 0 edge with the paving facing −Y in print. |
+| V2R1-11 | 2026-12-19 | Facade end slots | On edge, centred in the 15mm depth (y = 7.5, leaving 5.4 of plastic each side), centred 0.75" (19.05) above the bottom and 0.75" below the top (73.15). |
+| V2R1-12 | 2026-12-19 | Fit test contents | 2 flat-slot coupons (18 × 12.5 × 10), 2 on-edge coupons (9 × 12.5 × 24), a peg coupon and a hole coupon (stood on edge like the tile), 9.6 cm³. Print 3 clips separately. |
+| V2R1-13 | 2026-12-19 | Test frames | slot_at() echoes each slot in the part's use frame and in the print frame (catalogue.scad sets $print_tf per part); assembly tests use the use frame, and overhang and material tests use the print frame. |

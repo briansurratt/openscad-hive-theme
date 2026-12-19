@@ -1,0 +1,55 @@
+# Geometry specs for every catalogue part (design v2, R1).
+# Expressions are evaluated with the constants parsed from core/standard.scad.
+#
+#   footprint:       expected [x, y] bounding-box size of the printed part (mm)
+#   height:          expected z bounding-box size of the printed part (mm)
+#   slots:           number of clip slots the part must echo
+#   slot_kinds:      expected count per kind ("flat" or "edge")
+#   pitch_kinds:     slot kinds whose along-face position must sit on the 3" pitch
+#   pegs / holes:    number of pegs / peg holes the part must echo
+#   max_volume_cm3:  optional upper bound (print-time proxy)
+
+clip:
+  footprint: ["SLOT_MOUTH_W - 2*FIT_CLEARANCE", "2*(SLOT_D - FIT_CLEARANCE)"]
+  height: "SLOT_H - 2*FIT_CLEARANCE"
+  slots: 0
+
+fit_test:
+  footprint: ["2*18 + 2*9 + 2*12 + 5*5", "12.5"]
+  height: "24"
+  slots: 4
+  slot_kinds: {flat: 2, edge: 2}
+  pegs: 1
+  holes: 1
+  max_volume_cm3: 15
+
+support_tall_full:
+  footprint: ["MODULE", "MODULE"]
+  height: "SUPPORT_H_TALL + PEG_H"
+  slots: 16
+  slot_kinds: {flat: 16}
+  pitch_kinds: [flat]
+  pegs: 4
+
+tile_full:
+  footprint: ["MODULE", "TILE_T"]
+  height: "MODULE"
+  slots: 8
+  slot_kinds: {flat: 8}
+  pitch_kinds: [flat]
+  holes: 4
+
+facade_tall_full_plain:
+  footprint: ["MODULE", "FACADE_BODY"]
+  height: "FACADE_H(SUPPORT_H_TALL)"
+  slots: 8
+  slot_kinds: {flat: 4, edge: 4}
+  pitch_kinds: [flat]
+
+tile_half:
+  footprint: ["HALF", "TILE_T"]
+  height: "MODULE"
+  slots: 6
+  slot_kinds: {flat: 6}
+  pitch_kinds: [flat]
+  holes: 4

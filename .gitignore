@@ -1,0 +1,5 @@
+out/
+local.scad
+__pycache__/
+.pytest_cache/
+*.pyc
