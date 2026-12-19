@@ -37,9 +37,8 @@ module peg_hole(at) {
 // 45° cone roof so it prints without support or a flat bridge.
 module peg_socket(at) {
     echo("HOLE", at);
-    translate([at[0], at[1], at[2] - 1]) {
-        cylinder(d = HOLE_D, h = HOLE_DEPTH + 1, $fn = 48);
-        translate([0, 0, HOLE_DEPTH + 1 - EPS])
-            cylinder(d1 = HOLE_D, d2 = 0, h = HOLE_D / 2, $fn = 48);
-    }
+    r = HOLE_D / 2;
+    // one revolved profile, so there is no seam (and no sliver ledge) at the cone base
+    translate(at) rotate_extrude($fn = 48)
+        polygon([[0, -1], [r, -1], [r, HOLE_DEPTH], [0, HOLE_DEPTH + r]]);
 }
