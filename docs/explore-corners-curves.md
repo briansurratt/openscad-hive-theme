@@ -1,6 +1,6 @@
 # Exploration: corners and curves
 
-Status: **exploring** (Q1–Q4 decided, decisions 62–68), no production code (decision 61). Date: 2026-12-19.
+Status: **exploring** (Q1–Q5 decided, decisions 62–69), no production code (decision 61). Date: 2026-12-19.
 Milestones: v0.4 (R4 corners, issues #21, #22) and v0.5 (R5 curves, #23–#25).
 Sketches: `docs/images/explore-corners-curves/`, made by `tools/sketch_corners_curves.py` (plan views, to scale, plain facade depth D = 15mm).
 
@@ -158,6 +158,8 @@ Chord and depth (sagitta) of the outer arc, in mm:
 | C2 tile (r = 305) | 431 × 89 | 233 × 23 | 158 × 10 |
 | C2 facade (r ≈ 320) | 452 × 94 | 245 × 24 | 166 × 11 |
 
+**Decision 69:** Brian's bed is 256 × 256mm or larger, so C1 prints whole and C2 uses 45° segments.
+
 - C1 fits a 250mm-class bed as one 90° piece.
 - C2 needs 45° segments on a 256mm bed (Bambu class), or 30° segments on a 220mm bed.
 - Tiles print on edge (decision 38). A segment stands on one radial end. Up to 45° the other end leans at most 45°, so it stays within the overhang rule. A 45° C2 tile stands 216mm tall that way. A C1 quarter disc on edge is fine too (it is convex).
@@ -204,7 +206,7 @@ flowchart TD
     Q1b --> Q2[Q2 Plain end zone on facades<br/>decided: per sub-pattern, ends never under 15mm]
     Q2 --> Q3[Q3 Inside corner approach<br/>decided: inside L, 6-inch and 3-inch legs]
     Q3 --> Q4[Q4 Which curve family first<br/>decided: C1 round corner]
-    Q4 --> Q5[Q5 Printer bed size<br/>sets the segment angle]
+    Q4 --> Q5[Q5 Printer bed size<br/>decided: 256mm, 45-degree sweep segments]
     Q5 --> Q6[Q6 Paving on curves<br/>rec: world-aligned, clipped]
     Q6 --> Q7[Q7 Concave facades in scope?]
     Q7 --> Q8[Q8 Slot positions on arcs]
