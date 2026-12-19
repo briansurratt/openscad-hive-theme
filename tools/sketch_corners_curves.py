@@ -293,6 +293,27 @@ def sweep():
     s.save("c2-sweep.svg")
 
 
+def fillet():
+    """C3: concave fillet in one module, filling an inside corner. r < 6" avoids cusps."""
+    r = 4.5 * G
+    s = Sketch(-10, -10, 2 * M + 10, 2 * M + 10, "C3 concave fillet: one module, arc r = 4.5\" (6\" would leave knife-edge tips)", 1.4)
+    s.grid()
+    s.rect(0, 0, M, M, SUPPORT)
+    s.rect(M, 0, M, M, SUPPORT)
+    s.rect(0, M, M, M, SUPPORT)
+    c = (2 * M, 2 * M)
+    s.poly([(M, M), (2 * M, M), (2 * M, 2 * M - r)] + arc_pts(c[0], c[1], r, 270, 180) + [(M, 2 * M)], SUPPORT)
+    s.poly(arc_pts(c[0], c[1], r, 270, 180) + arc_pts(c[0], c[1], r - D, 180, 270), FACADE)
+    s.raw(f'<polyline points="{s._pts(arc_pts(c[0], c[1], M, 270, 180))}" style="fill:none;stroke:#a00;stroke-width:0.8;stroke-dasharray:3 2"/>')
+    s.text(1.25 * M, 1.2 * M, "fillet support", 7)
+    s.text(1.7 * M, 1.7 * M, "concave facade", 7)
+    s.text(1.55 * M, 1.05 * M, "6\" arc (red): tips go to zero", 5)
+    s.text(M / 2, M / 2, "straight", 7)
+    s.text(1.5 * M, M / 2, "straight", 7)
+    s.text(M / 2, 1.5 * M, "straight", 7)
+    s.save("c3-concave-fillet.svg")
+
+
 def paving():
     s = Sketch(-8, -M / 2 - 8, M + 8, M + 8, "Paving on a curve: world-aligned octagons clipped to the tile", 2.4)
     s.defs.append(f'<clipPath id="disc"><polygon points="{s._pts([(0, 0)] + arc_pts(0, 0, M, 0, 90))}"/></clipPath>')
@@ -333,4 +354,5 @@ if __name__ == "__main__":
     inside("i3b-wrap-full.svg", "I3b inside L facade, full-length legs", "wrap_full")
     round_corner()
     sweep()
+    fillet()
     paving()

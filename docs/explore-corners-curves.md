@@ -148,6 +148,16 @@ The design doc says "curves on 6" radii". That can mean two different pieces:
 
 Both families keep their ends on the module grid, so straight runs connect at both ends with standard slots, and the paving stays in phase (4.4).
 
+### 4.1a Concave curves without the sweep: the fillet (C3)
+
+![C3](images/explore-corners-curves/c3-concave-fillet.svg)
+
+The round corner (C1) has no concave face: its inside is a sharp corner. A concave face needs a support whose edge curves inward. Besides the sweep, there's a one-module way to get one: a **fillet** that fills an inside corner cell and rounds it off. The cell is a square minus a quarter disc centred on its far corner.
+
+- At a 6" arc radius the arc meets the cell edges tangentially, so the support, tile and facade all run out to knife-edge tips that can't be printed (red dashed arc).
+- A smaller radius, such as 4.5", leaves 1.5" straight flats at each end, where standard slots and pegs can go, and the facade ends square.
+- It replaces the inside L at a corner where a rounded courtyard is wanted.
+
 ### 4.2 Printer bed and segmenting
 
 Chord and depth (sagitta) of the outer arc, in mm:
