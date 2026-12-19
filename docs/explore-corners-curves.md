@@ -161,6 +161,36 @@ The round corner (C1) has no concave face: its inside is a sharp corner. A conca
 - It replaces the inside L at a corner where a rounded courtyard is wanted.
 - **Decision 71:** inside round corners are definitely needed; pinned for now.
 
+### 4.1b 3" round corner and 180° end cap (decision 74)
+
+Brian asked for two more curves: a corner rounded at 3" radius, and a 180° arc spanning a whole 6" run end. Both can be built from **3" half-module pieces with r = 3" rounded corners**, plus one shared facade.
+
+| C4 3" round corner | C5 180° end cap |
+|---|---|
+| ![C4](images/explore-corners-curves/c4-round-corner-3in.svg) | ![C5](images/explore-corners-curves/c5-end-cap.svg) |
+
+**The shared part is a 90° arc facade, r = 3".** The 180° cap is two of them end to end: their radial ends meet with the standard on-edge end slots. So the cap's facade is "2× the corner", but its support and tile are not.
+
+| Part | C4 round corner | C5 end cap |
+|---|---|---|
+| Support | Standard half + **rounded half** (one corner rounded) | **Capped half** (both far corners rounded, which makes a semicircle) |
+| Tile | Same split: standard half tile + rounded half tile | Capped half tile |
+| Facade | 1 arc facade + a standard half facade on each 3" flat | 2 arc facades |
+| Arc slots | One column at 45° (as decision 72) | One per arc, at 45° and 135° |
+
+So the new parts are: a half support with one or two rounded corners (one parametric module), the matching half tiles, and one arc facade per sub-pattern and height. The corner's 3" flats take standard half facades, and their slots sit 4.5" from the corner, on the existing slot grid.
+
+Why halves rather than a 6" piece with a rounded corner: a half is the smallest piece the frame and pegs already work at, and splitting this way makes the end cap a sibling of the corner piece instead of a separate design.
+
+**Challenges at 3" radius:**
+
+- **Clip on a tight arc:** across a 14mm slot mouth an r = 76.2 arc bows 0.32mm (four times C1's). Probably fine, but worth a print coupon. Fallback: a flat 14mm land at each arc slot on the support and the facade back.
+- **Peg at the rounded corner:** the usual corner peg (6.6mm in from both faces) falls outside the curve. Move it onto the diagonal, 6.6mm in from the arc: about 27mm from each outer face. The tile's hole moves with it.
+- **Frame:** a flat 45° brace can't follow a curve. The rounded part becomes a solid curved wall section, or curved top and bottom rings with a post at the 45° slot.
+- **Facade relief on a tight convex curve:** flutes and ribs spread apart towards the front. That's a per-sub-pattern detail (decision 64).
+- **Printing:** all parts are small and convex; tiles stand on a straight edge, facades upright. No segmenting.
+- **No corner post needed:** a rounded corner has no gap.
+
 ### 4.2 Printer bed and segmenting
 
 Chord and depth (sagitta) of the outer arc, in mm:

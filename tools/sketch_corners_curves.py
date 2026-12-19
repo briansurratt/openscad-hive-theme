@@ -314,6 +314,68 @@ def fillet():
     s.save("c3-concave-fillet.svg")
 
 
+def rounded_half(s, x0, y0, corners):
+    """Half support [x0, x0+H] x [y0, y0+M] with r = 3" rounding at the x0 corners.
+
+    corners: subset of {"low", "high"} (y0 end and y0+M end)."""
+    pts = []
+    if "low" in corners:
+        pts += arc_pts(x0 + H, y0 + H, H, 270, 180, 24)
+    else:
+        pts += [(x0 + H, y0), (x0, y0)]
+    if "high" in corners:
+        pts += arc_pts(x0 + H, y0 + M - H, H, 180, 90, 24)
+    else:
+        pts += [(x0, y0 + M), (x0 + H, y0 + M)]
+    s.poly(pts, SUPPORT)
+
+
+def arc_slot(s, cx, cy, r, a):
+    c = (cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a)))
+    t = (-math.sin(math.radians(a)), math.cos(math.radians(a)))
+    n = (math.cos(math.radians(a)), math.sin(math.radians(a)))
+    face_slots(s, (c[0] - t[0] * 7, c[1] - t[1] * 7), (c[0] + t[0] * 7, c[1] + t[1] * 7), n, (7,))
+
+
+def round_corner_3in():
+    """C4: 6" corner module = rounded half (r = 3") + standard half."""
+    s = Sketch(-25, -25, M + 25, M + 25, "C4 3\" round corner: rounded half + standard half, arc facade + half facades", 2)
+    s.grid()
+    rounded_half(s, 0, 0, {"low"})
+    s.rect(H, 0, H, M, SUPPORT)
+    s.poly(annulus(H, H, H, H + D, 180, 270), FACADE_ALT)
+    s.rect(-D, H, D, H, FACADE)
+    s.rect(H, -D, H, D, FACADE)
+    arc_slot(s, H, H, H, 225)
+    face_slots(s, (0, 0), (0, M), (-1, 0), (4.5 * G,))
+    face_slots(s, (0, 0), (M, 0), (0, -1), (4.5 * G,))
+    s.text(H / 2 + 6, M * 0.7, "rounded half", 6)
+    s.text(1.5 * H, M * 0.7, "standard half", 6)
+    s.text(-D - 2, H / 2 - 18, "90° arc", 5, "start")
+    s.text(-D - 2, H / 2 - 24, "facade", 5, "start")
+    s.text(-D / 2, 1.5 * H, "half", 5)
+    s.text(1.5 * H, -D - 6, "half facade", 5)
+    s.save("c4-round-corner-3in.svg")
+
+
+def end_cap():
+    """C5: 180° end cap = half with both corners rounded + two 90° arc facades."""
+    s = Sketch(-40, -25, M + H + 10, M + 25, "C5 180° end cap: half with two rounded corners + two 90° arc facades", 2)
+    s.grid()
+    rounded_half(s, 0, 0, {"low", "high"})
+    s.rect(H, 0, M, M, SUPPORT)
+    s.poly(annulus(H, H, H, H + D, 180, 270), FACADE_ALT)
+    s.poly(annulus(H, H, H, H + D, 90, 180), FACADE_ALT)
+    s.rect(H, -D, M, D, FACADE)
+    s.rect(H, M, M, D, FACADE)
+    arc_slot(s, H, H, H, 225)
+    arc_slot(s, H, H, H, 135)
+    s.text(H / 2 + 4, H, "end cap", 6)
+    s.text(H + M / 2, M / 2, "straight run (standard support)", 6)
+    s.text(-D - 2, H + 26, "2 × arc facade", 5, "start")
+    s.save("c5-end-cap.svg")
+
+
 def paving():
     s = Sketch(-8, -M / 2 - 8, M + 8, M + 8, "Paving on a curve: world-aligned octagons clipped to the tile", 2.4)
     s.defs.append(f'<clipPath id="disc"><polygon points="{s._pts([(0, 0)] + arc_pts(0, 0, M, 0, 90))}"/></clipPath>')
@@ -355,4 +417,6 @@ if __name__ == "__main__":
     round_corner()
     sweep()
     fillet()
+    round_corner_3in()
+    end_cap()
     paving()
