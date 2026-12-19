@@ -169,6 +169,8 @@ Brian asked for two more curves: a corner rounded at 3" radius, and a 180° arc 
 |---|---|
 | ![C4](images/explore-corners-curves/c4-round-corner-3in.svg) | ![C5](images/explore-corners-curves/c5-end-cap.svg) |
 
+**Decision 75:** both go in v0.5, before the 6" round corner (issues #37, #38).
+
 **The shared part is a 90° arc facade, r = 3".** The 180° cap is two of them end to end: their radial ends meet with the standard on-edge end slots. So the cap's facade is "2× the corner", but its support and tile are not.
 
 | Part | C4 round corner | C5 end cap |
