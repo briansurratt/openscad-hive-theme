@@ -215,7 +215,7 @@ Chord and depth (sagitta) of the outer arc, in mm:
 - **Radial ends:** flat faces, standard slots at 1.5" and 4.5" from the inner edge. They match straight pieces and each other.
 - **Arc faces (facade to support):** slots cut radially into the arc. Across a 14mm slot mouth the arc bows only 0.08mm at r = 305 and 0.16mm at r = 152, so the standard clip works unchanged.
 - **Where on the arc:** **decided for C1 (decision 72): one slot column at 45°**, the middle of the arc. That gives two clips on the tall height (one per row) and one on the low height, and the curved facade is also held at both ends by end clips to the straight facades. The sweep's rule is still open; one column in the middle of each segment would follow the same idea.
-- **Facade segment ends:** radial faces with the standard on-edge end slots.
+- **Facade segment ends:** radial faces with the standard on-edge end slots. A straight 10.43mm slot in a curved end drifts outward by L²/2R: 0.34mm on the 6" corner, leaving 5.1mm of wall in front (5.4 nominal), so the 6" corner needs no straight tails (decision 78). The 3" pieces have them anyway (decision 77): without them the wall would be 4.8mm.
 
 ### 4.4 Paving on curves
 
