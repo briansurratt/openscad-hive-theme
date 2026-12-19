@@ -147,6 +147,8 @@ Hive shapes (pointed arch, flutes, spikes, ribs, inset panel) live in `hive/` as
 
 - **Corners:** inside and outside corner supports and facades (R4).
 - **Curves:** curved supports, facades and tiles on 6" radii (R5).
+
+Corners and curves are being explored in `docs/explore-corners-curves.md` (decision 61).
 - **Level links:** stairs and ramps from the ground up to the walkway, and between the low and tall levels (decision 17; R6).
 - **Dressing:** lanterns and braziers (R7).
 

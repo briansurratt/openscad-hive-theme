@@ -1,0 +1,169 @@
+# Exploration: corners and curves
+
+Status: **exploring**, no production code (decision 61). Date: 2026-12-19.
+Milestones: v0.4 (R4 corners, issues #21, #22) and v0.5 (R5 curves, #23–#25).
+Sketches: `docs/images/explore-corners-curves/`, made by `tools/sketch_corners_curves.py` (plan views, to scale, plain facade depth D = 15mm).
+
+## 1. Why now
+
+Printing is slower than coding, and the v0.1 measurements (facade body, end slots, slot pitch, support frame) are still easy to change. Corners and curves are where those measurements are most likely to break, so this doc checks them first.
+
+**Short answer:** nothing in v0.1 has to change for corners. Curves need a few new rules but don't change v0.1 either. One rule would help a lot, and it belongs in v0.3 (sub-patterns), before any relief is designed: keep facade ends plain (§3.3).
+
+## 2. Legend
+
+| Colour | Meaning |
+|---|---|
+| Grey | Support (unthemed frame) |
+| Jade | Standard facade |
+| Pale jade | New or changed facade variant |
+| Dark jade | Corner post |
+| Red | Overlap (a clash) |
+| Black | Clip slots. Flat slots in support faces; thin bars are on-edge end slots |
+
+Dashed lines are the 6" module grid, faint lines the 1" grid.
+
+## 3. 90° corners
+
+### 3.1 Finding: corners need no new support
+
+A standard 6" × 6" support already has four faces with slots on every face. An outside corner is just a standard support with facades on two adjacent faces. An inside corner is three standard supports in an L, with facades on the two inner faces. So issues #21 and #22 are **facade** problems. They don't need corner supports.
+
+The problem is only the facade depth D (15mm plus relief) standing outside the support footprint:
+
+- **Outside corner:** a D × D square is left empty at the corner.
+- **Inside corner:** two standard facades overlap in a D × D square.
+
+### 3.2 Outside corner options
+
+| O1 corner post | O2 extended end |
+|---|---|
+| ![O1](images/explore-corners-curves/o1-corner-post.svg) | ![O2](images/explore-corners-curves/o2-extended-end.svg) |
+| **O3 mitred ends** | **O4 L-shaped corner facade** |
+| ![O3](images/explore-corners-curves/o3-mitre.svg) | ![O4](images/explore-corners-curves/o4-wrap.svg) |
+
+| Option | New parts | Pros | Cons |
+|---|---|---|---|
+| **O1 corner post** (recommended) | 1 post per height (tall, low), not per sub-pattern | Standard facades unchanged. Uses the existing on-edge end slots on both sides. A post is a natural Hive feature: a rib, buttress or spire can rise from it, like the kit sheet's corner pieces. Any two sub-patterns can meet at a corner. | Small part (D × D × 92). Holds only by two end clips; it isn't clipped to the support. |
+| O2 extended end | Left and right "extended" variant of every facade | No extra part | Doubles the facade variants. The seam shows on one face. |
+| O3 mitred ends | Mitred variant of every facade (both hands) | Cleanest seam | Slot sits on a 21mm mitre face, diagonal into the body. Both facades must be the same depth. Doubles the variants. |
+| O4 L-shaped facade | 1 L per sub-pattern and height, plus half facades | Pattern wraps round the corner, like the kit sheet's L pieces | Forces half facades next to every corner. L parts are large and per pattern. |
+
+### 3.3 The plain end zone (proposed rule for v0.3)
+
+Every corner option assumes facade ends are the plain 15mm body. If a sub-pattern's relief runs right to the end, then a corner post has to grow to the deepest relief, and an inside corner (below) clashes with relief.
+
+Proposed rule: **relief stops a fixed distance short of each facade end** (the "end zone"), so every end is the 15mm body, the same depth for all sub-patterns. Then:
+
+- one corner post per height fits every sub-pattern;
+- inside corners always meet a flat 15mm face;
+- facade-to-facade end joins line up even between different sub-patterns.
+
+The end-zone length is a question (Q2). A guide: at least D, so a shortened inside facade never touches relief.
+
+### 3.4 Inside corner options
+
+| The problem | I1 shortened facade |
+|---|---|
+| ![clash](images/explore-corners-curves/i0-clash.svg) | ![I1](images/explore-corners-curves/i1-shortened.svg) |
+| **I2 mitred ends** | **I3 inside L facade** |
+| ![I2](images/explore-corners-curves/i2-mitre.svg) | ![I3](images/explore-corners-curves/i3-wrap.svg) |
+
+| Option | New parts | Pros | Cons |
+|---|---|---|---|
+| **I1 shortened facade** (recommended) | One variant per pattern and height: 6" − 15mm, plain end butts against the other facade's end zone | Back slots still line up (they are measured from the support). One extra variant. | Inside seam has no clip. Both facades are still clipped to their supports, so it may not need one. |
+| I2 mitred ends | Mitred inside variant of every facade (both hands) | Cleanest seam | Same costs as O3. |
+| I3 inside L facade | 1 L per pattern and height, plus half facades | Pattern wraps | Same costs as O4. |
+
+With the end zone rule, I1 is a parameter on the existing facade module (`end_trim = FACADE_BODY` at one end), not new geometry.
+
+## 4. Curves
+
+### 4.1 Two curve families
+
+The design doc says "curves on 6" radii". That can mean two different pieces:
+
+| C1 round outside corner | C2 sweep |
+|---|---|
+| ![C1](images/explore-corners-curves/c1-round-corner.svg) | ![C2](images/explore-corners-curves/c2-sweep.svg) |
+
+| | C1 round corner | C2 sweep |
+|---|---|---|
+| Shape | Quarter disc, r = 6" | Band from r = 6" to 12" (walkway stays 6" wide) |
+| Footprint | 1 module, replaces a square outside corner | 2 × 2 modules (the inner 1 × 1 is open ground) |
+| Ends | Two radial 6" faces, standard slots at 1.5" and 4.5" | Same |
+| Facade | Convex only | Convex on the outside; concave on the inside is possible |
+| Inside of the turn | Sharp inside corner (use I1) | Curved (concave facade) or bare |
+| Prints in one piece? | Yes (facade chord 237mm, see 4.2) | No, split into segments |
+
+Both families keep their ends on the module grid, so straight runs connect at both ends with standard slots, and the paving stays in phase (4.4).
+
+### 4.2 Printer bed and segmenting
+
+Chord and depth (sagitta) of the outer arc, in mm:
+
+| Piece | 90° | 45° | 30° |
+|---|---|---|---|
+| C1 facade (r ≈ 167) | 237 × 49 | 128 × 13 | 87 × 6 |
+| C2 tile (r = 305) | 431 × 89 | 233 × 23 | 158 × 10 |
+| C2 facade (r ≈ 320) | 452 × 94 | 245 × 24 | 166 × 11 |
+
+- C1 fits a 250mm-class bed as one 90° piece.
+- C2 needs 45° segments on a 256mm bed (Bambu class), or 30° segments on a 220mm bed.
+- Tiles print on edge (decision 38). A segment stands on one radial end. Up to 45° the other end leans at most 45°, so it stays within the overhang rule. A 45° C2 tile stands 216mm tall that way. A C1 quarter disc on edge is fine too (it is convex).
+
+### 4.3 Slots on curves
+
+- **Radial ends:** flat faces, standard slots at 1.5" and 4.5" from the inner edge. They match straight pieces and each other.
+- **Arc faces (facade to support):** slots cut radially into the arc. Across a 14mm slot mouth the arc bows only 0.08mm at r = 305 and 0.16mm at r = 152, so the standard clip works unchanged.
+- **Where on the arc:** a new rule is needed. Simplest: equal angles per segment (for example at 22.5° and 67.5° on C1), so facade segments match support segments one to one.
+- **Facade segment ends:** radial faces with the standard on-edge end slots.
+
+### 4.4 Paving on curves
+
+![paving](images/explore-corners-curves/paving-on-curve.svg)
+
+Recommended: **world-aligned octagons, clipped to the curved tile.** The curve centre sits on a module corner, which is also a dot centre, so the pattern on a curved tile continues straight on from every neighbouring straight tile and across segment joins. No new paving code beyond a clip.
+
+The alternative, octagons bent to follow the arc (polar), looks more "designed" but distorts the stones, needs new code, and breaks phase where it meets straight tiles.
+
+Open detail: slivers of octagon thinner than `MIN_FEATURE` along the arc edge. Simple fix: run a groove (or a plain band about 2mm) along the arc edge.
+
+### 4.5 Curved supports
+
+Open frames like the straight supports: bottom ring and top pieces follow the arc, posts at the segment corners, braces on the radial ends only. Pegs at the corners, `PEG_INSET` from both faces as now. Nothing here changes `FRAME_T` or the peg standard.
+
+## 5. Impact on v0.1 measurements
+
+| v0.1 measurement | Corners | Curves |
+|---|---|---|
+| `FACADE_BODY` 15 | Unchanged; becomes the end-zone depth | Unchanged |
+| End slots centred in the 15mm depth, 0.75" from bottom and top | Used as is by the O1 post and I1 | Used as is on radial ends |
+| `SLOT_FIRST` 1.5", `SLOT_PITCH` 3" | Unchanged | Radial ends unchanged; arcs need their own rule |
+| Facade length = module | Unchanged (O1); plus one shortened variant (I1) | n/a |
+| Support frame, pegs | Unchanged, no corner supports | New curved frames, same standards |
+| Tile edge slots | Unchanged | Radial ends unchanged |
+
+Nothing measured in v0.1 needs to change. The one rule to add before v0.3 is the plain end zone.
+
+## 6. Questions (asked one at a time)
+
+```mermaid
+flowchart TD
+    Q1[Q1 Outside corner approach<br/>rec: O1 corner post] --> Q2[Q2 Plain end zone on facades<br/>rec: yes, length ≥ D]
+    Q2 --> Q3[Q3 Inside corner approach<br/>rec: I1 shortened facade]
+    Q3 --> Q4[Q4 Which curve family first<br/>rec: C1 round corner]
+    Q4 --> Q5[Q5 Printer bed size<br/>sets the segment angle]
+    Q5 --> Q6[Q6 Paving on curves<br/>rec: world-aligned, clipped]
+    Q6 --> Q7[Q7 Concave facades in scope?]
+    Q7 --> Q8[Q8 Slot positions on arcs]
+```
+
+Answers go in `decision-log.md`, starting at decision 62.
+
+## 7. Cheap print checks before full parts
+
+Once the answers settle, two small coupons could check the risky bits without printing whole pieces:
+
+- **Corner coupon:** a low-height corner post with the two facade-end stubs, to check the on-edge end clips hold a post.
+- **Arc slot coupon:** a short C1 arc stub of support plus facade, to check a clip in a slot cut into a curved face.
