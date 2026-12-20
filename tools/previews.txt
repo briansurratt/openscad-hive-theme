@@ -1,12 +1,11 @@
 # Preview views rendered by tools/render_previews.sh.
 # name | source (head or base) | scad file | -D defines (;-separated) | camera | extra flags
-stack_explode0       | head | tools/preview_stack.scad | explode=0  | 0,0,0,62,0,325,0 | --viewall --autocenter
-stack_explode25      | head | tools/preview_stack.scad | explode=25 | 0,0,0,62,0,325,0 | --viewall --autocenter
-riser_full           | head | catalogue.scad | part="riser_full" | 0,0,0,55,0,25,0 | --viewall --autocenter
-riser_peg_closeup    | head | catalogue.scad | part="riser_full" | 6.6,6.6,16,55,0,25,45 |
-riser_socket_section | head | tools/cutaway.scad | part="riser_full";cut_y=6.6 | 6.6,6.6,6,80,0,0,45 |
-support_after        | head | catalogue.scad | part="support_tall_full" | 0,0,0,55,0,25,0 | --viewall --autocenter
-support_after_bottom | head | catalogue.scad | part="support_tall_full" | 6.6,6.6,0,125,0,35,70 |
-support_socket_section | head | tools/cutaway.scad | part="support_tall_full";cut_y=6.6 | 6.6,6.6,6,80,0,0,50 |
-support_before       | base | catalogue.scad | part="support_tall_full" | 0,0,0,55,0,25,0 | --viewall --autocenter
-support_before_bottom | base | catalogue.scad | part="support_tall_full" | 6.6,6.6,0,125,0,35,70 |
+# Issue #54: facade primitive without the 2mm lip.
+facade_before        | base | catalogue.scad | part="facade_tall_full_plain" | 0,0,0,70,0,20,0 | --viewall --autocenter
+facade_after         | head | catalogue.scad | part="facade_tall_full_plain" | 0,0,0,70,0,20,0 | --viewall --autocenter
+stack_before         | base | tools/preview_stack.scad | explode=0 | 0,0,0,62,0,325,0 | --viewall --autocenter
+stack_after          | head | tools/preview_stack.scad | explode=0 | 0,0,0,62,0,325,0 | --viewall --autocenter
+facade_top_closeup_before | base | tools/preview_stack.scad | explode=0 | 8,-8,88,70,0,325,90 |
+facade_top_closeup_after  | head | tools/preview_stack.scad | explode=0 | 8,-8,88,70,0,325,90 |
+facade_side_before | base | tools/preview_stack.scad | explode=0 | 0,-8,88,90,0,270,70 |
+facade_side_after  | head | tools/preview_stack.scad | explode=0 | 0,-8,88,90,0,270,70 |

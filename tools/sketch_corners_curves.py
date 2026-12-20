@@ -233,7 +233,7 @@ def post_elevation():
     def ghost(s, x, z):
         s.rect(x - 2.1, z - 7, 4.2, 14, "fill:none;stroke:#888;stroke-dasharray:1.5 1;stroke-width:0.5")
 
-    tall, low = 92.2, 41.4
+    tall, low = 90.2, 39.4
     s = Sketch(-8, -6, 4 * D + 34, tall + 4, "Post faces unfolded: one clip per facade, alternating height", 3)
     x = 0
     for h, zs in ((tall, (19.05, tall - 19.05)), (low, (10.0, low - 10.0))):
@@ -244,8 +244,8 @@ def post_elevation():
             s.text(x + D / 2, -4.5, f"face {face}", 3.5)
             x += D + 2
         x += 6
-    s.text(D + 1, tall + 0.5, "tall 92.2", 3.5)
-    s.text(3 * D + 13, low + 1.5, "low 41.4", 3.5)
+    s.text(D + 1, tall + 0.5, "tall 90.2", 3.5)
+    s.text(3 * D + 13, low + 1.5, "low 39.4", 3.5)
     s.save("o1-post-elevation.svg")
 
 
