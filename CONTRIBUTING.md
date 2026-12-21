@@ -1,6 +1,6 @@
 # Contributing
 
-Work is planned as GitHub issues under one milestone per release (v0.*n* = design v2 release R*n*, decision 57). Every question and decision goes in [decision-log.md](decision-log.md).
+Work is planned as GitHub issues under one milestone per release (v0.*n* = design v2 release R*n*, decision 57). Every question and decision goes in [decision-log.md](decision-log.md). How parts are tested, from pytest to print checks, is in [docs/testing-strategy.md](docs/testing-strategy.md).
 
 ## Working on an issue: images are required
 
