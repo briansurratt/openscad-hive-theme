@@ -107,8 +107,9 @@ A flat, symmetric key printed flat on the bed. The same clip fits every slot, wh
 | `support_tall_half` | 3" × 6" × 3" | Half-length frame |
 | `support_low_full` | 6" × 6" × 1" | Ring frame; too short for braces |
 | `support_low_half` | 3" × 6" × 1" | Half-length ring frame |
+| `support_tall_3x3` | 3" × 3" × 3" | Square frame, a shared base for 3x3 parts (#39, #41) |
 
-All four have corner pegs on top, and clip slots on all four outer faces at `SLOT_PITCH`. The tall supports have two rows of slots (near the bottom and near the top). The low supports have one row at the tall support's bottom-row height (decision 36), so a low support can clip beside a tall one.
+All of them have corner pegs on top, and clip slots on all four outer faces at `SLOT_PITCH`. The tall supports have two rows of slots (near the bottom and near the top). The low supports have one row at the tall support's bottom-row height (decision 36), so a low support can clip beside a tall one.
 
 ### 5.3 Walkway tiles (shared by both heights)
 
