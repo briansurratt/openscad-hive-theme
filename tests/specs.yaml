@@ -106,3 +106,10 @@ support_low_3x3:
   pitch_kinds: [flat]
   pegs: 4
   holes: 4
+
+facade_tall_half_plain:
+  footprint: ["HALF", "FACADE_BODY"]
+  height: "FACADE_H(SUPPORT_H_TALL)"
+  slots: 6          # 2 back (1 column x 2 tall rows) + 4 on-edge end slots (issue #9)
+  slot_kinds: {flat: 2, edge: 4}
+  pitch_kinds: [flat]
