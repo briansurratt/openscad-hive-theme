@@ -1,11 +1,7 @@
 # Preview views rendered by tools/render_previews.sh.
 # name | source (head or base) | scad file | -D defines (;-separated) | camera | extra flags
-# Issue #54: facade primitive without the 2mm lip.
-facade_before        | base | catalogue.scad | part="facade_tall_full_plain" | 0,0,0,70,0,20,0 | --viewall --autocenter
-facade_after         | head | catalogue.scad | part="facade_tall_full_plain" | 0,0,0,70,0,20,0 | --viewall --autocenter
-stack_before         | base | tools/preview_stack.scad | explode=0 | 0,0,0,62,0,325,0 | --viewall --autocenter
-stack_after          | head | tools/preview_stack.scad | explode=0 | 0,0,0,62,0,325,0 | --viewall --autocenter
-facade_top_closeup_before | base | tools/preview_stack.scad | explode=0 | 8,-8,88,70,0,325,90 |
-facade_top_closeup_after  | head | tools/preview_stack.scad | explode=0 | 8,-8,88,70,0,325,90 |
-facade_side_before | base | tools/preview_stack.scad | explode=0 | 0,-8,88,90,0,270,70 |
-facade_side_after  | head | tools/preview_stack.scad | explode=0 | 0,-8,88,90,0,270,70 |
+# Issue #6: support_tall_half (new part: after + close-ups only).
+half_after          | head | catalogue.scad | part="support_tall_half" | 0,0,0,62,0,325,0 | --viewall --autocenter
+half_front_after    | head | catalogue.scad | part="support_tall_half" | 0,0,0,90,0,0,0 | --viewall --autocenter
+half_beside_full_after | head | tools/preview_half.scad | | 0,0,0,62,0,325,0 | --viewall --autocenter
+half_top_closeup    | head | catalogue.scad | part="support_tall_half" | 38,0,68,70,0,340,140 |
