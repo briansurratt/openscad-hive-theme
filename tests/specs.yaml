@@ -61,3 +61,12 @@ riser_full:
   slots: 0          # decision 55
   pegs: 4
   holes: 4
+
+support_tall_half:
+  footprint: ["HALF", "MODULE"]
+  height: "SUPPORT_H_TALL + PEG_H"
+  slots: 12         # 2 rows x (1 front + 1 back + 2 left + 2 right)
+  slot_kinds: {flat: 12}
+  pitch_kinds: [flat]
+  pegs: 4
+  holes: 4
