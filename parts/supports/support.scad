@@ -93,3 +93,6 @@ module support_tall_full() support(MODULE, SUPPORT_H_TALL);
 module support_tall_half() support(HALF, SUPPORT_H_TALL);
 // Low (1", decision 94): ring frame with no braces or gussets; one slot row (decision 36).
 module support_low_full() support(MODULE, SUPPORT_H_LOW);
+// Low half (3" x 6" x 1", decision 96): the low ring frame at half length; on the 3"
+// front and back the top corner pieces meet in one bar on the ring, so those faces are solid.
+module support_low_half() support(HALF, SUPPORT_H_LOW);
