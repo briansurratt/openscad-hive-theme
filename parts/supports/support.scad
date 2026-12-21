@@ -8,22 +8,29 @@ use <../../core/grid.scad>
 use <../../core/slot.scad>
 use <../../core/peg.scad>
 
+// Braces and gussets only where there is room between the bottom ring and the top
+// pieces. The 1" low support is just ring + top pieces: a ring frame (decision 94).
+function support_braced(H) = H - RING_H - TOP_H > FRAME_T;
+
 // 2D side profile (s along the side, z up) for a side of length L and height H.
 module support_side_profile(L, H) {
     T = FRAME_T;
     zt = H - TOP_H;
+    braced = support_braced(H);
     union() {
         square([L, RING_H]);                                   // bottom ring
         square([T, H]);                                        // corner posts
         translate([L - T, 0]) square([T, H]);
         for (m = [0, 1]) mirror_s(m, L) {
             translate([0, zt]) square([min(TOP_LEN, L / 2), TOP_H]);   // top corner piece
-            // 45° gusset under the top piece
-            g = min(TOP_LEN, L / 2) - T;
-            polygon([[T - EPS, zt + EPS], [T + g + EPS, zt + EPS], [T - EPS, zt - g - 2 * EPS]]);
-            // 45° diagonal brace from bottom-centre up toward the corner post
-            dz = H - TOP_H / 2 - RING_H / 2;
-            brace(L / 2, RING_H / 2, max(T / 2, L / 2 - dz), RING_H / 2 + min(dz, L / 2 - T / 2));
+            if (braced) {
+                // 45° gusset under the top piece
+                g = min(TOP_LEN, L / 2) - T;
+                polygon([[T - EPS, zt + EPS], [T + g + EPS, zt + EPS], [T - EPS, zt - g - 2 * EPS]]);
+                // 45° diagonal brace from bottom-centre up toward the corner post
+                dz = H - TOP_H / 2 - RING_H / 2;
+                brace(L / 2, RING_H / 2, max(T / 2, L / 2 - dz), RING_H / 2 + min(dz, L / 2 - T / 2));
+            }
         }
     }
 }
@@ -84,3 +91,5 @@ module support_tall_full() support(MODULE, SUPPORT_H_TALL);
 // Half length (3" along x, decision 92): on the short sides the two top corner pieces
 // meet in a continuous top bar and the braces end where the gussets start.
 module support_tall_half() support(HALF, SUPPORT_H_TALL);
+// Low (1", decision 94): ring frame with no braces or gussets; one slot row (decision 36).
+module support_low_full() support(MODULE, SUPPORT_H_LOW);
