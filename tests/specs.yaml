@@ -79,3 +79,12 @@ support_low_full:
   pitch_kinds: [flat]
   pegs: 4
   holes: 4
+
+support_low_half:
+  footprint: ["HALF", "MODULE"]
+  height: "SUPPORT_H_LOW + PEG_H"
+  slots: 6          # 1 row (decision 36): 1 front + 1 back + 2 left + 2 right
+  slot_kinds: {flat: 6}
+  pitch_kinds: [flat]
+  pegs: 4
+  holes: 4
