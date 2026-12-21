@@ -81,3 +81,6 @@ module support(L, H) {
 }
 
 module support_tall_full() support(MODULE, SUPPORT_H_TALL);
+// Half length (3" along x, decision 92): on the short sides the two top corner pieces
+// meet in a continuous top bar and the braces end where the gussets start.
+module support_tall_half() support(HALF, SUPPORT_H_TALL);
