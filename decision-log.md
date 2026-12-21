@@ -14,7 +14,6 @@ Goal: a parametric OpenSCAD component system, printable on FDM in PLA, for recre
 | 3 | 2026-12-18 | Should walls and floors match OpenForge's grid and bases? | Match OpenForge: 1" grid, standard bases, walls on tile edges, curves in whole grid squares |
 | 4 | 2026-12-18 | How detailed should the spiky Hive trim be? | Support-free stylized: overhangs ≥45°, print in wall orientation, sturdy for table use |
 | 5 | 2026-12-18 | What goes in the first release? | Design doc first: architecture and module plan in Markdown/Mermaid before any code |
-
 | 6 | 2026-12-18 | Q1: Grid pitch 25.4mm or 25mm? | 25.4mm (OpenLOCK inch spec) |
 | 7 | 2026-12-18 | Q2: Wall placement and thickness? | Fully inside the tile edge (OpenForge edge-wall style); thicker rampart look; `WALL_T` = 18mm |
 | 8 | 2026-12-18 | Q3: Wall heights? | Tall = 3" (76.2mm), short = 1" (25.4mm), excluding base |
@@ -25,7 +24,6 @@ Goal: a parametric OpenSCAD component system, printable on FDM in PLA, for recre
 | 13 | 2026-12-18 | Q8: Source of OpenLOCK slot measurements? | Published dimensions researched online (Claude), confirmed by the physical fit test in R1 |
 | 14 | 2026-12-18 | Must the system interchange with real OpenLOCK / OpenForge pieces? | **No.** OpenLOCK and OpenForge are the foundation patterns (grid, base, clip-and-slot), not a compatibility target. Refines decisions 2, 3, 9 and 13: the slot and clip are the system's own, may diverge from OpenLOCK, and the system supplies its own printable clip. |
 | 15 | 2026-12-18 | How do wall ends join each other? (R1-5 follow-up) | Option 3: rotated slot. Wall ends get the slot turned 90° so the chamber runs vertically within the 18mm thickness; joined wall-to-wall with the system clip. |
-
 | 16 | 2026-12-18 | Intent check | **Revised intent:** the kit is exterior architecture. First objective is a playable surface on the *exterior* of the Hive ramparts, not an interior dungeon. Earlier answers may rest on dungeon-style assumptions, and OpenLOCK/OpenForge were referenced without full knowledge of them. **Decisions 2, 3, 7, 9, 12, 13, 14, 15 and R1-1…R1-11 are under review.** Still standing unless revisited: 1 (28–32mm), 4 (support-free stylized), 5 (design first), 10 (relief windows), 11 (paint). Decisions 6 (grid) and 8 (wall heights) to be re-confirmed. R1 code is paused. |
 | 17 | 2026-12-18 | Where do minis stand and fight? | Both levels: ground level outside the walls, and walkable rampart tops, linked by stairs or ramps. |
 | 18 | 2026-12-18 | What do the walls stand on at ground level? | Depends on the environment: walls must stand freestanding directly on the table, **and** work with optional printed ground tiles. Neither may be required by the other. |
@@ -51,9 +49,7 @@ Goal: a parametric OpenSCAD component system, printable on FDM in PLA, for recre
 | 38 | 2026-12-19 | P5: Walkway tile print orientation | **On edge** (like the reference). Paving texture and underside features must also satisfy the 45° rule in that orientation. |
 | 39 | 2026-12-19 | P6: Spiked trim vs the 2mm lip | **Spikes may rise higher**: some sub-patterns add thorns above the lip (guide: up to 1" above the walkway), like the reference's spires. The plain lip stays 2mm. |
 | 40 | 2026-12-19 | P7: Facade length vs supports | **Both allowed**: default is matched (full facade on full support, half on half), and the 3" slot pitch also allows staggered placement across support joints. Tests must check alignment at 3" offsets. |
-
 | 41 | 2026-12-19 | Where do project resources live? | GitHub repo **briansurratt/openscad-hive-theme**. Move the project there once the v2 R1 agent finishes, bringing the full local history (old R1 + v2). |
-
 | 42 | 2026-12-19 | Review of v2 R1 | Brian: "all looks good." V2R1-1…13 accepted as implemented. Physical fit test (`fit_test` + clips) to be printed and verified by Brian later; results may revise clip interference, slot roofs, or tile printing (brim). |
 | 43 | 2026-12-19 | Keep tile edge slots, given pegged tiles can't slide onto clips? | **Keep them for now.** As in the reference, the same walkway tiles are also laid directly on the table as ground tiles (cf. decision 18), and there they join edge to edge with clips. On supports, tile-to-tile clips are optional: pegs and the clipped supports hold the tiles in line. Underside pockets stay omitted (V2R1). |
 | 44 | 2026-12-19 | Physical check: support + tile | **Verified by print.** Brian printed `support_tall_full` and `tile_full`; they fit well together. `FIT_CLEARANCE` 0.2 confirmed for peg/hole. Still to verify by print: clip snap and strength, flat and on-edge slots (`fit_test`), facade. |
