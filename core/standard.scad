@@ -10,12 +10,11 @@ HALF           = 3 * GRID;      // 76.2, half module (decision 27)
 SUPPORT_H_TALL = 3 * GRID;      // 76.2 (decision 24)
 SUPPORT_H_LOW  = 1 * GRID;      // 25.4 (decision 24)
 TILE_T         = 14;            // walkway tile thickness (decision 28)
-FACADE_LIP     = 2;             // facade top above the walkway surface (decision 31)
 FACADE_BODY    = 15;            // minimum facade body depth (decision 32)
 FRAME_T        = 12.7;          // support frame member thickness, tunable (decision 35)
 
 function WALK_H(h)   = h + TILE_T;              // walkway surface height
-function FACADE_H(h) = WALK_H(h) + FACADE_LIP;  // facade top height
+function FACADE_H(h) = WALK_H(h);   // facade top: flush with the walkway, no lip (decision 90)
 
 // --- Clip slots: push-fit tapered pocket, measured from the reference --------
 // Profile across the mouth (width) vs depth into the part. See

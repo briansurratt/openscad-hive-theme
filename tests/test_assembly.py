@@ -69,11 +69,18 @@ def test_tile_holes_match_support_pegs(sup, tile):
 
 
 def test_heights_stack(sup, fac):
-    """Facade top = support + tile + lip (decisions 24, 28, 31)."""
+    """Facade top is flush with the walkway: support + tile, no lip (decisions 24, 28, 90)."""
     support_top = sup.mesh.extents[2] - CONST["PEG_H"]
-    want = support_top + CONST["TILE_T"] + CONST["FACADE_LIP"]
+    want = support_top + CONST["TILE_T"]
     assert fac.mesh.extents[2] == pytest.approx(want, abs=TOL)
-    assert want == pytest.approx(92.2, abs=TOL)
+    assert want == pytest.approx(90.2, abs=TOL)
+
+
+def test_facade_height_is_walkway_height():
+    """The facade primitive adds nothing above the walkway (decision 90)."""
+    for h in (CONST["SUPPORT_H_TALL"], CONST["SUPPORT_H_LOW"]):
+        assert CONST["FACADE_H"](h) == pytest.approx(CONST["WALK_H"](h))
+    assert "FACADE_LIP" not in CONST
 
 
 def test_peg_fits_hole():
