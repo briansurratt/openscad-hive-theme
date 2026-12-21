@@ -106,7 +106,7 @@ A flat, symmetric key printed flat on the bed. The same clip fits every slot, wh
 | `support_tall_full` | 6" × 6" × 3" | Open frame: bottom ring, corner posts, top ring, 45° braces on the open sides (like the reference) |
 | `support_tall_half` | 3" × 6" × 3" | Half-length frame |
 | `support_low_full` | 6" × 6" × 1" | Ring frame; too short for braces |
-| `support_low_half` | 3" × 6" × 1" | |
+| `support_low_half` | 3" × 6" × 1" | Half-length ring frame |
 
 All four have corner pegs on top, and clip slots on all four outer faces at `SLOT_PITCH`. The tall supports have two rows of slots (near the bottom and near the top). The low supports have one row at the tall support's bottom-row height (decision 36), so a low support can clip beside a tall one.
 
