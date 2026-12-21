@@ -88,3 +88,12 @@ support_low_half:
   pitch_kinds: [flat]
   pegs: 4
   holes: 4
+
+support_tall_3x3:
+  footprint: ["HALF", "HALF"]
+  height: "SUPPORT_H_TALL + PEG_H"
+  slots: 8          # 2 rows x 1 per side (issue #57)
+  slot_kinds: {flat: 8}
+  pitch_kinds: [flat]
+  pegs: 4
+  holes: 4
