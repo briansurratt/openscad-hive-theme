@@ -101,6 +101,7 @@ Goal: a parametric OpenSCAD component system, printable on FDM in PLA, for recre
 | 86 | 2026-12-19 | #39: bowl detail in the first version | **Smooth shallow dish with rim spikes only** (Brian). Ribs, rolled rim and lid go to follow-up issue #50. |
 | 87 | 2026-12-19 | #39: share the plinth with braziers (#30) and covers (#41)? | **No, a bowl-only plinth for now** (Brian). Extract a shared module when #30 or #41 actually needs it. |
 | 88 | 2026-12-19 | #39: what's in the bowl | **Empty dish** (Brian). Water, fire or plants come from paint or later issues. |
+| 89 | 2026-12-19 | What do the image checkboxes in the component issue template mean? | **Unticked = still to make; ticked = made and attached.** The issue isn't done until every box that applies is ticked. The "before" box applies only when an existing component or sub-component changes, and is deleted for a brand-new part. Template reworded to say so (Brian: "sure"). |
 | 90 | 2026-12-19 | Bug #54: the 2mm lip on the facade primitive | **Removed** (Brian): the lip may not suit every use, so the base facade stops flush with the walkway. `FACADE_LIP` is gone and `FACADE_H(h) = WALK_H(h)`: **90.2mm** tall, **39.4mm** low. Supersedes decision 31 and the "plain lip stays 2mm" part of decision 39; a sub-pattern that wants height above the walkway (spikes, trim) adds it itself. The tall facade's top end slot follows the top down 2mm (centre 71.15, was 73.15). |
 
 All design v2 open questions (P1–P7) resolved as of 2026-12-19.
