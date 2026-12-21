@@ -53,7 +53,12 @@ TOP_LEN        = 2 * GRID;      // top corner piece length along each side (clea
 BRACE_W        = 10;            // diagonal brace width (perpendicular)
 
 // --- Facade ------------------------------------------------------------------
-END_SLOT_INSET = 0.75 * GRID;   // end-slot centre from the facade's bottom and top
+END_SLOT_INSET = 0.75 * GRID;   // end-slot centre from the facade's bottom and top (tall)
+END_SLOT_INSET_LOW = 10;        // low facade end-slot inset: 3 below, 5.4 between, 3 above (decision 100)
+
+// End-slot centre heights above the facade's bottom, two per end (decisions 63, 100).
+function END_SLOT_INSET_FOR(h) = h > SUPPORT_H_LOW ? END_SLOT_INSET : END_SLOT_INSET_LOW;
+function END_SLOT_Z(h) = [END_SLOT_INSET_FOR(h), FACADE_H(h) - END_SLOT_INSET_FOR(h)];
 
 // --- Walkway paving: octagon-and-dot, 4.8.8 (decisions 46-50) --------------------
 OCT_PITCH      = 0.5 * GRID;    // 12.7: 12 x 12 octagons per full tile, 6 x 12 per half

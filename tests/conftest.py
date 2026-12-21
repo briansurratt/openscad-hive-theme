@@ -33,6 +33,10 @@ def load_constants():
             pass
     env["WALK_H"] = lambda h: h + env["TILE_T"]
     env["FACADE_H"] = lambda h: env["WALK_H"](h)
+    env["END_SLOT_INSET_FOR"] = lambda h: (env["END_SLOT_INSET"] if h > env["SUPPORT_H_LOW"]
+                                           else env["END_SLOT_INSET_LOW"])
+    env["END_SLOT_Z"] = lambda h: [env["END_SLOT_INSET_FOR"](h),
+                                   env["FACADE_H"](h) - env["END_SLOT_INSET_FOR"](h)]
     return env
 
 
