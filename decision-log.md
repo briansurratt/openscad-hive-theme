@@ -102,6 +102,7 @@ Goal: a parametric OpenSCAD component system, printable on FDM in PLA, for recre
 | 87 | 2026-12-19 | #39: share the plinth with braziers (#30) and covers (#41)? | **No, a bowl-only plinth for now** (Brian). Extract a shared module when #30 or #41 actually needs it. |
 | 88 | 2026-12-19 | #39: what's in the bowl | **Empty dish** (Brian). Water, fire or plants come from paint or later issues. |
 | 90 | 2026-12-19 | Bug #54: the 2mm lip on the facade primitive | **Removed** (Brian): the lip may not suit every use, so the base facade stops flush with the walkway. `FACADE_LIP` is gone and `FACADE_H(h) = WALK_H(h)`: **90.2mm** tall, **39.4mm** low. Supersedes decision 31 and the "plain lip stays 2mm" part of decision 39; a sub-pattern that wants height above the walkway (spikes, trim) adds it itself. The tall facade's top end slot follows the top down 2mm (centre 71.15, was 73.15). |
+| 91 | 2026-12-21 | Print check #3: do the facade back slots line up with the support? | **Yes** (Brian, print test): `facade_tall_full_plain` clipped to `support_tall_full` and the two align. The "top stands 2mm proud" check no longer applies, since decision 90 removed the lip. Issue #3 closed. |
 
 All design v2 open questions (P1–P7) resolved as of 2026-12-19.
 
