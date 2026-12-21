@@ -113,3 +113,17 @@ facade_tall_half_plain:
   slots: 6          # 2 back (1 column x 2 tall rows) + 4 on-edge end slots (issue #9)
   slot_kinds: {flat: 2, edge: 4}
   pitch_kinds: [flat]
+
+facade_low_full_plain:
+  footprint: ["MODULE", "FACADE_BODY"]
+  height: "FACADE_H(SUPPORT_H_LOW)"
+  slots: 6          # 2 back (2 columns x 1 low row) + 4 on-edge end slots (issue #10)
+  slot_kinds: {flat: 2, edge: 4}
+  pitch_kinds: [flat]
+
+facade_low_half_plain:
+  footprint: ["HALF", "FACADE_BODY"]
+  height: "FACADE_H(SUPPORT_H_LOW)"
+  slots: 5          # 1 back (1 column x 1 low row) + 4 on-edge end slots (issue #10)
+  slot_kinds: {flat: 1, edge: 4}
+  pitch_kinds: [flat]
