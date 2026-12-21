@@ -1,8 +1,8 @@
 # Preview views rendered by tools/render_previews.sh.
 # name | source (head or base) | scad file | -D defines (;-separated) | camera | extra flags
-# Issue #8: support_low_half (new part: after + close-ups only).
-low_half_after          | head | catalogue.scad | part="support_low_half" | 0,0,0,62,0,325,0 | --viewall --autocenter
-low_half_front_after    | head | catalogue.scad | part="support_low_half" | 0,0,0,90,0,0,0 | --viewall --autocenter
-low_half_side_after     | head | catalogue.scad | part="support_low_half" | 0,0,0,90,0,270,0 | --viewall --autocenter
-low_half_in_run_after   | head | tools/preview_low_half.scad | | 0,0,0,62,0,325,0 | --viewall --autocenter
-low_half_front_closeup  | head | catalogue.scad | part="support_low_half" | 38,0,12,65,0,340,120 |
+# Issue #57: support_tall_3x3 (new part: after + close-ups only).
+sq_after            | head | catalogue.scad | part="support_tall_3x3" | 0,0,0,62,0,325,0 | --viewall --autocenter
+sq_front_after      | head | catalogue.scad | part="support_tall_3x3" | 0,0,0,90,0,0,0 | --viewall --autocenter
+sq_top_after        | head | catalogue.scad | part="support_tall_3x3" | 0,0,0,0,0,0,0 | --viewall --autocenter
+sq_in_run_after     | head | tools/preview_3x3.scad | | 0,0,0,62,0,325,0 | --viewall --autocenter
+sq_top_closeup      | head | catalogue.scad | part="support_tall_3x3" | 38,0,68,70,0,340,140 |

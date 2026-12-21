@@ -1,7 +1,7 @@
 // Support: unthemed open frame that carries the walkway tile and takes clip-on
 // facades (design v2 §5.2). Like the reference: bottom ring, corner posts, top
 // corner pieces with 45° gussets, and diagonal braces on each open side.
-// Use frame = print frame: footprint x, y in [0, len] x [0, MODULE], front face y = 0.
+// Use frame = print frame: footprint x, y in [0, len] x [0, depth], front face y = 0.
 
 include <../../core/standard.scad>
 use <../../core/grid.scad>
@@ -58,9 +58,8 @@ function support_rows(H) = H > SLOT_ROW_LOW + 2 * GRID
     ? [SLOT_ROW_LOW, H - SLOT_ROW_TOP_DROP]
     : [SLOT_ROW_LOW];                                 // low support: one row (decision 36)
 
-// Support of length L (along x) and height H. Depth is always MODULE.
-module support(L, H) {
-    D = MODULE;
+// Support of length L (along x), height H and depth D (along y; MODULE unless square).
+module support(L, H, D = MODULE) {
     rows = support_rows(H);
     difference() {
         union() {
@@ -96,3 +95,6 @@ module support_low_full() support(MODULE, SUPPORT_H_LOW);
 // Low half (3" x 6" x 1", decision 96): the low ring frame at half length; on the 3"
 // front and back the top corner pieces meet in one bar on the ring, so those faces are solid.
 module support_low_half() support(HALF, SUPPORT_H_LOW);
+// Tall 3x3 (3" x 3" x 3", decision 97): every side is like the half's 3" side, a
+// continuous top bar over two braces; a shared square base for 3x3 parts (#39, #41).
+module support_tall_3x3() support(HALF, SUPPORT_H_TALL, HALF);
