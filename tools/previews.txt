@@ -1,8 +1,8 @@
 # Preview views rendered by tools/render_previews.sh.
 # name | source (head or base) | scad file | -D defines (;-separated) | camera | extra flags
-# Issue #58: support_low_3x3 (new part: after + close-ups only).
-low_sq_after        | head | catalogue.scad | part="support_low_3x3" | 0,0,0,62,0,325,0 | --viewall --autocenter
-low_sq_front_after  | head | catalogue.scad | part="support_low_3x3" | 0,0,0,90,0,0,0 | --viewall --autocenter
-low_sq_top_after    | head | catalogue.scad | part="support_low_3x3" | 0,0,0,0,0,0,0 | --viewall --autocenter
-low_sq_in_run_after | head | tools/preview_low_3x3.scad | | 0,0,0,62,0,325,0 | --viewall --autocenter
-low_sq_closeup      | head | catalogue.scad | part="support_low_3x3" | 38,0,20,62,0,325,140 |
+# Issue #9: facade_tall_half_plain (new part: after + close-ups only).
+fh_after          | head | catalogue.scad | part="facade_tall_half_plain" | 0,0,0,62,0,325,0 | --viewall --autocenter
+fh_back_after     | head | catalogue.scad | part="facade_tall_half_plain" | 0,0,0,62,0,155,0 | --viewall --autocenter
+fh_in_run_after   | head | tools/preview_facade_half.scad | | 0,0,0,62,0,325,0 | --viewall --autocenter
+fh_back_closeup   | head | catalogue.scad | part="facade_tall_half_plain" | 38,15,70,70,0,160,110 |
+fh_end_closeup    | head | catalogue.scad | part="facade_tall_half_plain" | 76,7,20,70,0,60,110 |

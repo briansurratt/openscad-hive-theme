@@ -11,9 +11,9 @@ use <parts/risers/riser.scad>
 use <parts/facades/facade.scad>
 use <parts/test/fit_test.scad>
 
-part = "support_tall_full"; // [clip, fit_test, support_tall_full, support_tall_half, support_low_full, support_low_half, support_tall_3x3, support_low_3x3, tile_full, tile_half, facade_tall_full_plain, riser_full]
+part = "support_tall_full"; // [clip, fit_test, support_tall_full, support_tall_half, support_low_full, support_low_half, support_tall_3x3, support_low_3x3, tile_full, tile_half, facade_tall_full_plain, facade_tall_half_plain, riser_full]
 
-PARTS = ["clip", "fit_test", "support_tall_full", "support_tall_half", "support_low_full", "support_low_half", "support_tall_3x3", "support_low_3x3", "tile_full", "tile_half", "facade_tall_full_plain", "riser_full"];
+PARTS = ["clip", "fit_test", "support_tall_full", "support_tall_half", "support_low_full", "support_low_half", "support_tall_3x3", "support_low_3x3", "tile_full", "tile_half", "facade_tall_full_plain", "facade_tall_half_plain", "riser_full"];
 
 ID = [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]];
 // Tile: stand on its use y = 0 edge, paving facing -Y in print (decision 38).
@@ -39,6 +39,7 @@ module render_part(name) {
         else if (name == "tile_full") tile_full();
         else if (name == "tile_half") tile_half();
         else if (name == "facade_tall_full_plain") facade_tall_full_plain();
+        else if (name == "facade_tall_half_plain") facade_tall_half_plain();
         else if (name == "riser_full") riser_full();
         else assert(false, str("unknown part: ", name, " (known: ", PARTS, ")"));
     }
