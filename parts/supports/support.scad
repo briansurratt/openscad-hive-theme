@@ -98,3 +98,6 @@ module support_low_half() support(HALF, SUPPORT_H_LOW);
 // Tall 3x3 (3" x 3" x 3", decision 97): every side is like the half's 3" side, a
 // continuous top bar over two braces; a shared square base for 3x3 parts (#39, #41).
 module support_tall_3x3() support(HALF, SUPPORT_H_TALL, HALF);
+// Low 3x3 (3" x 3" x 1", decision 98): the low ring frame at 3" on every side; each side
+// is like the low half's 3" face, a top bar on the ring, so all four walls are solid.
+module support_low_3x3() support(HALF, SUPPORT_H_LOW, HALF);

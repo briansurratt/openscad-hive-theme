@@ -97,3 +97,12 @@ support_tall_3x3:
   pitch_kinds: [flat]
   pegs: 4
   holes: 4
+
+support_low_3x3:
+  footprint: ["HALF", "HALF"]
+  height: "SUPPORT_H_LOW + PEG_H"
+  slots: 4          # 1 row (decision 36) x 1 per side (issue #58)
+  slot_kinds: {flat: 4}
+  pitch_kinds: [flat]
+  pegs: 4
+  holes: 4
