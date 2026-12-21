@@ -29,3 +29,4 @@ module facade(L, h, pattern = "plain") {
 }
 
 module facade_tall_full_plain() facade(MODULE, SUPPORT_H_TALL, "plain");
+module facade_tall_half_plain() facade(HALF, SUPPORT_H_TALL, "plain");
