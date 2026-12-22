@@ -141,7 +141,7 @@ Sub-patterns come from the kit sheet. Each one sets its own extra depth (decisio
 | `fluted` | Vertical fluting on most wall panels: 8 pointed flutes per 6", half a rib at each end, 21mm cap band, front tapering to 13mm at the foot with a base strip 1.5mm proud; tall (3") facades only (decisions 104–106) |
 | `panelled` | Walls with deep pointed niches: 4 niches per 6" segment, on 6" tall facades only; after launch (#15, decisions 107–108) |
 | `window` | Stained-glass windows, carved in relief (decision 10); four styles on the sheet, after launch (#17, decision 109) |
-| `buttressed` | Wall with rib or buttress fronts |
+| `ridged_texture` | Mostly flat wall: 8 bays per 6", 4 per 3", split by spikes 1/3 of the height at top and bottom, 2mm wide and 3mm proud at the edge, tapering to flush, with 3 half-size ridges (1mm wide, 1.5mm proud, 2/3 as long) in each bay; both heights (#18, decisions 110–117) |
 | `spiked` | Thorns rising above the 2mm lip, up to about 1" above the walkway (decision 39) |
 
 Hive shapes (pointed arch, flutes, spikes, ribs, inset panel) live in `hive/` as shape modules that don't know about the grid. They are the same primitives as in v1, §4.2.
@@ -211,7 +211,7 @@ New tests:
 flowchart LR
     R0[R0 · Design v2<br/>this doc] --> R1[R1 · Fit test + tall skeleton<br/>clip · slot samples · support_tall_full<br/>tile_full · facade_tall_full_plain]
     R1 --> R2[R2 · Low height + halves]
-    R2 --> R3[R3 · Hive sub-patterns<br/>fluted · buttressed]
+    R2 --> R3[R3 · Hive sub-patterns<br/>fluted · ridged texture]
     R3 --> R4[R4 · Corners]
     R4 --> R5[R5 · Curves]
     R5 --> R6[R6 · Stairs & ramps]
