@@ -147,6 +147,7 @@ Goal: a parametric OpenSCAD component system, printable on FDM in PLA, for recre
 | 136 | 2026-12-22 | Pin size vs the 1.6mm minimum feature (decision 4) | **Keep the reference size (Ø about 3.8) and print-test it** (Brian). The prongs are about 0.7 thick at the dimples: an accepted exception to decision 4, pending the print test. |
 | 137 | 2026-12-22 | How the pin hole keys the pin's orientation | **D-shaped hole matching the pin's flat** (Brian), so the dimpled flanks always face the hole's two bumps. |
 | 138 | 2026-12-22 | Which parts get pin holes | **Accent parts only for now** (Brian): bowl foot, plinth top and the centre of the special 3" × 3" tile. Other parts get holes when an issue needs them. |
+| 139 | 2026-12-22 | A 3" × 6" accent tile too? | **Yes: a 3" × 6" floor tile with two pin holes** (Brian), otherwise a standard 14mm octagon-paved tile with edge clip slots like the 3" × 3" one (decision 84). Holes at the centre of each 3" × 3" half (38.1 and 114.3 along the 6" side), so it lines up with two 3" × 3" tiles (placement Claude's reading, pending Brian's review). Adds to the accent parts of decision 138. |
 
 All design v2 open questions (P1–P7) resolved as of 2026-12-19.
 
