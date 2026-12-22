@@ -8,3 +8,4 @@ flute_in_run_after    | head | tools/preview_facade_fluted.scad | | 0,0,0,62,0,3
 flute_head_closeup    | head | catalogue.scad | part="facade_tall_full_fluted" | 38,0,74,75,0,335,130 |
 flute_base_closeup    | head | catalogue.scad | part="facade_tall_full_fluted" | 38,0,12,60,0,335,130 |
 flute_joint_closeup   | head | tools/preview_facade_fluted.scad | | 152,-15,60,62,0,340,190 |
+flute_section_after   | head | tools/cutaway.scad | part="facade_tall_full_fluted"; cut_x=28.575 | 0,0,0,90,0,270,0 | --viewall --autocenter --projection=o

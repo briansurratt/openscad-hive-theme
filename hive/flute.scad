@@ -2,11 +2,15 @@
 // Decision 104. Grid-agnostic and support-free printed upright.
 //
 // Local frame: x across the flute (centred on 0), y into the wall (0 at the wall's front),
-// z up from the flute's sill. The section is a circular segment of chord w and depth d.
+// z up from the flute's sill. The section is a circular segment of chord w. Its depth grows
+// evenly from d_sill at the sill to d where the head begins. On a wall that leans out by
+// lean mm per mm of height (decision 106), the sections follow the wall's front.
 //
 // The head is a pointed arch that starts vertical and closes at 45°. Every section up the
-// head is the sill section scaled about the front centre by flute_scale(), so the whole
-// negative is convex, and with d <= w/2 no part of the head is flatter than 45°.
+// head is the full section scaled about the front centre by flute_scale(), so the whole
+// negative is convex, and with d <= w/2 no part of the head is flatter than 45° on an
+// upright wall. A lean tips the back of the head out a little further; its slope there is
+// well under 45°, so a few degrees of lean still pass (tests/test_geometry.py checks).
 
 FLUTE_ARC_N  = 16;      // segments across the flute
 FLUTE_HEAD_N = 8;       // steps up the head
@@ -29,16 +33,20 @@ module flute_section(w, d, s) {
             [r * sin(t) * s, (r * cos(t) - (r - d)) * s]]));
 }
 
-// w = width at the front, d = depth, h = height from the sill to the tip.
-module flute(w, d, h) {
+// w = width at the front, d = full depth, h = height from the sill to the tip.
+module flute(w, d, h, d_sill = undef, lean = 0) {
     straight = h - flute_head_h(w);
     assert(d <= w / 2, "flute deeper than half its width: the head would overhang past 45°");
     assert(straight > 0, "flute too short for its head");
     hull() {
-        linear_extrude(0.001) flute_section(w, d, 1);
+        flute_slice(w, is_undef(d_sill) ? d : d_sill, 1, 0, lean);
         for (i = [0 : FLUTE_HEAD_N])
             let(a = 45 * i / FLUTE_HEAD_N)
-            translate([0, 0, straight + flute_head_h(w) * sin(a) / sin(45) - 0.001])
-                linear_extrude(0.001) flute_section(w, d, flute_scale(a));
+            flute_slice(w, d, flute_scale(a),
+                        straight + flute_head_h(w) * sin(a) / sin(45) - 0.001, lean);
     }
 }
+
+// One thin section at height z, on the leaning front.
+module flute_slice(w, d, s, z, lean)
+    translate([0, -lean * z, z]) linear_extrude(0.001) flute_section(w, d, s);

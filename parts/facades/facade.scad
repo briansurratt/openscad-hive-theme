@@ -24,29 +24,43 @@ module facade_slots(L, h) {
 
 module plain_solid(L, h) cube([L, FACADE_BODY, FACADE_H(h)]);
 
-// Fluted (decision 104; tall facades only, decision 105): pointed flutes between ribs, under a cap band and over a base band.
+// Fluted (decisions 104-106; tall facades only): pointed flutes between ribs, under a cap
+// band and over a base band. Below the cap the front tapers down to FLUTE_FOOT.
 // Ribs sit on the multiples of FLUTE_PITCH, so each end carries half a rib and any 3" step
 // continues the pattern.
+
+// Height of a band with its 45° edge: the flutes run between these.
+FLUTE_SILL = FLUTE_BAND_H + FLUTE_STEP;
+
+// Rib front, measured from the back: the taper's slope and its thickness at height z.
+function flute_lean(H) = (FACADE_BODY + FLUTE_RIB_D - FLUTE_FOOT) / (H - FLUTE_SILL);
+function rib_t(H, z) = FLUTE_FOOT + flute_lean(H) * z;
+
 module fluted_solid(L, h) {
     H = FACADE_H(h);
     p = FLUTE_PITCH;
-    sill = FLUTE_BAND_H + FLUTE_STEP;
+    t = rib_t(H, FLUTE_SILL);
     difference() {
         fluted_wall(L, H);
+        // At the sill a flute only goes as deep as the lower back slots allow.
         for (i = [0 : round(L / p) - 1])
-            translate([(i + 0.5) * p, -FLUTE_RIB_D, sill])
-                flute(p - FLUTE_RIB_W, FLUTE_RIB_D, H - 2 * sill - MIN_FEATURE);
+            translate([(i + 0.5) * p, FACADE_BODY - t, FLUTE_SILL])
+                flute(p - FLUTE_RIB_W, FLUTE_RIB_D, H - 2 * FLUTE_SILL - MIN_FEATURE,
+                      d_sill = t - SLOT_D - MIN_FEATURE, lean = flute_lean(H));
     }
 }
 
-// The wall before fluting: body, rib depth, and the two bands with 45° edges.
+// The wall before fluting: cap, tapered front and base band, each band with a 45° edge.
 module fluted_wall(L, H) {
-    sill = FLUTE_BAND_H + FLUTE_STEP;
+    function front(t) = FACADE_BODY - t;
+    cap = front(FACADE_BODY + FLUTE_RELIEF);
     rotate([90, 0, 90]) linear_extrude(L) polygon([
         [FACADE_BODY, 0], [FACADE_BODY, H],
-        [-FLUTE_RELIEF, H], [-FLUTE_RELIEF, H - FLUTE_BAND_H],
-        [-FLUTE_RIB_D, H - sill], [-FLUTE_RIB_D, sill],
-        [-FLUTE_RELIEF, FLUTE_BAND_H], [-FLUTE_RELIEF, 0]]);
+        [cap, H], [cap, H - FLUTE_BAND_H],
+        [front(rib_t(H, H - FLUTE_SILL)), H - FLUTE_SILL],
+        [front(rib_t(H, FLUTE_SILL)), FLUTE_SILL],
+        [front(rib_t(H, FLUTE_BAND_H) + FLUTE_STEP), FLUTE_BAND_H],
+        [front(rib_t(H, 0) + FLUTE_STEP), 0]]);
 }
 
 module facade(L, h, pattern = "plain") {

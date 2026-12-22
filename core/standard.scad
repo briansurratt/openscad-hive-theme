@@ -71,13 +71,14 @@ MIN_FEATURE    = 1.6;           // 4 perimeters at 0.4 mm
 MAX_OVERHANG   = 45;            // degrees from vertical
 EPS            = 0.01;          // CSG overlap, never visible
 
-// --- Fluted facade (decision 104) ----------------------------------------------
+// --- Fluted facade (decisions 104-106) ----------------------------------------------
 FLUTE_PITCH    = 0.75 * GRID;   // 19.05: 8 flutes per full facade, 4 per half (kit sheet)
 FLUTE_RIB_W    = 2 * MIN_FEATURE; // rib front; each facade end carries half a rib
-FLUTE_RIB_D    = 4.5;           // ribs stand this far in front of the body; flutes cut back to it
+FLUTE_RIB_D    = 4.5;           // rib depth in front of the body just under the cap; deepest flute
 FLUTE_STEP     = 1.5;           // cap and base stand this far in front of the ribs, 45° edges
 FLUTE_BAND_H   = 5;             // cap and base band height, without the 45° edge
-FLUTE_RELIEF   = FLUTE_RIB_D + FLUTE_STEP; // total depth in front of the body (decision 32)
+FLUTE_FOOT     = 13;            // facade thickness at the ribs, tapered down to the table (decision 106)
+FLUTE_RELIEF   = FLUTE_RIB_D + FLUTE_STEP; // cap depth in front of the body (decision 32)
 
 // Local overrides (git-ignored). Later assignments win, so this must stay last.
 include <../local.scad>

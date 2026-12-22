@@ -26,7 +26,7 @@ Parametric OpenSCAD terrain for **exterior** 28–32mm tabletop play, in the sty
 | `facade_tall_half_plain` | 76.2 × 15 × 90.2 | ~103 cm³ | Half-length (decision 99), printed upright; 2 back slots (one column at 38.1) that match `support_tall_half` or either column of a full support, 4 on-edge end slots |
 | `facade_low_full_plain` | 152.4 × 15 × 39.4 | ~89 cm³ | Low height (issue #10), printed upright; 2 back slots in one row at 5.0 that match `support_low_full`, 4 on-edge end slots at 10 and 29.4 (decision 100) |
 | `facade_low_half_plain` | 76.2 × 15 × 39.4 | ~44 cm³ | Low half length, printed upright; 1 back slot at 38.1 that matches `support_low_half` or either column of a full low support, 4 on-edge end slots at 10 and 29.4 |
-| `facade_tall_full_fluted` | 152.4 × 21 × 90.2 | — | Fluted, tall only (issue #14, decisions 104, 105), printed upright; 8 pointed flutes between ribs under a cap band, 6mm of relief on the plain body, same slots as the plain facade |
+| `facade_tall_full_fluted` | 152.4 × 21 × 90.2 | — | Fluted, tall only (issue #14, decisions 104–106), printed upright; 8 pointed flutes between ribs under a 21mm cap band, tapering to 13mm at the foot (14.5mm at the base strip), same slots as the plain facade |
 | `facade_tall_half_fluted` | 76.2 × 21 × 90.2 | — | Half length, 4 flutes |
 
 Stacked heights: support 76.2, plus a 14mm tile, gives a walkway at 90.2mm. The facade top is flush with the walkway, also at 90.2mm (decision 90).
