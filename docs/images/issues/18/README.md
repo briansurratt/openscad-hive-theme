@@ -9,3 +9,9 @@ The chosen wall, close up. The numbers match the feature list in the issue:
 Where it is on the kit sheet:
 
 ![Kit sheet with the chosen wall outlined](../../reference/kit-sheet-ridged-texture-location.png)
+
+## Shape of the spikes and ridges
+
+Drawn to scale (decision 116). The items under "My assumptions" are not confirmed yet:
+
+![Side, front and edge views of the tapered spikes and fine ridges](ridged-texture-tapered-spikes.png)

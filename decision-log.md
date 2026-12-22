@@ -124,6 +124,7 @@ Goal: a parametric OpenSCAD component system, printable on FDM in PLA, for recre
 | 113 | 2026-12-21 | #18: how far does the `ridged_texture` relief stand out? | **Bay spikes 3mm, fine ridges 1.5mm** in front of the 15mm body (Brian), so the pieces are 18mm deep. Rejected: 2mm / 1mm (may be faint once painted) and 4.5mm / 2.25mm (as deep as the fluted ribs). |
 | 114 | 2026-12-21 | #18: how long are the fine ridges in each `ridged_texture` bay? | **Shorter than the spikes: 2/3 of the spike length** (Brian), all three the same, so about 20mm on tall pieces and 9mm on low. Rejected: the same length as the spikes, and uneven lengths like the sheet (Claude's recommendation). |
 | 115 | 2026-12-21 | #18: what is this sub-pattern called? | **"Ridged texture"** (Brian), replacing `buttressed`. In part names it is `ridged_texture`, e.g. `facade_tall_full_ridged_texture`. Decisions 110–114 are written with the new name. |
+| 116 | 2026-12-21 | #18: what shape are the `ridged_texture` bay spikes, and do their spurs stand out further? | **A plain tapered spike with no distinct spur** (Brian). At the top and bottom edges its section is an isosceles triangle, base 2mm on the wall and 3mm out; it tapers to flush at 1/3 of the height. Rejected after seeing a profile drawing: a 3mm spike with a spur flaring to 6mm. Replaces the "spurred foot" in decisions 110 and 111. Drawing: `docs/images/issues/18/ridged-texture-tapered-spikes.png`. |
 
 All design v2 open questions (P1–P7) resolved as of 2026-12-19.
 
