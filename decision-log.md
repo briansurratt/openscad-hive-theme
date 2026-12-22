@@ -130,6 +130,7 @@ Goal: a parametric OpenSCAD component system, printable on FDM in PLA, for recre
 | 119 | 2026-12-21 | #19: which facade heights get the `spiked` sub-pattern? | **Only the low (1") facades, for now** (Brian). The facade **includes the extra 14mm that masks the floor tile** (Brian), so it is 39.4mm high: 25.4 + 14, the same as every low facade (decision 90). Replaces "applies to every facade size" in #19. |
 | 120 | 2026-12-21 | #19: how deep is the `spiked` relief, and what is its side profile? | **Option B's depth with option C's continuous curve, and blunt edges of about 2mm at the top and foot so they are stable** (Brian). The large spikes stand 6mm in front of the 15mm body at the top. Rejected: 4.5mm and 8mm at the top, and a straight section at mid-height. |
 | 121 | 2026-12-21 | #19: how many ribs does a `spiked` facade have? | **4 ribs per 3" segment** (Brian), so 8 on a 6" piece, 19.05mm apart. Matches the kit sheet, where the short piece has 4 and the longer one 8. |
+| 122 | 2026-12-21 | #19: what shape are the `spiked` ribs and small spikes? | **Tapered spikes like those of `ridged_texture` (#18), with spurs at the edges that make the scallops, standing proud of a separate flare at the top and foot** (Brian, after seeing a render of decision 120). Replaces the continuous curve in decision 120; its depth and 2mm blunt edges stay. |
 
 All design v2 open questions (P1–P7) resolved as of 2026-12-19.
 
