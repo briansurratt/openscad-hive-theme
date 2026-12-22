@@ -33,28 +33,29 @@ def elevation(side, L, H, kw):
     return Image.fromarray(img[::-1])
 
 
-cw, gap, top = round(FULL * S), 70, 170
-rh = [round(H * S) + 130 for *_, H in ROWS]
-W, Ht = gap + len(COLS) * (cw + gap), top + sum(rh) + 70
-im = Image.new("RGB", (W, Ht), "white")
-dr = ImageDraw.Draw(im)
-dr.text((gap, 30), "Support side views, to scale", fill=INK, font=font(44, True))
-y = top
-for (label, size, L, H), h in zip(ROWS, rh):
-    base = None
-    for i, (name, f, kw) in enumerate(COLS):
-        x = gap + i * (cw + gap)
-        if y == top:
-            dr.text((x, 105), name, fill=INK, font=font(34, True))
-        g = measure((size, f, L, L, H, kw))["g15"]
-        base = base or g
-        im.paste(elevation(f, L, H, kw), (x, y))
-        note = f"{label}: {size[-3:]} part {g:.0f} g" + (f" ({g / base - 1:+.0%})" if i else "")
-        dr.text((x, y + round(H * S) + 14), note, fill=INK, font=font(26))
-    y += h
-x = gap
-for col, text in [(FULL_D, "12.7mm deep"), (SLIM, "8mm deep"), (SLOT, "clip slot")]:
-    dr.rectangle([x, Ht - 60, x + 34, Ht - 26], fill=col)
-    dr.text((x + 46, Ht - 60), text, fill=INK, font=font(26))
-    x += 320
-im.save(Path(__file__).parent.parent / "docs/images/explore-support-filament/side-views.png")
+if __name__ == "__main__":
+    cw, gap, top = round(FULL * S), 70, 170
+    rh = [round(H * S) + 130 for *_, H in ROWS]
+    W, Ht = gap + len(COLS) * (cw + gap), top + sum(rh) + 70
+    im = Image.new("RGB", (W, Ht), "white")
+    dr = ImageDraw.Draw(im)
+    dr.text((gap, 30), "Support side views, to scale", fill=INK, font=font(44, True))
+    y = top
+    for (label, size, L, H), h in zip(ROWS, rh):
+        base = None
+        for i, (name, f, kw) in enumerate(COLS):
+            x = gap + i * (cw + gap)
+            if y == top:
+                dr.text((x, 105), name, fill=INK, font=font(34, True))
+            g = measure((size, f, L, L, H, kw))["g15"]
+            base = base or g
+            im.paste(elevation(f, L, H, kw), (x, y))
+            note = f"{label}: {size[-3:]} part {g:.0f} g" + (f" ({g / base - 1:+.0%})" if i else "")
+            dr.text((x, y + round(H * S) + 14), note, fill=INK, font=font(26))
+        y += h
+    x = gap
+    for col, text in [(FULL_D, "12.7mm deep"), (SLIM, "8mm deep"), (SLOT, "clip slot")]:
+        dr.rectangle([x, Ht - 60, x + 34, Ht - 26], fill=col)
+        dr.text((x + 46, Ht - 60), text, fill=INK, font=font(26))
+        x += 320
+    im.save(Path(__file__).parent.parent / "docs/images/explore-support-filament/side-views.png")

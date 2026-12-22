@@ -41,6 +41,10 @@ The printed supports fit their tiles, clips, facades and risers (decisions 103 a
 - **B. Legs under the clips.** The ring drops to 8.7mm, just enough to cover the slots. On 6" sides a 6mm leg from the bottom centre carries each top clip pad, replacing the brace and most of the gusset. On 3" sides the top is a pointed arch. Low supports become a ring with four posts.
 - **C. B, with 8mm members.** Same as B, but everything except the clip pads and corner posts is 8mm deep instead of 12.7mm.
 
+B and C look the same from the side, because they differ only in how far the members reach in from the outer face:
+
+![Ideas B and C in 3D and from above, with the plastic C removes in orange](images/explore-support-filament/depth-views.png)
+
 Estimated grams per part at 15% infill:
 
 | Support | Today | A | B | C | C at 8% infill |
@@ -74,7 +78,7 @@ The riser is the same 12.7mm ring and could be slimmed the same way later.
 
 The overhang check in the script reports a few mm² on the tall parts of idea C, all along edges where two 45° faces meet. The faces themselves are 45°.
 
-`tools/sketch_support_filament.py` draws the side views from the same shapes.
+`tools/sketch_support_filament.py` draws the side views from the same shapes, and `tools/sketch_support_depth.py` the 3D and top views.
 
 ## 6. Recommendation
 
