@@ -131,6 +131,8 @@ Goal: a parametric OpenSCAD component system, printable on FDM in PLA, for recre
 | 120 | 2026-12-21 | #19: how deep is the `spiked` relief, and what is its side profile? | **Option B's depth with option C's continuous curve, and blunt edges of about 2mm at the top and foot so they are stable** (Brian). The large spikes stand 6mm in front of the 15mm body at the top. Rejected: 4.5mm and 8mm at the top, and a straight section at mid-height. |
 | 121 | 2026-12-21 | #19: how many ribs does a `spiked` facade have? | **4 ribs per 3" segment** (Brian), so 8 on a 6" piece, 19.05mm apart. Matches the kit sheet, where the short piece has 4 and the longer one 8. |
 | 122 | 2026-12-21 | #19: what shape are the `spiked` ribs and small spikes? | **Tapered spikes like those of `ridged_texture` (#18), with spurs at the edges that make the scallops, standing proud of a separate flare at the top and foot** (Brian, after seeing a render of decision 120). Replaces the continuous curve in decision 120; its depth and 2mm blunt edges stay. |
+| 123 | 2026-12-21 | #19: how far do the large `spiked` spikes run? | **They meet at mid-height** (Brian, option B), 19.7mm from each edge, so each rib still runs from top to foot. Rejected: stopping at 1/3 of the height as in #18. |
+| 124 | 2026-12-21 | #19: are the top and foot edges blunt or sharp? | **Two booleans, one for a blunt top edge and one for a blunt foot edge, both false by default** (Brian): blunt faces are more stable and safer to handle, but the spikes are key to the aggressive look. True gives a 2mm tall face. Proposed names: `SPIKED_BLUNT_TOP` and `SPIKED_BLUNT_FOOT`. Changes the always-blunt edges of decision 120. |
 
 All design v2 open questions (P1–P7) resolved as of 2026-12-19.
 

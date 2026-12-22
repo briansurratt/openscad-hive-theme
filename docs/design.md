@@ -142,7 +142,7 @@ Sub-patterns come from the kit sheet. Each one sets its own extra depth (decisio
 | `panelled` | Walls with deep pointed niches: 4 niches per 6" segment, on 6" tall facades only; after launch (#15, decisions 107–108) |
 | `window` | Stained-glass windows, carved in relief (decision 10); four styles on the sheet, after launch (#17, decision 109) |
 | `ridged_texture` | Mostly flat wall: 8 bays per 6", 4 per 3", split by spikes 1/3 of the height at top and bottom, 2mm wide and 3mm proud at the edge, tapering to flush, with 3 half-size ridges (1mm wide, 1.5mm proud, 2/3 as long) in each bay; both heights (#18, decisions 110–117) |
-| `spiked` | Thorns rising above the 2mm lip, up to about 1" above the walkway (decision 39) |
+| `spiked` | Low facades only: 4 ribs per 3", made of tapered spikes that stand proud of a flare at the top and foot and meet at mid-height, with a smaller spike halfway between; scalloped edges, flat top; large spikes 6mm out at the top, foot 15% to 25% farther; optional blunt top and foot edges, off by default (#19, decisions 118–124) |
 
 Hive shapes (pointed arch, flutes, spikes, ribs, inset panel) live in `hive/` as shape modules that don't know about the grid. They are the same primitives as in v1, §4.2.
 
