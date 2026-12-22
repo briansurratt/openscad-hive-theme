@@ -7,8 +7,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-from estimate_support_filament import DZ, FULL, PX, TALL, quarter, side_legs
-from sketch_support_filament import INK, font
+from estimate_support_filament import DZ, FULL, LOW, PX, TALL, measure, quarter, side_legs, side_today
+from sketch_support_filament import INK, elevation, font
 
 STEP = 2                                 # use every second sample across, every one up
 BODY = np.array([98, 158, 140])
@@ -16,8 +16,8 @@ GONE = np.array([240, 150, 60])          # plastic that B has and C doesn't
 CUT = (208, 74, 52)
 
 
-def whole(depth):
-    v, _ = quarter(side_legs, FULL, FULL, TALL, kw=dict(depth=depth))
+def whole(depth, side=side_legs, H=TALL, **kw):
+    v, _ = quarter(side, FULL, FULL, H, kw=dict(depth=depth, **kw) if side is side_legs else {})
     v = v[:, ::STEP, ::STEP]
     v = np.concatenate([v, v[:, :, ::-1]], 2)
     return np.concatenate([v, v[:, ::-1]], 1)
@@ -31,7 +31,7 @@ def iso(v, gone=None, k=5.0):
     core = pad[1:-1, 1:-1, 1:-1]
     faces = [(core & ~pad[2:, 1:-1, 1:-1], 1.18), (core & ~pad[1:-1, :-2, 1:-1], .86), (core & ~pad[1:-1, 1:-1, :-2], .62)]
     a, tilt = np.radians(35), np.radians(33)
-    W, H = int(k * FULL * (np.cos(a) + np.sin(a))) + 20, int(k * (FULL * (np.cos(a) + np.sin(a)) * np.sin(tilt) + TALL * np.cos(tilt))) + 20
+    W, H = int(k * FULL * (np.cos(a) + np.sin(a))) + 20, int(k * (FULL * (np.cos(a) + np.sin(a)) * np.sin(tilt) + len(v) * DZ * np.cos(tilt))) + 20
     img = np.full((H * W, 3), 255, np.uint8)
     pts, cols, deps = [], [], []
     for m, shade in faces:
@@ -97,3 +97,19 @@ if __name__ == "__main__":
             bottom = y2 + plans[i].height
             arrow(dr, px + plans[i].width / 2 - 60, bottom - d * k, bottom, f"{d:g}mm")
     im.save(Path(__file__).parent.parent / "docs/images/explore-support-filament/depth-views.png")
+
+    # The chosen low 6x6 (decisions 131 and 132) beside today's
+    opts = [("Today", side_today, {}), ("Chosen: a post at each corner and mid-side", side_legs, dict(depth=8.0, post="beside"))]
+    isos = [iso(whole(8.0, f, LOW, post="beside")) for _, f, _ in opts]
+    cw, side_h = isos[0].width, round(LOW * k)
+    im = Image.new("RGB", (gap + 2 * (cw + gap), 180 + isos[0].height + 60 + side_h + 100), "white")
+    dr = ImageDraw.Draw(im)
+    dr.text((gap, 30), "Low 6x6 support, to scale", fill=INK, font=font(46, True))
+    for i, (name, f, kw) in enumerate(opts):
+        x, y = gap + i * (cw + gap), 180 + isos[0].height + 60
+        dr.text((x, 115), name, fill=INK, font=font(34, True))
+        im.paste(isos[i], (x, 180))
+        im.paste(elevation(f, FULL, LOW, kw), (x + (cw - round(FULL * k)) // 2, y))
+        g = measure((name, f, FULL, FULL, LOW, kw))["g15"]
+        dr.text((x + (cw - round(FULL * k)) // 2, y + side_h + 20), f"Side view. About {g:.0f} g", fill=INK, font=font(30))
+    im.save(Path(__file__).parent.parent / "docs/images/explore-support-filament/low-chosen.png")

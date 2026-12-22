@@ -58,13 +58,15 @@ def side_legs(s, z, L, H, depth=T, leg=6.0, post=None):
     """Clip pads only where the slots are. On a 6" side a leaning leg carries each top pad
     from the bottom centre; on a 3" side the top bar is a pointed 45 degree arch.
     post="under" stands a straight post under each top pad instead of the leaning leg;
-    post="beside" moves it next to the slots, so it runs solid to the table."""
+    post="beside" moves it next to the slots, so it runs solid to the table (the chosen design, decisions 131 and 132)."""
     c = C["SLOT_FIRST"]
     pad = np.abs(s - c) < PAD_HW
     out = np.where(z < PAD_H, np.where(pad, T, depth), 0.0)
     out[np.broadcast_to(s < T, out.shape)] = T
-    if H == LOW:
-        return out                                     # ring and four posts
+    if H == LOW:                                       # ring and four posts
+        if post == "beside" and L > HALF:              # and one mid-side (decision 132)
+            out[np.broadcast_to(np.abs(s - L / 2) < T / 2, out.shape)] = T
+        return out
     zp = H - PAD_H                                     # underside of the top pads
     near = s < c + PAD_HW
     if L > HALF and post == "beside":

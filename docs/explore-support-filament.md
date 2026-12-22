@@ -1,11 +1,11 @@
 # Exploration: supports that use less filament
 
 Issue: #79. Date: 2026-12-22.
-Status: **direction chosen, nothing built yet.** Brian chose idea C, the 8mm frame, with posts beside the clips (decision 131). No support model has changed.
+Status: **direction chosen, nothing built yet.** Brian chose idea C, the 8mm frame, with posts beside the clips (decision 131), and added a middle post to the low 6" runs (decision 132). No support model has changed.
 
 ## 1. Summary
 
-- Reshaping the frame could save about a third of the filament in the tall supports and almost half in the low ones (idea C), with every clip slot, peg and socket exactly where it is now.
+- Reshaping the frame could save about a third of the filament in the tall supports and about 40% in the low ones (section 6), with every clip slot, peg and socket exactly where it is now.
 - Going from 15% to 8% infill would save about 16% on today's parts with no redesign, and it stacks with any idea here.
 - The main risk is stiffness when a clip is pushed into a top slot. Only a test print can settle it.
 
@@ -45,7 +45,7 @@ B and C look the same from the side, because they differ only in how far the mem
 
 ![Ideas B and C in 3D and from above, with the plastic C removes in orange](images/explore-support-filament/depth-views.png)
 
-Estimated grams per part at 15% infill, with C as first drawn (diagonal legs). The chosen version with posts beside the clips is 85 g for the tall 6x6 and 68 g for the tall 3x6; the other sizes have no legs, so they don't change:
+Estimated grams per part at 15% infill, with C as first drawn (diagonal legs, no middle posts). Section 6 has the numbers for the chosen design:
 
 | Support | Today | A | B | C | C at 8% infill |
 |---|---|---|---|---|---|
@@ -94,11 +94,26 @@ The overhang check in the script reports a few mm² on the tall parts of idea C,
 
 `tools/sketch_support_filament.py` draws the side views from the same shapes, and `tools/sketch_support_depth.py` the 3D and top views.
 
-## 6. Next steps
+## 6. The chosen design
 
-Build **C** with posts beside the clips, in two small steps, each with a test print before any other size changes:
+Idea C with posts beside the clips (decision 131), plus a post the size of a corner post in the middle of every 6" run on the low supports (decision 132). Those middle posts have no pegs, because the tile has no holes there.
 
-1. **Low 6x6.** Biggest percentage saving and the least risk, since its slots are all in the ring on the table.
+![The low 6x6 support today and as chosen](images/explore-support-filament/low-chosen.png)
+
+| Support | Today | Chosen | Saving | Chosen at 8% infill |
+|---|---|---|---|---|
+| Tall 6x6 | 127 g | 85 g | 33% | 76 g |
+| Tall 3x6 | 99 g | 68 g | 32% | 61 g |
+| Tall 3x3 | 72 g | 51 g | 29% | 45 g |
+| Low 6x6 | 62 g | 38 g | 38% | 35 g |
+| Low 3x6 | 47 g | 28 g | 40% | 26 g |
+| Low 3x3 | 33 g | 18 g | 44% | 17 g |
+
+## 7. Next steps
+
+Build it in two small steps, each with a test print before any other size changes:
+
+1. **Low 6x6.** Large saving and the least risk, since its slots are all in the ring on the table.
 2. **Tall 6x6.** Push clips into the top slots and lean on the tile. If the top rail flexes too much, fall back to B, which differs only in the member depth.
 
 Some current tests describe the old frame (braces on every side, solid 3" low walls, continuous low top bars) and would be rewritten first. The slot, peg and socket tests stay as they are.
