@@ -139,8 +139,7 @@ Sub-patterns come from the kit sheet. Each one sets its own extra depth (decisio
 |---|---|
 | `plain` | Flat panels |
 | `fluted` | Vertical fluting on most wall panels: 8 pointed flutes per 6", half a rib at each end, 21mm cap band, front tapering to 13mm at the foot with a base strip 1.5mm proud; tall (3") facades only (decisions 104–106) |
-| `panelled` | Recessed pointed panels |
-| `arch_blind` | Blind pointed arches |
+| `panelled` | Walls with deep pointed niches: 4 niches per 6" segment, on 6" tall facades only; after launch (#15, decisions 107–108) |
 | `window` | Stained-glass windows, carved in relief (decision 10) |
 | `buttressed` | Wall with rib or buttress fronts |
 | `spiked` | Thorns rising above the 2mm lip, up to about 1" above the walkway (decision 39) |
@@ -212,7 +211,7 @@ New tests:
 flowchart LR
     R0[R0 · Design v2<br/>this doc] --> R1[R1 · Fit test + tall skeleton<br/>clip · slot samples · support_tall_full<br/>tile_full · facade_tall_full_plain]
     R1 --> R2[R2 · Low height + halves]
-    R2 --> R3[R3 · Hive sub-patterns<br/>fluted · panelled · arches · windows · buttressed]
+    R2 --> R3[R3 · Hive sub-patterns<br/>fluted · windows · buttressed]
     R3 --> R4[R4 · Corners]
     R4 --> R5[R5 · Curves]
     R5 --> R6[R6 · Stairs & ramps]
