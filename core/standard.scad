@@ -43,6 +43,21 @@ FIT_CLEARANCE  = 0.2;           // the one fit knob for every mating surface
 HOLE_D         = PEG_D + 2 * FIT_CLEARANCE;
 HOLE_DEPTH     = PEG_H + 0.6;
 
+// --- Snap pin and its hole (decisions 134-137, sizes measured on Pin.stl) --------
+PIN_D          = 3.77;          // body diameter
+PIN_L          = 7.39;          // overall length; half goes into each part
+PIN_H          = 3.19;          // height lying on its flat; the flat also keys it in the hole
+PIN_CHAMFER    = 0.6;           // 45° chamfer at each end
+PIN_SPLIT_W    = 0.98;          // split between the prongs
+PIN_SPLIT_D    = 2.9;           // depth of the split from each end
+PIN_DIMPLE_END = 2.1;           // dimple centre from the pin's end
+PIN_DIMPLE     = 0.4;           // dimple depth: about the biggest bump less FIT_CLEARANCE, plus 0.1
+PIN_TIP_R      = 0.2;           // blunt tip of the 45° dimples and bumps
+PIN_BUMP       = 0.4;           // default bump height, until the test print settles it
+PIN_HOLE_D     = PIN_D + 2 * FIT_CLEARANCE;
+PIN_HOLE_DEPTH = PIN_L / 2 + FIT_CLEARANCE;
+PIN_LEAD       = 0.4;           // 45° lead-in at the hole's mouth
+
 // --- Riser (stacking supports, decisions 52-55) --------------------------------
 RISER_H        = 14.25;         // TILE_T + 0.25 wiggle room (decision 53)
 

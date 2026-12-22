@@ -43,7 +43,12 @@ jobs:
 
       - name: Dump previews to log
         if: always() && contains(github.event.head_commit.message, '[dump-previews]')
-        run: for f in out/previews/*.png; do echo "BEGIN64 $f"; base64 -w0 "$f"; echo; echo "END64"; done
+        timeout-minutes: 5
+        # gzipped and folded: one very long line hangs the runner's log
+        run: |
+          for f in out/previews/*.png out/pin.stl out/pin_test.stl; do
+            echo "BEGIN64 $f.gz"; gzip -c "$f" | base64 -w 4000; echo "END64"
+          done
 
       - name: Upload previews
         if: always()

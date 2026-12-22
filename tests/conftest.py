@@ -93,6 +93,11 @@ class Rendered:
     def slots(self):
         return [Slot(e[0], e[1:]) for e in self.echoes("SLOT")]
 
+    def pin_holes(self):
+        """Echoed as (bump height, then the same frames as a slot). Local axes: u = across the
+        prongs, v = into the part, w = the side with the flat. kind holds the bump height."""
+        return [Slot(e[0], e[1:]) for e in self.echoes("PINHOLE")]
+
     def pegs(self):
         return [np.array(e[0], dtype=float) for e in self.echoes("PEG")]
 

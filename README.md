@@ -14,6 +14,8 @@ Parametric OpenSCAD terrain for **exterior** 28–32mm tabletop play, in the sty
 |---|---|---|---|
 | `clip` | 13.6 × 20.46 × 3.8 | 0.9 cm³ | Prints flat; fits every slot, flat or on edge |
 | `fit_test` | 103 × 12.5 × 24 | 9.6 cm³ | 2 flat-slot coupons, 2 on-edge-slot coupons, peg and hole coupons |
+| `pin` | 3.8 × 7.4 × 3.2 | 0.05 cm³ | Snap pin (#109), prints on its flat |
+| `pin_test` | 70 × 33.4 × 10 | about 8 cm³ | 5 pairs of blocks with bumps of 0, 0.25, 0.3, 0.4 and 0.5mm (0 to 4 dots on top), and 12 pins |
 | `support_tall_full` | 152.4 × 152.4 × 80.2 | 296 cm³ | 3" open frame, 45° braces, 4 corner pegs, 16 slots (2 rows × 2 per side) |
 | `support_tall_half` | 76.2 × 152.4 × 80.2 | — | Half-length frame (decision 92), 4 corner pegs, 12 slots (2 rows: 1 front, 1 back, 2 per side) |
 | `support_low_full` | 152.4 × 152.4 × 29.4 | — | 1" ring frame, no braces (decision 94), 4 corner pegs, 8 slots (1 row × 2 per side, decision 36) |

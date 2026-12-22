@@ -61,7 +61,8 @@ def test_watertight(part):
 
 def test_no_overhang_beyond_limit(part):
     """Downward faces steeper than MAX_OVERHANG are allowed only on the bed and inside
-    slot envelopes (slot roofs are short bridges, at most SLOT_MOUTH_W wide)."""
+    slot envelopes (slot roofs are short bridges, at most SLOT_MOUTH_W wide) and pin holes
+    (the flat of the D is a bridge under PIN_HOLE_D wide)."""
     name, spec, r = part
     _ok(r)
     slots = r.slots()
@@ -70,6 +71,9 @@ def test_no_overhang_beyond_limit(part):
         m = np.zeros(len(c), dtype=bool)
         for s in slots:
             m |= _env(s, c)
+        for h in r.pin_holes():
+            m |= in_slot_envelope(h, c, CONST["PIN_HOLE_D"] / 2, CONST["PIN_HOLE_DEPTH"],
+                                  CONST["PIN_HOLE_D"] / 2)
         return m
 
     area, where = bad_overhang(r.mesh, CONST["MAX_OVERHANG"], exempt)
@@ -119,6 +123,26 @@ def test_slot_material(part):
         world = s.po + loc[:, :1] * s.pu + loc[:, 1:2] * s.pv + loc[:, 2:] * s.pw
         inside = m.contains(world)
         assert inside.all(), f"{name}: thin wall near slot at {s.o}: {world[~inside][:3].round(2)}"
+
+
+def test_pin_hole_count(part):
+    name, spec, r = part
+    _ok(r)
+    assert len(r.pin_holes()) == spec.get("pin_holes", 0)
+
+
+def test_pin_hole_material(part):
+    """At least MIN_FEATURE of plastic beside, above, below and behind every pin hole."""
+    name, spec, r = part
+    _ok(r)
+    far, d = CONST["PIN_HOLE_D"] / 2 + CONST["MIN_FEATURE"] - 0.05, CONST["PIN_HOLE_DEPTH"]
+    pts = [(far * np.cos(a), v, far * np.sin(a)) for v in np.linspace(1, d, 5)
+           for a in np.linspace(0, 2 * np.pi, 16, endpoint=False)]
+    pts += [(u, d + CONST["MIN_FEATURE"] - 0.05, 0) for u in (-1.5, 0, 1.5)]
+    loc = np.array(pts)
+    for h in r.pin_holes():
+        inside = r.mesh.contains(h.po + loc[:, :1] * h.pu + loc[:, 1:2] * h.pv + loc[:, 2:] * h.pw)
+        assert inside.all(), f"{name}: thin wall near pin hole at {h.o}"
 
 
 def test_peg_and_hole_counts(part):

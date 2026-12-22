@@ -7,6 +7,7 @@
 #   slot_kinds:      expected count per kind ("flat" or "edge")
 #   pitch_kinds:     slot kinds whose along-face position must sit on the 3" pitch
 #   pegs / holes:    number of pegs / peg holes the part must echo
+#   pin_holes:       number of snap pin holes the part must echo
 #   max_volume_cm3:  optional upper bound (print-time proxy)
 
 clip:
@@ -142,3 +143,16 @@ facade_tall_half_fluted:
   slots: 6
   slot_kinds: {flat: 2, edge: 4}
   pitch_kinds: [flat]
+
+# Snap pin and its test plate (issue #109, decisions 134-137, 141).
+pin:
+  footprint: ["PIN_D", "PIN_L"]
+  height: "PIN_H"
+  slots: 0
+
+pin_test:
+  footprint: ["5*10 + 4*5", "2*8 + 2*5 + PIN_L"]
+  height: "10"
+  slots: 0
+  pin_holes: 10      # five pairs of blocks, one per bump height
+  max_volume_cm3: 10
