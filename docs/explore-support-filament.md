@@ -1,7 +1,7 @@
 # Exploration: supports that use less filament
 
 Issue: #79. Date: 2026-12-22.
-Status: **design chosen, nothing built yet.** Brian chose posts beside the clips (decision 131), middle posts on the low 6" runs (132) and 12.7mm deep members (133). Section 6 has the final form; sections 4 and 5 record the options as they were compared. No support model has changed.
+Status: **design confirmed by Brian, nothing built yet.** Brian chose posts beside the clips (decision 131), middle posts on the low 6" runs (132) and 12.7mm deep members (133). Section 6 has the final form; sections 4 and 5 record the options as they were compared. No support model has changed.
 
 ## 1. Summary
 
@@ -114,7 +114,7 @@ The overhang check in the script reports a few mm² on the tall parts of idea C,
 
 ## 7. Next steps
 
-Build it in two small steps, each with a test print before any other size changes:
+Nothing gets built until Brian asks for it. The suggested order is two small steps, each with a test print before any other size changes:
 
 1. **Low 6x6.** Large saving and the least risk, since its slots are all in the ring on the table.
 2. **Tall 6x6.** Push clips into the top slots and lean on the tile.
