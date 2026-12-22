@@ -129,10 +129,20 @@ def views(out):
     import sketch_support_depth as d3
     from sketch_support_filament import INK, font
     p, q = d3.PX * d3.STEP, d3.DZ
-    whole = lambda v: (lambda a: np.concatenate([a, a[:, ::-1]], 1))(np.concatenate([v, v[:, :, ::-1]], 2))
+
+    def whole(H):
+        """A 6x6 support with its corner pegs, which locate the tile as they do today."""
+        v = quarter_pin(FULL, FULL, H)[0][:, ::d3.STEP, ::d3.STEP]
+        x, y = ((np.arange(n) + .5) * p - C["PEG_INSET"] for n in (v.shape[2], v.shape[1]))
+        z = (np.arange(round(C["PEG_H"] / q)) + .5) * q
+        r, straight = C["PEG_D"] / 2, C["PEG_H"] - C["PEG_D"] / 2
+        rz = np.sqrt(np.maximum(r * r - np.maximum(z - straight, 0) ** 2, 0))
+        v = np.concatenate([v, np.hypot(x[None], y[:, None])[None] < rz[:, None, None]])
+        v = np.concatenate([v, v[:, :, ::-1]], 2)
+        return np.concatenate([v, v[:, ::-1]], 1)
 
     def scene(H, gap_y, lift):
-        s = whole(quarter_pin(FULL, FULL, H)[0][:, ::d3.STEP, ::d3.STEP])
+        s = whole(H)
         n = s.shape[1]
         fy, by = round(gap_y / p), round(BODY / p)
         z1 = round((H + lift) / q)
@@ -149,13 +159,13 @@ def views(out):
                 pins[:, fy + by - round(PIN_L / 2 / p):fy + by] |= disc[:, None]
         return d3.iso(v, pins, 4.0)
 
-    ims = [("Low: 6 inch support, tile and one facade, pulled apart", scene(LOW, 75, 30)),
-           ("Tall: 6 inch support, tile and one facade, pulled apart", scene(TALL, 120, 30))]
+    ims = [("Low: 6 inch support, tile and one facade, pulled apart", scene(LOW, 75, 62)),
+           ("Tall: 6 inch support, tile and one facade, pulled apart", scene(TALL, 120, 62))]
     w = sum(i.width for _, i in ims) + 180
     h = max(i.height for _, i in ims) + 190
     im = Image.new("RGB", (w, h), "white")
     dr = ImageDraw.Draw(im)
-    dr.text((60, 30), "Pin-only block: pins (orange) at the bottom of the support and in the tile's edge", fill=INK, font=font(40, True))
+    dr.text((60, 30), "Pin-only block: pins (orange) hold the facade, corner pegs hold the tile", fill=INK, font=font(40, True))
     x = 60
     for name, i in ims:
         dr.text((x, 105), name, fill=INK, font=font(32))
@@ -163,9 +173,9 @@ def views(out):
         x += i.width + 60
     im.save(Path(out) / "block.png")
     a = d3.iso(d3.whole(None, sup.side_today, pegs=True), k=4.0)
-    b = d3.iso(whole(quarter_pin(FULL, FULL, TALL)[0][:, ::d3.STEP, ::d3.STEP]), k=4.0)
-    c = d3.iso(d3.whole(None, sup.side_today, LOW), k=4.0)
-    e = d3.iso(whole(quarter_pin(FULL, FULL, LOW)[0][:, ::d3.STEP, ::d3.STEP]), k=4.0)
+    b = d3.iso(whole(TALL), k=4.0)
+    c = d3.iso(d3.whole(None, sup.side_today, LOW, pegs=True), k=4.0)
+    e = d3.iso(whole(LOW), k=4.0)
     w, h = a.width, a.height + c.height
     im = Image.new("RGB", (2 * w + 180, h + 240), "white")
     dr = ImageDraw.Draw(im)

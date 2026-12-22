@@ -36,7 +36,7 @@ So pins save depth and width, but not height. The hole is the reference pin plus
 - **Not every hole needs a pin.** A 6" facade has eight on its back. Four, two at the bottom and two at the top, are a sensible start.
 - **Facade ends** have four pin holes. Neighbours use any of them. At an outside corner the post takes the first and third from one facade and the second and fourth from the other, so each facade gets two pins instead of one clip.
 - **Supports** have members 8mm deep, 11mm corner posts, an 8mm high ring and a 12.7mm wide post in the middle of each 6" side. Tall ones add pointed arches. Nothing pushes into the top rail any more, so it can be slim.
-- **The corner pegs that locate the tile stay.** They have nothing to do with the clips. The new supports are drawn without them.
+- **The corner pegs that locate the tile stay.** They have nothing to do with the clips.
 - **A riser gets the same edge holes as a tile,** so facades on stacked levels (#32) and the riser facade (#75) attach the same way.
 
 ![Supports today and pin-only](images/explore-pins-and-clips/supports.png)
