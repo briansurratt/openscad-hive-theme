@@ -127,3 +127,18 @@ facade_low_half_plain:
   slots: 5          # 1 back (1 column x 1 low row) + 4 on-edge end slots (issue #10)
   slot_kinds: {flat: 1, edge: 4}
   pitch_kinds: [flat]
+
+# Fluted facades (issue #14, tall only: decision 105): the plain body and slots, plus FLUTE_RELIEF in front.
+facade_tall_full_fluted:
+  footprint: ["MODULE", "FACADE_BODY + FLUTE_RELIEF"]
+  height: "FACADE_H(SUPPORT_H_TALL)"
+  slots: 8
+  slot_kinds: {flat: 4, edge: 4}
+  pitch_kinds: [flat]
+
+facade_tall_half_fluted:
+  footprint: ["HALF", "FACADE_BODY + FLUTE_RELIEF"]
+  height: "FACADE_H(SUPPORT_H_TALL)"
+  slots: 6
+  slot_kinds: {flat: 2, edge: 4}
+  pitch_kinds: [flat]

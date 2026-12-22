@@ -1,10 +1,11 @@
 # Preview views rendered by tools/render_previews.sh.
 # name | source (head or base) | scad file | -D defines (;-separated) | camera | extra flags
-# Issue #10: facade_low_full_plain and facade_low_half_plain (new parts: after + close-ups only).
-fl_full_after     | head | catalogue.scad | part="facade_low_full_plain" | 0,0,0,62,0,325,0 | --viewall --autocenter
-fl_full_back_after| head | catalogue.scad | part="facade_low_full_plain" | 0,0,0,62,0,155,0 | --viewall --autocenter
-fl_half_after     | head | catalogue.scad | part="facade_low_half_plain" | 0,0,0,62,0,325,0 | --viewall --autocenter
-fl_half_back_after| head | catalogue.scad | part="facade_low_half_plain" | 0,0,0,62,0,155,0 | --viewall --autocenter
-fl_in_run_after   | head | tools/preview_facade_low.scad | | 0,0,0,62,0,325,0 | --viewall --autocenter
-fl_back_closeup   | head | catalogue.scad | part="facade_low_half_plain" | 38,15,10,70,0,160,90 |
-fl_end_closeup    | head | catalogue.scad | part="facade_low_half_plain" | 76,7,20,75,0,60,90 |
+# Issue #14: facade_tall_*_fluted (new parts: after + close-ups only).
+flute_tall_full_after | head | catalogue.scad | part="facade_tall_full_fluted" | 0,0,0,65,0,335,0 | --viewall --autocenter
+flute_tall_half_after | head | catalogue.scad | part="facade_tall_half_fluted" | 0,0,0,65,0,335,0 | --viewall --autocenter
+flute_back_after      | head | catalogue.scad | part="facade_tall_full_fluted" | 0,0,0,65,0,155,0 | --viewall --autocenter
+flute_in_run_after    | head | tools/preview_facade_fluted.scad | | 0,0,0,62,0,330,0 | --viewall --autocenter
+flute_head_closeup    | head | catalogue.scad | part="facade_tall_full_fluted" | 38,0,74,75,0,335,130 |
+flute_base_closeup    | head | catalogue.scad | part="facade_tall_full_fluted" | 38,0,12,60,0,335,130 |
+flute_joint_closeup   | head | tools/preview_facade_fluted.scad | | 152,-15,60,62,0,340,190 |
+flute_section_after   | head | tools/cutaway.scad | part="facade_tall_full_fluted"; cut_x=32 | 32,10.5,45,90,0,270,260 | --projection=o

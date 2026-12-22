@@ -11,18 +11,25 @@ use <parts/risers/riser.scad>
 use <parts/facades/facade.scad>
 use <parts/test/fit_test.scad>
 
-part = "support_tall_full"; // [clip, fit_test, support_tall_full, support_tall_half, support_low_full, support_low_half, support_tall_3x3, support_low_3x3, tile_full, tile_half, facade_tall_full_plain, facade_tall_half_plain, facade_low_full_plain, facade_low_half_plain, riser_full]
+part = "support_tall_full"; // [clip, fit_test, support_tall_full, support_tall_half, support_low_full, support_low_half, support_tall_3x3, support_low_3x3, tile_full, tile_half, facade_tall_full_plain, facade_tall_half_plain, facade_low_full_plain, facade_low_half_plain, facade_tall_full_fluted, facade_tall_half_fluted, riser_full]
 
-PARTS = ["clip", "fit_test", "support_tall_full", "support_tall_half", "support_low_full", "support_low_half", "support_tall_3x3", "support_low_3x3", "tile_full", "tile_half", "facade_tall_full_plain", "facade_tall_half_plain", "facade_low_full_plain", "facade_low_half_plain", "riser_full"];
+PARTS = ["clip", "fit_test", "support_tall_full", "support_tall_half", "support_low_full", "support_low_half", "support_tall_3x3", "support_low_3x3", "tile_full", "tile_half", "facade_tall_full_plain", "facade_tall_half_plain", "facade_low_full_plain", "facade_low_half_plain", "facade_tall_full_fluted", "facade_tall_half_fluted", "riser_full"];
 
 ID = [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]];
 // Tile: stand on its use y = 0 edge, paving facing -Y in print (decision 38).
 TILE_TF = [[1,0,0,0],[0,0,-1,TILE_T],[0,1,0,0],[0,0,0,1]];
 // Clip: centred on its joint plane in use; shift so it sits at the origin.
 CLIP_TF = [[1,0,0,SLOT_MOUTH_W / 2 - FIT_CLEARANCE],[0,1,0,SLOT_D - FIT_CLEARANCE],[0,0,1,0],[0,0,0,1]];
+// Fluted facade: shift the relief (use y < 0) back onto the origin.
+FLUTED_TF = [[1,0,0,0],[0,1,0,FLUTE_RELIEF],[0,0,1,0],[0,0,0,1]];
+
+function ends_with(s, t) =
+    let(k = len(s) - len(t))
+    k >= 0 && len([for (i = [0 : len(t) - 1]) if (s[k + i] != t[i]) i]) == 0;
 
 function print_tf(name) =
     (len(name) > 4 && name[0] == "t" && name[1] == "i") ? TILE_TF :  // every tile_* part
+    ends_with(name, "_fluted") ? FLUTED_TF :
     name == "clip" ? CLIP_TF : ID;
 
 module render_part(name) {
@@ -42,6 +49,8 @@ module render_part(name) {
         else if (name == "facade_tall_half_plain") facade_tall_half_plain();
         else if (name == "facade_low_full_plain") facade_low_full_plain();
         else if (name == "facade_low_half_plain") facade_low_half_plain();
+        else if (name == "facade_tall_full_fluted") facade_tall_full_fluted();
+        else if (name == "facade_tall_half_fluted") facade_tall_half_fluted();
         else if (name == "riser_full") riser_full();
         else assert(false, str("unknown part: ", name, " (known: ", PARTS, ")"));
     }

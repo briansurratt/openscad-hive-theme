@@ -89,6 +89,9 @@ Every system dimension comes from `core/standard.scad`.
 | `OCT_PITCH` | 0.5 × `GRID` = 12.7 (octagon paving) | 46 |
 | `OCT_GROOVE_W` / `OCT_GROOVE_D` | 2.0 / 1.0, parameters (width ≥ 2 × depth) | 50 |
 | `OCT_DOT_DROP` | 0.6 | 49 |
+| `FLUTE_PITCH` / `FLUTE_RIB_W` | 0.75 × `GRID` = 19.05 / 3.2 | 104 |
+| `FLUTE_RIB_D` / `FLUTE_STEP` / `FLUTE_RELIEF` | 4.5 / 1.5 / 6.0 | 104 |
+| `FLUTE_FOOT` | 13 (rib thickness at the table) | 106 |
 | `MIN_FEATURE`, `MAX_OVERHANG` | 1.6, 45° | 4 |
 
 **Clip** (derived): two mirror-image tapered halves, each matching the slot minus `FIT_CLEARANCE`. About 20.9 long, 14 wide at the middle, 4.2 − 2 × clearance thick.
@@ -135,7 +138,7 @@ Sub-patterns come from the kit sheet. Each one sets its own extra depth (decisio
 | Sub-pattern | Kit sheet source |
 |---|---|
 | `plain` | Flat panels |
-| `fluted` | Vertical fluting on most wall panels |
+| `fluted` | Vertical fluting on most wall panels: 8 pointed flutes per 6", half a rib at each end, 21mm cap band, front tapering to 13mm at the foot with a base strip 1.5mm proud; tall (3") facades only (decisions 104–106) |
 | `panelled` | Recessed pointed panels |
 | `arch_blind` | Blind pointed arches |
 | `window` | Stained-glass windows, carved in relief (decision 10) |
