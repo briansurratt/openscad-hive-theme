@@ -1,10 +1,8 @@
 # Preview views rendered by tools/render_previews.sh.
 # name | source (head or base) | scad file | -D defines (;-separated) | camera | extra flags
-# Issue #14: facade_*_fluted (new parts: after + close-ups only).
+# Issue #14: facade_tall_*_fluted (new parts: after + close-ups only).
 flute_tall_full_after | head | catalogue.scad | part="facade_tall_full_fluted" | 0,0,0,65,0,335,0 | --viewall --autocenter
 flute_tall_half_after | head | catalogue.scad | part="facade_tall_half_fluted" | 0,0,0,65,0,335,0 | --viewall --autocenter
-flute_low_full_after  | head | catalogue.scad | part="facade_low_full_fluted"  | 0,0,0,65,0,335,0 | --viewall --autocenter
-flute_low_half_after  | head | catalogue.scad | part="facade_low_half_fluted"  | 0,0,0,65,0,335,0 | --viewall --autocenter
 flute_back_after      | head | catalogue.scad | part="facade_tall_full_fluted" | 0,0,0,65,0,155,0 | --viewall --autocenter
 flute_in_run_after    | head | tools/preview_facade_fluted.scad | | 0,0,0,62,0,330,0 | --viewall --autocenter
 flute_head_closeup    | head | catalogue.scad | part="facade_tall_full_fluted" | 38,0,74,75,0,335,130 |

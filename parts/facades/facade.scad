@@ -24,7 +24,7 @@ module facade_slots(L, h) {
 
 module plain_solid(L, h) cube([L, FACADE_BODY, FACADE_H(h)]);
 
-// Fluted (decision 104): pointed flutes between ribs, under a cap band and over a base band.
+// Fluted (decision 104; tall facades only, decision 105): pointed flutes between ribs, under a cap band and over a base band.
 // Ribs sit on the multiples of FLUTE_PITCH, so each end carries half a rib and any 3" step
 // continues the pattern.
 module fluted_solid(L, h) {
@@ -65,5 +65,3 @@ module facade_low_half_plain()  facade(HALF, SUPPORT_H_LOW, "plain");
 
 module facade_tall_full_fluted() facade(MODULE, SUPPORT_H_TALL, "fluted");
 module facade_tall_half_fluted() facade(HALF, SUPPORT_H_TALL, "fluted");
-module facade_low_full_fluted()  facade(MODULE, SUPPORT_H_LOW, "fluted");
-module facade_low_half_fluted()  facade(HALF, SUPPORT_H_LOW, "fluted");

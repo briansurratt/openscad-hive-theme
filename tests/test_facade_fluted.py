@@ -1,4 +1,4 @@
-"""facade_*_fluted (issue #14, decision 104): vertical flutes between ribs, under a cap band
+"""facade_tall_*_fluted (issue #14, decisions 104, 105): vertical flutes between ribs, under a cap band
 and over a base band, all in front of the plain 15mm body.
 
 Depths are measured from the flat back towards the viewer, by casting a ray at the front:
@@ -9,8 +9,7 @@ import pytest
 from conftest import CONST, render
 
 TOL = 0.05
-FLUTED = {"facade_tall_full_fluted": "MODULE", "facade_tall_half_fluted": "HALF",
-          "facade_low_full_fluted": "MODULE", "facade_low_half_fluted": "HALF"}
+FLUTED = {"facade_tall_full_fluted": "MODULE", "facade_tall_half_fluted": "HALF"}
 
 
 @pytest.fixture(scope="module", params=sorted(FLUTED))
@@ -100,10 +99,9 @@ def test_flute_heads_narrow_to_a_point(fluted):
     assert depths(fac, c + shoulder, z) == pytest.approx(np.full(len(c), rib), abs=TOL)
 
 
-@pytest.mark.parametrize("height", ["tall", "low"])
-def test_profile_repeats_every_3in(height):
+def test_profile_repeats_every_3in():
     """Decision 40: staggering by 3" or mixing full and half pieces keeps the flutes in step."""
-    full, half = render(f"facade_{height}_full_fluted"), render(f"facade_{height}_half_fluted")
+    full, half = render("facade_tall_full_fluted"), render("facade_tall_half_fluted")
     xs = np.linspace(0.3, CONST["HALF"] - 0.3, 61)
     z = flute_z(full)
     want = depths(half, xs, z)

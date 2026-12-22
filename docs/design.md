@@ -137,7 +137,7 @@ Sub-patterns come from the kit sheet. Each one sets its own extra depth (decisio
 | Sub-pattern | Kit sheet source |
 |---|---|
 | `plain` | Flat panels |
-| `fluted` | Vertical fluting on most wall panels: 8 pointed flutes per 6", half a rib at each end, cap and base bands, 6mm relief (decision 104) |
+| `fluted` | Vertical fluting on most wall panels: 8 pointed flutes per 6", half a rib at each end, cap and base bands, 6mm relief; tall (3") facades only (decisions 104, 105) |
 | `panelled` | Recessed pointed panels |
 | `arch_blind` | Blind pointed arches |
 | `window` | Stained-glass windows, carved in relief (decision 10) |
