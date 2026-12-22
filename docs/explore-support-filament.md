@@ -1,11 +1,11 @@
 # Exploration: supports that use less filament
 
 Issue: #79. Date: 2026-12-22.
-Status: **direction chosen, nothing built yet.** Brian chose idea C, the 8mm frame, with posts beside the clips (decision 131), and added a middle post to the low 6" runs (decision 132). No support model has changed.
+Status: **design chosen, nothing built yet.** Brian chose posts beside the clips (decision 131), middle posts on the low 6" runs (132) and 12.7mm deep members (133). Section 6 has the final form; sections 4 and 5 record the options as they were compared. No support model has changed.
 
 ## 1. Summary
 
-- Reshaping the frame could save about a third of the filament in the tall supports and about 40% in the low ones (section 6), with every clip slot, peg and socket exactly where it is now.
+- The final design saves about 22% of the filament in the tall supports and 32 to 39% in the low ones (section 6), with every clip slot, peg and socket exactly where it is now.
 - Going from 15% to 8% infill would save about 16% on today's parts with no redesign, and it stacks with any idea here.
 - The main risk is stiffness when a clip is pushed into a top slot. Only a test print can settle it.
 
@@ -68,7 +68,7 @@ Brian asked why the legs lean at all (2026-12-22). They don't need to.
 | Posts under the clips | 80 | Lightest, but each post stands on the 1.6mm roof of the lower slot |
 | Posts beside the clips | 85 | Shorter, solid from the tile to the table and clear of the slot; a pointed arch carries the clip pad, like the 3" sides |
 
-**Posts beside the clips** is the preferred version: about 3 g more than the diagonals, for a straight load path. This is reasoning from the shapes, not a strength calculation.
+**Posts beside the clips** is the chosen version: about 3 g more than the diagonals, for a straight load path. This is reasoning from the shapes, not a strength calculation.
 
 ### Trade-offs
 
@@ -94,26 +94,29 @@ The overhang check in the script reports a few mm² on the tall parts of idea C,
 
 `tools/sketch_support_filament.py` draws the side views from the same shapes, and `tools/sketch_support_depth.py` the 3D and top views.
 
-## 6. The chosen design
+## 6. The final design
 
-Idea C with posts beside the clips (decision 131), plus a post the size of a corner post in the middle of every 6" run on the low supports (decision 132). Those middle posts have no pegs, because the tile has no holes there.
+- Every member is 12.7mm deep, as today (decision 133; Brian first chose 8mm, then went back to 12.7mm).
+- The bottom ring is 8.7mm high.
+- Tall supports: a 6mm wide post beside each clip on 6" sides, with a pointed arch to the corner post; one pointed arch across 3" sides (decision 131).
+- Low supports: a ring with corner posts, plus a post of the same size in the middle of every 6" run, without a peg because the tile has no hole there (decision 132).
 
-![The low 6x6 support today and as chosen](images/explore-support-filament/low-chosen.png)
+![All six supports in their final form](images/explore-support-filament/final-supports.png)
 
-| Support | Today | Chosen | Saving | Chosen at 8% infill |
+| Support | Today | Final | Saving | Final at 8% infill |
 |---|---|---|---|---|
-| Tall 6x6 | 127 g | 85 g | 33% | 76 g |
-| Tall 3x6 | 99 g | 68 g | 32% | 61 g |
-| Tall 3x3 | 72 g | 51 g | 29% | 45 g |
-| Low 6x6 | 62 g | 38 g | 38% | 35 g |
-| Low 3x6 | 47 g | 28 g | 40% | 26 g |
-| Low 3x3 | 33 g | 18 g | 44% | 17 g |
+| Tall 6x6 | 127 g | 100 g | 22% | 87 g |
+| Tall 3x6 | 99 g | 77 g | 22% | 67 g |
+| Tall 3x3 | 72 g | 55 g | 22% | 47 g |
+| Low 6x6 | 62 g | 42 g | 32% | 38 g |
+| Low 3x6 | 47 g | 31 g | 34% | 28 g |
+| Low 3x3 | 33 g | 20 g | 39% | 18 g |
 
 ## 7. Next steps
 
 Build it in two small steps, each with a test print before any other size changes:
 
 1. **Low 6x6.** Large saving and the least risk, since its slots are all in the ring on the table.
-2. **Tall 6x6.** Push clips into the top slots and lean on the tile. If the top rail flexes too much, fall back to B, which differs only in the member depth.
+2. **Tall 6x6.** Push clips into the top slots and lean on the tile.
 
 Some current tests describe the old frame (braces on every side, solid 3" low walls, continuous low top bars) and would be rewritten first. The slot, peg and socket tests stay as they are.

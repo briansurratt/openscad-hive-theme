@@ -58,7 +58,7 @@ def side_legs(s, z, L, H, depth=T, leg=6.0, post=None):
     """Clip pads only where the slots are. On a 6" side a leaning leg carries each top pad
     from the bottom centre; on a 3" side the top bar is a pointed 45 degree arch.
     post="under" stands a straight post under each top pad instead of the leaning leg;
-    post="beside" moves it next to the slots, so it runs solid to the table (the chosen design, decisions 131 and 132)."""
+    post="beside" moves it next to the slots, so it runs solid to the table (the final design, decisions 131 to 133)."""
     c = C["SLOT_FIRST"]
     pad = np.abs(s - c) < PAD_HW
     out = np.where(z < PAD_H, np.where(pad, T, depth), 0.0)
@@ -183,6 +183,7 @@ IDEAS = [("today", side_today, {}), ("A no braces", side_today, dict(braces=Fals
          ("B legs, 12.7 deep", side_legs, {}), ("C legs, 8 deep", side_legs, dict(depth=8.0)),
          ("C2 posts under, 8 deep", side_legs, dict(depth=8.0, post="under")),
          ("C3 posts beside, 8 deep", side_legs, dict(depth=8.0, post="beside")),
+         ("Final: posts beside, 12.7 deep", side_legs, dict(post="beside")),
          ("D 1.6 panel", side_panel, {})]
 
 

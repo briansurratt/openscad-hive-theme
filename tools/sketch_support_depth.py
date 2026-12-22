@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""Top and 3D views of support ideas B and C for docs/explore-support-filament.md: they
-differ only in how far the members reach in from the outer face, which side views can't
-show. Needs numpy and Pillow."""
+"""3D views for docs/explore-support-filament.md: ideas B and C, which differ only in how
+far the members reach in from the outer face, and all six supports in their final form. Needs numpy and Pillow."""
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
 
-from estimate_support_filament import DZ, FULL, LOW, PX, TALL, measure, quarter, side_legs, side_today
-from sketch_support_filament import INK, elevation, font
+from estimate_support_filament import C, DZ, FULL, PX, SIZES, TALL, measure, quarter, side_legs, side_today
+from sketch_support_filament import INK, font
 
 STEP = 2                                 # use every second sample across, every one up
 BODY = np.array([98, 158, 140])
@@ -16,9 +15,15 @@ GONE = np.array([240, 150, 60])          # plastic that B has and C doesn't
 CUT = (208, 74, 52)
 
 
-def whole(depth, side=side_legs, H=TALL, **kw):
-    v, _ = quarter(side, FULL, FULL, H, kw=dict(depth=depth, **kw) if side is side_legs else {})
+def whole(depth, side=side_legs, H=TALL, L=FULL, D=FULL, pegs=False, **kw):
+    v, _ = quarter(side, L, D, H, kw=dict(depth=depth, **kw) if side is side_legs else {})
     v = v[:, ::STEP, ::STEP]
+    if pegs:
+        x, y = ((np.arange(n) * STEP + .5) * PX - C["PEG_INSET"] for n in (v.shape[2], v.shape[1]))
+        z = (np.arange(round(C["PEG_H"] / DZ)) + .5) * DZ
+        r, straight = C["PEG_D"] / 2, C["PEG_H"] - C["PEG_D"] / 2
+        rz = np.sqrt(np.maximum(r * r - np.maximum(z - straight, 0) ** 2, 0))
+        v = np.concatenate([v, np.hypot(x[None], y[:, None])[None] < rz[:, None, None]])
     v = np.concatenate([v, v[:, :, ::-1]], 2)
     return np.concatenate([v, v[:, ::-1]], 1)
 
@@ -31,14 +36,15 @@ def iso(v, gone=None, k=5.0):
     core = pad[1:-1, 1:-1, 1:-1]
     faces = [(core & ~pad[2:, 1:-1, 1:-1], 1.18), (core & ~pad[1:-1, :-2, 1:-1], .86), (core & ~pad[1:-1, 1:-1, :-2], .62)]
     a, tilt = np.radians(35), np.radians(33)
-    W, H = int(k * FULL * (np.cos(a) + np.sin(a))) + 20, int(k * (FULL * (np.cos(a) + np.sin(a)) * np.sin(tilt) + len(v) * DZ * np.cos(tilt))) + 20
+    D, L = solid.shape[1] * p, solid.shape[2] * p
+    W, H = int(k * (L * np.cos(a) + D * np.sin(a))) + 20, int(k * ((L * np.sin(a) + D * np.cos(a)) * np.sin(tilt) + len(v) * DZ * np.cos(tilt))) + 20
     img = np.full((H * W, 3), 255, np.uint8)
     pts, cols, deps = [], [], []
     for m, shade in faces:
         z, y, x = np.where(m)
         c = np.where((gone[z, y, x] if gone is not None else np.zeros(len(z), bool))[:, None], GONE, BODY) * shade
         X, Y, Z = x * p, y * p, z * h
-        u = X * np.cos(a) - Y * np.sin(a) + FULL * np.sin(a)
+        u = X * np.cos(a) - Y * np.sin(a) + D * np.sin(a)
         far = X * np.sin(a) + Y * np.cos(a)
         w = far * np.sin(tilt) + Z * np.cos(tilt)
         pts.append((H - 10 - (w * k).astype(int)) * W + 5 + (u * k).astype(int))
@@ -98,18 +104,22 @@ if __name__ == "__main__":
             arrow(dr, px + plans[i].width / 2 - 60, bottom - d * k, bottom, f"{d:g}mm")
     im.save(Path(__file__).parent.parent / "docs/images/explore-support-filament/depth-views.png")
 
-    # The chosen low 6x6 (decisions 131 and 132) beside today's
-    opts = [("Today", side_today, {}), ("Chosen: a post at each corner and mid-side", side_legs, dict(depth=8.0, post="beside"))]
-    isos = [iso(whole(8.0, f, LOW, post="beside")) for _, f, _ in opts]
-    cw, side_h = isos[0].width, round(LOW * k)
-    im = Image.new("RGB", (gap + 2 * (cw + gap), 180 + isos[0].height + 60 + side_h + 100), "white")
+    # Every support in its final form (decisions 131 to 133)
+    parts = [(n, L, D, H, iso(whole(12.7, H=H, L=L, D=D, pegs=True, post="beside"))) for n, L, D, H in SIZES]
+    cw = max(p[-1].width for p in parts)
+    rows = [parts[:3], parts[3:]]
+    hs = [max(p[-1].height for p in r) for r in rows]
+    im = Image.new("RGB", (gap + 3 * (cw + gap), 130 + sum(hs) + 2 * 170), "white")
     dr = ImageDraw.Draw(im)
-    dr.text((gap, 30), "Low 6x6 support, to scale", fill=INK, font=font(46, True))
-    for i, (name, f, kw) in enumerate(opts):
-        x, y = gap + i * (cw + gap), 180 + isos[0].height + 60
-        dr.text((x, 115), name, fill=INK, font=font(34, True))
-        im.paste(isos[i], (x, 180))
-        im.paste(elevation(f, FULL, LOW, kw), (x + (cw - round(FULL * k)) // 2, y))
-        g = measure((name, f, FULL, FULL, LOW, kw))["g15"]
-        dr.text((x + (cw - round(FULL * k)) // 2, y + side_h + 20), f"Side view. About {g:.0f} g", fill=INK, font=font(30))
-    im.save(Path(__file__).parent.parent / "docs/images/explore-support-filament/low-chosen.png")
+    dr.text((gap, 30), "All six supports, final form, 12.7mm deep throughout, to scale", fill=INK, font=font(46, True))
+    y = 130
+    for r, h in zip(rows, hs):
+        for i, (n, L, D, H, pic) in enumerate(r):
+            x = gap + i * (cw + gap)
+            now = measure((n, side_today, L, D, H, {}))["g15"]
+            new = measure((n, side_legs, L, D, H, dict(post="beside")))["g15"]
+            im.paste(pic, (x + (cw - pic.width) // 2, y + h - pic.height))
+            dr.text((x, y + h + 16), n[0].upper() + n[1:], fill=INK, font=font(38, True))
+            dr.text((x, y + h + 66), f"about {new:.0f} g, was {now:.0f} g ({new / now - 1:+.0%})", fill=INK, font=font(32))
+        y += h + 170
+    im.save(Path(__file__).parent.parent / "docs/images/explore-support-filament/final-supports.png")
