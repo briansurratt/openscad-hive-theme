@@ -21,10 +21,8 @@ for name, expr in re.findall(r"^([A-Z_0-9]+)\s*=\s*([^;]+);",
         pass
 
 SKIN, FIT = C["MIN_FEATURE"], C["FIT_CLEARANCE"]
-# The reference pin, measured on Pin.stl (decisions 134 to 136).
-PIN_D, PIN_L, PIN_H, PIN_SPLIT_W, PIN_SPLIT_D = 3.77, 7.39, 3.19, 0.98, 2.9
-PIN_HOLE_D = PIN_D + 2 * FIT             # clearance per side, as for the clip and the pegs
-PIN_HOLE_DEPTH = PIN_L / 2 + FIT
+PIN_D, PIN_L, PIN_SPLIT_W, PIN_SPLIT_D, PIN_HOLE_D, PIN_HOLE_DEPTH = (
+    C[k] for k in "PIN_D PIN_L PIN_SPLIT_W PIN_SPLIT_D PIN_HOLE_D PIN_HOLE_DEPTH".split())
 
 # Half outlines seen from above: (depth into the part, half width).
 SLOT = [(0, C["SLOT_MOUTH_W"] / 2), (C["SLOT_MOUTH_D"], C["SLOT_MOUTH_W"] / 2),

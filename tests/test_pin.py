@@ -1,6 +1,7 @@
 """Snap pin, its hole and the test plate (issue #109, decisions 134-137 and 141)."""
 import numpy as np
 import pytest
+from scipy.spatial import cKDTree
 
 from conftest import CONST, render
 
@@ -52,7 +53,7 @@ def test_pin_works_either_way_round(pin):
     """Both ends are the same, so it doesn't matter which end goes in first."""
     v = pin.mesh.vertices
     flipped = np.stack([v[:, 0], CONST["PIN_L"] - v[:, 1], v[:, 2]], 1)
-    assert sorted(map(tuple, v.round(2))) == sorted(map(tuple, flipped.round(2)))
+    assert cKDTree(v).query(flipped)[0].max() < 0.01
 
 
 def test_hole_is_pin_plus_clearance():
