@@ -12,6 +12,6 @@ Where it is on the kit sheet:
 
 ## Shape of the spikes and ridges
 
-Drawn to scale (decision 116). The items under "My assumptions" are not confirmed yet:
+Drawn to scale and confirmed by Brian (decisions 116 and 117):
 
 ![Side, front and edge views of the tapered spikes and fine ridges](ridged-texture-tapered-spikes.png)
