@@ -1,7 +1,7 @@
 # Exploration: supports that use less filament
 
 Issue: #79. Date: 2026-12-22.
-Status: **ideas only, nothing built.** No support model has changed. The direction is Brian's to choose (section 6).
+Status: **direction chosen, nothing built yet.** Brian chose idea C, the 8mm frame, with posts beside the clips (decision 131). No support model has changed.
 
 ## 1. Summary
 
@@ -45,7 +45,7 @@ B and C look the same from the side, because they differ only in how far the mem
 
 ![Ideas B and C in 3D and from above, with the plastic C removes in orange](images/explore-support-filament/depth-views.png)
 
-Estimated grams per part at 15% infill:
+Estimated grams per part at 15% infill, with C as first drawn (diagonal legs). The chosen version with posts beside the clips is 85 g for the tall 6x6 and 68 g for the tall 3x6; the other sizes have no legs, so they don't change:
 
 | Support | Today | A | B | C | C at 8% infill |
 |---|---|---|---|---|---|
@@ -94,9 +94,9 @@ The overhang check in the script reports a few mm² on the tall parts of idea C,
 
 `tools/sketch_support_filament.py` draws the side views from the same shapes, and `tools/sketch_support_depth.py` the 3D and top views.
 
-## 6. Recommendation
+## 6. Next steps
 
-Try **C** with posts beside the clips, in two small steps, each with a test print before any other size changes:
+Build **C** with posts beside the clips, in two small steps, each with a test print before any other size changes:
 
 1. **Low 6x6.** Biggest percentage saving and the least risk, since its slots are all in the ring on the table.
 2. **Tall 6x6.** Push clips into the top slots and lean on the tile. If the top rail flexes too much, fall back to B, which differs only in the member depth.
