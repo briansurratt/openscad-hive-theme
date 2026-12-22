@@ -148,7 +148,14 @@ Hive shapes (pointed arch, flutes, spikes, ribs, inset panel) live in `hive/` as
 
 ### 5.5 Later families
 
-- **Corners:** inside and outside corner supports and facades (R4).
+- **Corners:** L-shaped inside and outside corner facades for each v0.3 sub-pattern (R4, decision 127). Each comes with 6" and 3" legs:
+
+  | Sub-pattern | Heights | Inside corner | Outside corner |
+  |---|---|---|---|
+  | `fluted` | tall | #86 | #87 |
+  | `ridged_texture` | tall and low | #88 | #89 |
+  | `spiked` | low | #90 | #91 |
+
 - **Curves:** curved supports, facades and tiles on 6" radii (R5).
 
 Corners and curves were explored in `docs/explore-corners-curves.md` (decisions 61–79):
@@ -211,8 +218,8 @@ New tests:
 flowchart LR
     R0[R0 · Design v2<br/>this doc] --> R1[R1 · Fit test + tall skeleton<br/>clip · slot samples · support_tall_full<br/>tile_full · facade_tall_full_plain]
     R1 --> R2[R2 · Low height + halves]
-    R2 --> R3[R3 · Hive sub-patterns<br/>fluted · ridged texture]
-    R3 --> R4[R4 · Corners]
+    R2 --> R3[R3 · Hive sub-patterns<br/>fluted · ridged texture · spiked]
+    R3 --> R4[R4 · Corners<br/>3 sub-patterns × inside and outside]
     R4 --> R5[R5 · Curves]
     R5 --> R6[R6 · Stairs & ramps]
     R6 --> R7[R7 · Dressing]
