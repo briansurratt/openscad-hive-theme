@@ -59,3 +59,15 @@ if __name__ == "__main__":
         dr.text((x + 46, Ht - 60), text, fill=INK, font=font(26))
         x += 320
     im.save(Path(__file__).parent.parent / "docs/images/explore-support-filament/side-views.png")
+
+    # Tall 6" side of idea C: leaning legs against straight posts
+    opts = [("Diagonal legs", {}), ("Posts under the clips", dict(post="under")), ("Posts beside the clips", dict(post="beside"))]
+    im = Image.new("RGB", (gap + len(opts) * (cw + gap), 560), "white")
+    dr = ImageDraw.Draw(im)
+    for i, (name, kw) in enumerate(opts):
+        x, kw = gap + i * (cw + gap), dict(depth=8.0, **kw)
+        g = measure((name, side_legs, FULL, FULL, TALL, kw))["g15"]
+        dr.text((x, 30), name, fill=INK, font=font(36, True))
+        im.paste(elevation(side_legs, FULL, TALL, kw), (x, 95))
+        dr.text((x, 490), f"tall 6x6 part {g:.0f} g", fill=INK, font=font(28))
+    im.save(Path(__file__).parent.parent / "docs/images/explore-support-filament/legs-or-posts.png")

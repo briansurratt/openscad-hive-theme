@@ -56,12 +56,26 @@ Estimated grams per part at 15% infill:
 | Low 3x6 | 47 | 47 (0%) | 29 (-39%) | 25 (-46%) | 23 |
 | Low 3x3 | 33 | 33 (0%) | 20 (-39%) | 18 (-44%) | 17 |
 
+### Diagonal legs or straight posts?
+
+Brian asked why the legs lean at all (2026-12-22). They don't need to.
+
+![Diagonal legs, posts under the clips and posts beside the clips](images/explore-support-filament/legs-or-posts.png)
+
+| Tall 6x6, 8mm members | Grams | Notes |
+|---|---|---|
+| Diagonal legs | 82 | Resist sideways lean (racking) in the plane of the side, but the corner posts and gussets already do that; long and thin, and they print leaning |
+| Posts under the clips | 80 | Lightest, but each post stands on the 1.6mm roof of the lower slot |
+| Posts beside the clips | 85 | Shorter, solid from the tile to the table and clear of the slot; a pointed arch carries the clip pad, like the 3" sides |
+
+**Posts beside the clips** is the preferred version: about 3 g more than the diagonals, for a straight load path. This is reasoning from the shapes, not a strength calculation.
+
 ### Trade-offs
 
 | Idea | For | Against |
 |---|---|---|
 | A | Smallest change | Least saving; the frame loses its cross-bracing |
-| B | Top clip pads are carried straight down to the table | Thin 6mm legs could be knocked; the low tile rests on four posts instead of long top pieces |
+| B | Top clip pads are carried straight down to the table | Thin 6mm legs or posts could be knocked; the low tile rests on four posts instead of long top pieces |
 | C | Biggest saving | As B, and the top rail is only about a sixth as stiff against an inward push (8.7 × 8³ against 12.7⁴, solid sections) |
 
 ### Looked at and not recommended
@@ -82,7 +96,7 @@ The overhang check in the script reports a few mm² on the tall parts of idea C,
 
 ## 6. Recommendation
 
-Try **C**, in two small steps, each with a test print before any other size changes:
+Try **C** with posts beside the clips, in two small steps, each with a test print before any other size changes:
 
 1. **Low 6x6.** Biggest percentage saving and the least risk, since its slots are all in the ring on the table.
 2. **Tall 6x6.** Push clips into the top slots and lean on the tile. If the top rail flexes too much, fall back to B, which differs only in the member depth.

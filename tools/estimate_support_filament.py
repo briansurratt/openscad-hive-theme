@@ -54,9 +54,11 @@ def side_today(s, z, L, H, braces=True):
     return np.where(m, T, 0.0)
 
 
-def side_legs(s, z, L, H, depth=T, leg=6.0):
+def side_legs(s, z, L, H, depth=T, leg=6.0, post=None):
     """Clip pads only where the slots are. On a 6" side a leaning leg carries each top pad
-    from the bottom centre; on a 3" side the top bar is a pointed 45 degree arch."""
+    from the bottom centre; on a 3" side the top bar is a pointed 45 degree arch.
+    post="under" stands a straight post under each top pad instead of the leaning leg;
+    post="beside" moves it next to the slots, so it runs solid to the table."""
     c = C["SLOT_FIRST"]
     pad = np.abs(s - c) < PAD_HW
     out = np.where(z < PAD_H, np.where(pad, T, depth), 0.0)
@@ -65,13 +67,22 @@ def side_legs(s, z, L, H, depth=T, leg=6.0):
         return out                                     # ring and four posts
     zp = H - PAD_H                                     # underside of the top pads
     near = s < c + PAD_HW
-    if L > HALF:
+    if L > HALF and post == "beside":
+        a = c + C["SLOT_MOUTH_W"] / 2 + SKIN           # post's near face, one skin off the slot
+        m = (s < a + leg) & (z > zp - 1e-5)
+        mid = (T + a) / 2
+        m |= (s < a) & (z > zp - np.abs(s - mid))      # pointed arch from corner post to post
+        m |= (s >= a) & (s < a + leg)
+    elif L > HALF:
         m = near & (z > zp - 1e-5)
         m |= near & (z > zp - (c - PAD_HW - s)) & (s < c - PAD_HW)      # small gusset to the post
         m |= (z <= zp) & (z > zp - (PAD_HW - leg / 2) + np.maximum(np.abs(s - c) - leg / 2, 0)) \
             & pad                                                      # 45 degree flare
+        if post == "under":
+            m |= np.abs(s - c) < leg / 2
         foot, top = np.array([L / 2, PAD_H / 2]), np.array([c, zp - (PAD_HW - leg / 2)])
-        m |= bar(s, z, foot, top + (top - foot) * 0.05, leg)           # leg, run on into the flare
+        if post is None:
+            m |= bar(s, z, foot, top + (top - foot) * 0.05, leg)           # leg, run on into the flare
     else:
         m = z > zp - (c - s)
     inner = np.where(pad, np.clip(depth + z - (zp - (T - depth)), depth, T), depth)
@@ -168,6 +179,8 @@ SIZES = [("tall 6x6", FULL, FULL, TALL), ("tall 3x6", HALF, FULL, TALL), ("tall 
          ("low 6x6", FULL, FULL, LOW), ("low 3x6", HALF, FULL, LOW), ("low 3x3", HALF, HALF, LOW)]
 IDEAS = [("today", side_today, {}), ("A no braces", side_today, dict(braces=False)),
          ("B legs, 12.7 deep", side_legs, {}), ("C legs, 8 deep", side_legs, dict(depth=8.0)),
+         ("C2 posts under, 8 deep", side_legs, dict(depth=8.0, post="under")),
+         ("C3 posts beside, 8 deep", side_legs, dict(depth=8.0, post="beside")),
          ("D 1.6 panel", side_panel, {})]
 
 
