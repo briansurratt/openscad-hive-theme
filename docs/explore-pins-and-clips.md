@@ -1,6 +1,6 @@
 # Exploration: pins instead of clips, or beside them
 
-Date: 2026-12-22. Status: **waiting for Brian's choice** (decision 140). No model has changed.
+Date: 2026-12-22. Status: **Brian is most interested in thinner facades (decision 140); which one to build first is open (141).** No model has changed.
 The pin is the accent pin of decisions 134 to 139 ([PR 108](https://github.com/briansurratt/openscad-hive-theme/pull/108)), to be built and test printed in #109.
 
 ## 1. Summary
@@ -8,8 +8,10 @@ The pin is the accent pin of decisions 134 to 139 ([PR 108](https://github.com/b
 - **Recommendation: use both.** Clips keep joining supports, tiles and facades. Pins join anything too small for a clip.
 - **Pins save depth, not height.** A plain facade could go from 15mm to 8mm deep and use about a third less filament. Tiles, supports and overall heights stay the same.
 - **Pins fit where clips can't.** A piece needs to be about 34mm square to take a clip on all four faces, but only about 15mm for pins.
-- **Pins only would mean reprinting every support and tile**, for joints that are weaker and not yet test printed.
+- **Dropping clips altogether would mean reprinting every support and tile**, for joints that are weaker and not yet test printed.
 - **An adapter, half clip and half pin**, would let small new pieces attach to the slots on parts that are already printed.
+
+- **Follow-up: thin facades don't need new supports or tiles.** With the adapter, an 8mm facade can attach at the bottom and the top to parts already printed (section 6).
 
 ## 2. Space each joint needs
 
@@ -87,17 +89,50 @@ The pins are simplified in the drawing: no dimples or rounding.
 2. **Adapter.** Half of today's clip with two pin ends, 8mm apart so the piece can't twist. It prints flat in one piece. The new piece needs to be 15.4mm wide and 5.5mm deep, and it can use any clip slot that is free.
 3. **Both on one joint.** Tall facade ends have room for pins between the clips. Low facade ends don't: there is 5.4mm between the clips and a pin needs 7.4mm. The clips already line these joints up, so there is little reason to add pins there.
 
-## 6. Design notes for #109
+## 6. Thinner facades, held at the bottom and the top
+
+Brian's follow-up (2026-12-22): the plain 6" low facade takes about an hour to print at very low infill, and it only clips at the bottom. Can pins make it thinner and hold it at the top too?
+
+![Low facade with joints at the bottom and top](images/explore-pins-and-clips/low.png)
+
+**The top joint goes into the walkway tile.** The tile already has edge slots at the same 3" pitch, 7mm above its underside, so 32.4mm above the table on low facades and 83.2mm on tall ones. They sit unused behind the facade today. The support and tile don't change.
+
+- **Today's clips fit there too.** A second row of back slots would hold the current facade at the top without pins. It doesn't meet the end slots.
+- **With adapters the facade can be 8mm deep.** Push the clip halves into the support and tile, then push the facade straight on. A 6" facade uses four adapters and a 3" one uses two.
+- The tile is then held by the facade, so take the facade off before lifting the tile.
+- A stacked level with a riser has no top joint, because the riser has no slots (decision 55).
+
+Estimated plastic for the plain 6" low facade:
+
+| Version | 5% infill | 10% infill | 15% infill |
+|---|---|---|---|
+| Today, 15mm | 23 g | 28 g | 32 g |
+| Clips top and bottom, 12.6mm | 22 g (-6%) | 25 g (-8%) | 29 g (-10%) |
+| Adapters top and bottom, 8mm | 17 g (-25%) | 20 g (-30%) | 22 g (-33%) |
+| Adapters, 6mm, no end joints | 15 g (-33%) | 17 g (-38%) | 19 g (-42%) |
+
+- **At very low infill the hour would become roughly 45 minutes at 8mm, or 40 at 6mm**, if time follows plastic. Slice a test part to confirm.
+- The saving is smaller at low infill because about 14 g of today's facade is its outer walls, which barely shrink with depth.
+- 8mm is the thinnest that keeps end joints: an end hole needs 7.4mm. At 6mm neighbouring facades would line up only through the supports and tiles.
+- Printing it flat on its back uses the same plastic. It could be quicker and steadier, but it changes decision 37 and needs a slicer to judge.
+
+What follows from an 8mm body:
+
+- A thin facade's front sits 7mm behind a 15mm one. In a mixed run that shows as a step.
+- `ridged_texture` and `spiked` low facades aren't built yet, so they could start on the thin body: 11mm and 15.2mm deep, instead of 18 and 22.2mm. The low corners and corner post would follow.
+- `fluted` is built for tall only, on the 15mm body, and would need a new section.
+
+## 7. Design notes for #109
 
 - **Always put the hole's flat on top, as the part stands in use.** Two parts then always match, even when a tile or support is turned. On parts printed upright the hole also needs no support: the flat is a bridge under 3mm wide and the curve below it stays at about 45°. Holes that face up or down, like the accent tile's, need their own rule for which way the flat points.
 - **The 0.5mm bumps look too high for PLA.** With 0.2mm clearance each prong has to bend 0.3mm. A simple beam estimate gives about 12% strain, and PLA usually breaks at a few percent. The estimate is pessimistic for such short prongs, but the gap is large. A test coupon could try bumps of 0.25, 0.3, 0.4 and 0.5mm. Small bumps are near what the printer can resolve, so a longer pin may be the better answer.
 
-## 7. Suggested next steps
+## 8. Suggested next steps
 
-1. Print the #109 coupon, with several bump heights. Everything else depends on it.
-2. If the pin holds, build the adapter and test it in a printed support.
+1. Build the pin, the adapter and a plain 3" low facade at 8mm, and test print them with a support and tile already printed. This extends #109, with several bump heights.
+2. If they hold, move the plain low facades to 8mm, then decide the body depth for `ridged_texture` and `spiked` before they are built.
 3. Use pins on the corner post (#93) and the riser facade (#75) when those are built.
 
-## 8. How the numbers were made
+## 9. How the numbers were made
 
 `tools/compare_pins_clips.py` works from `core/standard.scad` and the pin's measurements. The filament estimate assumes two walls, 15% infill, five top and three bottom layers, 0.2mm layers and PLA. It isn't a slicer, so trust the percentages more than the grams. The strength figures compare cross-sections only. `tools/sketch_pins_clips.py` draws the figures.

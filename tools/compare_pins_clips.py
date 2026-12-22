@@ -25,6 +25,7 @@ SKIN, FIT = C["MIN_FEATURE"], C["FIT_CLEARANCE"]
 PIN_D, PIN_L, PIN_H, PIN_SPLIT_W, PIN_SPLIT_D = 3.77, 7.39, 3.19, 0.98, 2.9
 PIN_HOLE_D = PIN_D + 2 * FIT             # clearance per side, as for the clip and the pegs
 PIN_HOLE_DEPTH = PIN_L / 2 + FIT
+ADAPTER_PITCH = 8                        # between the two pins that stand in for one clip
 
 # Half outlines seen from above: (depth into the part, half width).
 SLOT = [(0, C["SLOT_MOUTH_W"] / 2), (C["SLOT_MOUTH_D"], C["SLOT_MOUTH_W"] / 2),
@@ -79,9 +80,11 @@ def erode(m, n):
     return m
 
 
-def facade_grams(L, h, depth, joint, infill=0.15):
+def facade_grams(L, h, depth, joint, infill=0.15, top=False, ends=True, flat=False):
     """Plain facade printed upright: 2 walls, 5 top and 3 bottom layers, sparse infill.
-    joint "clip" has today's slots; "pin" has two holes in place of each slot."""
+    joint "clip" has today's slots; "pin" has two holes in place of each slot. top adds a
+    joint into the walkway tile's edge slots, ends=False leaves out the end joints and
+    flat=True prints it lying on its back."""
     H = h + C["TILE_T"]
     m = np.ones((round(H / DZ), round(depth / PX), round(L / PX)), bool)
     z = (np.arange(m.shape[0]) + .5) * DZ
@@ -89,10 +92,12 @@ def facade_grams(L, h, depth, joint, infill=0.15):
     x = (np.arange(m.shape[2]) + .5) * PX
     tall = h > C["SUPPORT_H_LOW"]
     rows = [C["SLOT_ROW_LOW"]] + ([h - C["SLOT_ROW_TOP_DROP"]] if tall else [])
+    if top:
+        rows.append(h + C["SLOT_ROW_TILE"])
     inset = C["END_SLOT_INSET"] if tall else C["END_SLOT_INSET_LOW"]
-    ends = [inset, H - inset]
+    end_rows = [inset, H - inset] if ends else []
     o, sh = (SLOT, C["SLOT_H"]) if joint == "clip" else (HOLE, PIN_HOLE_D)
-    offs = [0] if joint == "clip" else [-C["SLOT_NECK_W"] / 2, C["SLOT_NECK_W"] / 2]
+    offs = [0] if joint == "clip" else [-ADAPTER_PITCH / 2, ADAPTER_PITCH / 2]
     hw_y = np.interp(y, *zip(*o), right=-1)
     ex = np.minimum(x, L - x)
     hw_x = np.interp(ex, *zip(*o), right=-1)
@@ -100,9 +105,11 @@ def facade_grams(L, h, depth, joint, infill=0.15):
         for r in rows:
             for s in np.arange(C["SLOT_FIRST"], L, C["SLOT_PITCH"]):
                 m[np.abs(z - r) < sh / 2] &= ~(np.abs(x[None] - s - off) < hw_y[:, None])
-        for e in ends:
+        for e in end_rows:
             m &= ~((np.abs(z - e - off)[:, None] < hw_x[None])[:, None, :]
                    & (np.abs(y - depth / 2) < sh / 2)[None, :, None])
+    if flat:
+        m = m.transpose(1, 0, 2)                                   # both grids are 0.2mm
     inner = erode(m, WALL_PX)
     covered = np.ones_like(m)
     for k in range(1, TOP_N + 1):
@@ -157,6 +164,14 @@ if __name__ == "__main__":
             g = [facade_grams(L, h, d, j) for d, j in ((15, "clip"), (12.6, "clip"), (15, "pin"), (8, "pin"))]
             print(f"facade {hn} {ln}: " + ", ".join(f"{n} {v:.0f} g ({v / g[0] - 1:+.0%})" for n, v in
                   zip(("clip 15", "clip 12.6", "pin 15", "pin 8"), g)))
+    options = (("today", 15, "clip", {}), ("clip 12.6 + top", 12.6, "clip", dict(top=True)),
+               ("pin 8 + top", 8, "pin", dict(top=True)), ("pin 6 + top, no ends", 6, "pin", dict(top=True, ends=False)),
+               ("pin 8 + top, flat", 8, "pin", dict(top=True, flat=True)), ("today, flat", 15, "clip", dict(flat=True)))
+    for h, hn in ((C["SUPPORT_H_LOW"], "low"), (C["SUPPORT_H_TALL"], "tall")):
+        for infill in (0.05, 0.10, 0.15):
+            g = [facade_grams(C["MODULE"], h, d, j, infill, **k) for _, d, j, k in options]
+            print(f"{hn} full at {infill:.0%} infill: "
+                  + ", ".join(f"{o[0]} {v:.1f} g ({v / g[0] - 1:+.0%})" for o, v in zip(options, g)))
     clip_t = C["SLOT_H"] - 2 * FIT
     print(f"clip section at the joint {(C['SLOT_MOUTH_W'] - 2 * FIT) * clip_t:.1f} mm2,"
           f" at the neck {(C['SLOT_DETENT_W'] - 2 * FIT) * clip_t:.1f} mm2")

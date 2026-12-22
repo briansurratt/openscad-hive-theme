@@ -7,7 +7,7 @@ compare_pins_clips.py. Screenshot them at 2x for the PNGs in docs/images/explore
 import sys
 from pathlib import Path
 
-from compare_pins_clips import C, FIT, HOLE, PIN_D, PIN_HOLE_D, PIN_L, PIN_SPLIT_D, PIN_SPLIT_W, SKIN, SLOT, envelope
+from compare_pins_clips import ADAPTER_PITCH, C, FIT, HOLE, PIN_D, PIN_HOLE_D, PIN_L, PIN_SPLIT_D, PIN_SPLIT_W, SKIN, SLOT, envelope
 
 INK, PLASTIC, EDGE, CLIP, PIN, BAD, MUTED = "#1e2624", "#b9d3c9", "#3e7062", "#d98a1f", "#5b4bb0", "#c62828", "#5d6b67"
 SLOT_H = C["SLOT_H"]
@@ -196,7 +196,47 @@ def combine(path):
     s.save(path)
 
 
+def low(path):
+    s, S = Sheet(1240, 900), 7.5
+    s.text(40, 46, "Low facade: joints at the bottom and the top", 25, True)
+    h, T, tile, base = C["SUPPORT_H_LOW"], C["FRAME_T"], C["TILE_T"], 480
+    H = h + tile
+    lift = (C["SLOT_H"] - 2 * FIT) / 2 - 1.305                     # adapter pins sit level with the clip's top
+    bottom, top = C["SLOT_ROW_LOW"], h + C["SLOT_ROW_TILE"]
+    for x0, name, note, body, rows, pins in (
+            (60, "Today", "15mm, bottom clip only", 15, (bottom,), False),
+            (450, "Today's clips, top and bottom", "12.6mm", 12.6, (bottom, top), False),
+            (840, "Pin adapters, top and bottom", "8mm", 8, (bottom, top), True)):
+        s.text(x0, 90, name, 19, True)
+        s.text(x0, 116, note, 16, color=MUTED)
+        xf = x0 + 15 * S
+        s.rect(xf - body * S, base - H * S, body * S, H * S, PLASTIC, EDGE)
+        s.rect(xf + 2, base - h * S, T * S, h * S, "#dfe6e3", EDGE)
+        s.rect(xf + 2, base - H * S, 26 * S, tile * S, "#eef2f0", EDGE)
+        s.text(xf + 12 * S, base - (h + 5.8) * S, "walkway tile", 15, color=MUTED)
+        s.text(xf + T * S + 12, base - 12 * S, "support", 15, color=MUTED)
+        for r in rows:
+            t, d = C["SLOT_H"] - 2 * FIT, C["SLOT_D"] - FIT
+            s.rect(xf - (0 if pins else d * S), base - (r + t / 2) * S, (d if pins else 2 * d) * S, t * S, CLIP)
+            if pins:
+                s.rect(xf - PIN_L / 2 * S, base - (r + t / 2) * S, PIN_L / 2 * S, 3.19 * S, PIN)
+        s.dim(xf - body * S, base + 14, xf, base + 14, f"{body}")
+    S, x0, base, L = 5.5, 60, 830, C["MODULE"]
+    s.text(40, 572, "Back of the 8mm version, 6 inch", 19, True)
+    s.rect(x0, base - H * S, L * S, H * S, PLASTIC, EDGE)
+    for r in (bottom, top):
+        for c in (C["SLOT_FIRST"], C["SLOT_FIRST"] + C["SLOT_PITCH"]):
+            for o in (-ADAPTER_PITCH / 2, ADAPTER_PITCH / 2):
+                s.out.append(f'<circle cx="{x0 + (c + o) * S:.1f}" cy="{base - (r + lift) * S:.1f}" r="{PIN_HOLE_D / 2 * S:.1f}" fill="{PIN}"/>')
+    s.text(x0 + L * S + 24, base - (top - 1) * S, "4 holes for 2 adapters", 16)
+    s.text(x0 + L * S + 24, base - (top - 5) * S, "into the tile's edge slots", 16)
+    s.text(x0 + L * S + 24, base - (bottom + 1) * S, "4 holes for 2 adapters", 16)
+    s.text(x0 + L * S + 24, base - (bottom - 3) * S, "into the support's slots", 16)
+    s.text(40, 880, "Purple: pin ends. Orange: clips. Slots in the support and tile are where they are today.", 16, color=MUTED)
+    s.save(path)
+
+
 if __name__ == "__main__":
     out = Path(sys.argv[1])
-    for f in (space, pieces, section, combine):
+    for f in (space, pieces, section, combine, low):
         f(out / f"{f.__name__}.svg")
