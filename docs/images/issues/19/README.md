@@ -14,7 +14,7 @@ Feature 5 (strands between the ribs) is painted, not raised (decision 118).
 
 ## Shape
 
-Previews and scale drawing (decisions 118 to 125). These are shape previews, not renders of the OpenSCAD part, so clip slots aren't shown. The sheet lists what is confirmed and what is still assumed.
+Previews and scale drawing (decisions 118 to 126). These are shape previews, not renders of the OpenSCAD part, so clip slots aren't shown. Brian confirmed the drawing (decision 126).
 
 ![Previews, side view and top view of the spiked facade, sharp and blunt](spiked-spec-sheet.png)
 
