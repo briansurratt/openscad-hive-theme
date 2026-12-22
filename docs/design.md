@@ -148,13 +148,13 @@ Hive shapes (pointed arch, flutes, spikes, ribs, inset panel) live in `hive/` as
 
 ### 5.5 Later families
 
-- **Corners:** L-shaped inside and outside corner facades for each v0.3 sub-pattern (R4, decision 127). Each comes with 6" and 3" legs:
+- **Corners:** L-shaped inside and outside corner facades for each v0.3 sub-pattern (R4, decision 127). v0.4 makes them with 3" legs only; 6" legs are deferred to Post launch (decision 129):
 
-  | Sub-pattern | Heights | Inside corner | Outside corner |
-  |---|---|---|---|
-  | `fluted` | tall | #86 | #87 |
-  | `ridged_texture` | tall and low | #88 | #89 |
-  | `spiked` | low | #90 | #91 |
+  | Sub-pattern | Heights | Inside, 3" legs | Outside, 3" legs | Inside, 6" legs (later) | Outside, 6" legs (later) |
+  |---|---|---|---|---|---|
+  | `fluted` | tall | #86 | #87 | #94 | #95 |
+  | `ridged_texture` | tall and low | #88 | #89 | #96 | #97 |
+  | `spiked` | low | #90 | #91 | #98 | #99 |
 
   A corner post, one per height, lets any two sub-patterns meet at an outside corner (#93, decision 128).
 
@@ -162,7 +162,7 @@ Hive shapes (pointed arch, flutes, spikes, ribs, inset panel) live in `hive/` as
 
 Corners and curves were explored in `docs/explore-corners-curves.md` (decisions 61–79):
 
-- **Corners need no new supports.** Outside corners: a corner post per height (one end clip from each facade, at alternating heights), or an outside L facade with 6" or 3" legs. Inside corners: an inside L facade with 6" or 3" legs.
+- **Corners need no new supports.** Outside corners: a corner post per height (one end clip from each facade, at alternating heights), or an outside L facade with 6" or 3" legs. Inside corners: an inside L facade with 6" or 3" legs. The 6" legs come after launch (decision 129).
 - **Curves in v0.5:** first a 3" round corner (3" × 3" support rounded at r = 63.7mm, arc facade with 12.5mm straight ends) and a 180° end cap (two of the 3" pieces), then the 6" round corner (quarter disc, one arc slot at 45°). Paving is the straight octagon grid clipped to the curve.
 - **Later:** concave (inside) round corners (pinned) and the 2x2 sweep (Post launch, #36).
 - **Low facades** use an end-slot inset of about 10mm (decision 63).
@@ -221,7 +221,7 @@ flowchart LR
     R0[R0 · Design v2<br/>this doc] --> R1[R1 · Fit test + tall skeleton<br/>clip · slot samples · support_tall_full<br/>tile_full · facade_tall_full_plain]
     R1 --> R2[R2 · Low height + halves]
     R2 --> R3[R3 · Hive sub-patterns<br/>fluted · ridged texture · spiked]
-    R3 --> R4[R4 · Corners<br/>3 sub-patterns × inside and outside<br/>corner post]
+    R3 --> R4[R4 · Corners<br/>3 sub-patterns × inside and outside<br/>3-inch legs · corner post]
     R4 --> R5[R5 · Curves]
     R5 --> R6[R6 · Stairs & ramps]
     R6 --> R7[R7 · Dressing]
