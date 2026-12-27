@@ -75,33 +75,38 @@ Estimated grams per part, today and pin-only:
 
 Brian asked on 2026-12-27 whether the tile's joining edges can be thinner if the pins line up with the middle of the paving octagons.
 
-![Edge pins under the octagons, at 14mm and 8mm](images/explore-pins-and-clips/tiles.png)
+Brian then asked for a third version with 1.6mm above the pin, textured surface included. That is 6.8mm.
 
-**Yes: 8mm instead of 14mm.** The proposed spacing already puts every edge pin in the middle of an octagon. The octagons repeat every 0.5" and the pins every 1.5", starting at 0.75".
+![Edge pins under the octagons, at 14mm, 8mm and 6.8mm, with cuts through the joint](images/explore-pins-and-clips/tiles.png)
+
+**Yes: 8mm instead of 14mm works with the paving as it is, and 6.8mm works if the seam groove is filled in above each pin.** The proposed spacing already puts every edge pin in the middle of an octagon. The octagons repeat every 0.5" and the pins every 1.5", starting at 0.75".
 
 | Tile | Plastic above the hole, under the octagon | At the joint face, under the seam groove | Below the hole |
 |---|---|---|---|
 | 14mm, hole at mid-height | 5.5mm | 4.5mm | 4.9mm |
 | **8mm, hole 3.7mm up** | 2.8mm | 1.8mm | 1.6mm |
-| 7mm, hole 3.7mm up | 1.8mm | 0.8mm, too thin | 1.6mm |
+| 6.8mm, hole 3.7mm up | 1.6mm | 0.6mm, too thin | 1.6mm |
+| 6.8mm, seam groove filled above each pin | 1.6mm | 1.6mm | 1.6mm |
 
-- **What the alignment gains is 1mm above the pin.** In an 8mm tile a pin under a groove would have 1.8mm above its whole length, and under an octagon it has 2.8mm. The hole's lead-in takes another 0.4mm right at the mouth.
-- **The seam sets the limit.** Half a groove runs along every joining edge, so the face is always 1mm thinner. A 7mm tile would work only if that groove were filled in above each pin, which would show as short gaps in the paving line.
+- **What the alignment gains is 1mm above the pin.** In an 8mm tile a pin under a groove would have 1.8mm above its whole length, and under an octagon it has 2.8mm. The hole's lead-in takes another 0.4mm right at the mouth, which leaves 0.2mm on the plain 6.8mm tile.
+- **The seam sets the limit.** Half a groove runs along every joining edge, so the face is always 1mm thinner. A 6.8mm tile works only if that groove is filled in above each pin, which would show as two short gaps in the paving line per 3" of seam.
 - **One set of holes does both jobs.** The same edge holes join tile to tile and hold the facades on outer edges, so every edge is the same and tiles can be turned any way round. The facade's top holes move to 3.7mm above the tile's underside.
-- **The corner peg holes still fit.** They are 4.6mm deep and also sit under octagons, which leaves 3.4mm above them.
+- **The corner peg holes still fit.** They are 4.6mm deep and also sit under octagons, which leaves 3.4mm above them at 8mm and 2.2mm at 6.8mm.
 
 Estimated grams with pins, at 5% and 15% infill:
 
-| | 14mm tile | 8mm tile |
-|---|---|---|
-| Tile, 6x6 | 72 / 106 | 60 / 77 (-17% / -27%) |
-| Low 6" facade | 17 / 22 | 15 / 19 |
-| Low 6x6 block, tile and 4 facades | 166 / 223 | 145 / 182 (-13% / -18%) |
+| | 14mm tile | 8mm tile | 6.8mm tile |
+|---|---|---|---|
+| Tile, 6x6 | 72 / 106 | 60 / 77 (-17% / -27%) | 57 / 72 (-21% / -32%) |
+| Low 6" facade | 17 / 22 | 15 / 19 | 15 / 18 |
+| Low 6x6 block: support, tile and 4 facades | 166 / 223 | 145 / 182 (-13% / -18%) | 141 / 174 (-15% / -22%) |
 
-What else changes:
+Most of the saving comes from the first step, 14mm to 8mm. Going on to 6.8mm saves another 3 to 5 g per tile.
 
-- Walkways drop 6mm, to 33.4mm (low) and 84.2mm (tall), and so do the facades.
-- The riser drops to 8.25mm. Its sockets then leave only about 1mm of plastic under the pegs above, so it needs a closer look.
+What else changes, for 8mm unless it says otherwise:
+
+- Walkways drop 6mm, to 33.4mm (low) and 84.2mm (tall), and so do the facades. At 6.8mm they drop 7.2mm, to 32.2mm and 83mm.
+- The riser drops to 8.25mm. Its sockets then leave only about 1mm of plastic under the pegs above, so it needs a closer look. At 6.8mm the riser would be 7.05mm, less than its 7.3mm deep sockets, so the sockets would need a new shape.
 - An 8mm tile standing on its edge is more likely to wobble while printing (decision 38). Printing it flat, paving up, looks possible: the grooves are 45° and the edge holes' flats would be on top. That needs a test print.
 
 ### Thinner facades still
@@ -117,7 +122,7 @@ A 6mm facade would save more: 15 g at 5% infill (-33%) and 18 g at 15% (-42%) fo
 | 34, 40 | Joints every 3" | Joints every 1.5", first at 0.75" |
 | 36 | One row on low supports | Two rows on every facade: support ring and tile edge |
 | 35, 131 to 133 | 12.7mm members, posts beside the clips | 8mm members, middle posts and arches |
-| 28, 53 | 14mm tile and 14.25mm riser | 8mm tile and 8.25mm riser, if chosen (decision 143) |
+| 28, 53 | 14mm tile and 14.25mm riser | 8mm tile and 8.25mm riser, or 6.8mm and 7.05mm, if chosen (decision 143) |
 | 55 | No joints on the riser | Pin holes in its edge |
 | 62, 63, 100 | Two end slots per facade end; one clip per facade at a corner post | Four end holes; two pins per facade |
 | 77 | 12.5mm straight ends on curved facades, for the end clip | About 5.5mm |

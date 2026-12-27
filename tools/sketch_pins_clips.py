@@ -12,6 +12,7 @@ from estimate_pin_system import BODY, DEPTH, RING, ROW, columns
 
 INK, PLASTIC, EDGE, CLIP, PIN, BAD, MUTED = "#1e2624", "#b9d3c9", "#3e7062", "#d98a1f", "#5b4bb0", "#c62828", "#5d6b67"
 SLOT_H = C["SLOT_H"]
+THIN_TILE = 6.8                                                    # 1.6mm above the pin hole, paving included
 
 
 class Sheet:
@@ -130,8 +131,8 @@ def section(path):
 
 
 def tiles(path):
-    """Edge pins against the paving, and the tile at 14mm and 8mm."""
-    s, S = Sheet(1240, 720), 11
+    """Edge pins against the paving, the tile at 14mm, 8mm and 6.8mm, and cuts through the joint."""
+    s, S = Sheet(1240, 1230), 11
     p, w, L = C["OCT_PITCH"], C["OCT_GROOVE_W"], C["HALF"]
     x0 = 60
     s.text(40, 46, "Edge pins line up with the middle of an octagon", 25, True)
@@ -152,7 +153,8 @@ def tiles(path):
     s.text(x0 + L * S + 24, y0 + 54, "inside the edge", 16)
     r, flat = PIN_HOLE_D / 2, 1.305 + FIT
     half = (r * r - flat * flat) ** .5
-    for y, t, z, name in ((400, C["TILE_T"], C["TILE_T"] / 2, "14mm"), (600, 8, SKIN + r, "8mm")):
+    for y, t, z, name in ((400, C["TILE_T"], C["TILE_T"] / 2, "14mm"), (600, 8, SKIN + r, "8mm"),
+                          (734, THIN_TILE, SKIN + r, f"{THIN_TILE:g}mm")):
         s.text(x0, y - 14, f"Joining edge, {name}, cut 1mm in from the face", 19, True)
         d = C["OCT_GROOVE_D"]
         pts = [(0, t - d)]
@@ -164,6 +166,26 @@ def tiles(path):
             s.out.append(f'<path d="M{cx - half * S} {cy - flat * S}L{cx + half * S} {cy - flat * S}'
                          f'A{r * S} {r * S} 0 1 1 {cx - half * S} {cy - flat * S}Z" fill="{PIN}"/>')
         s.dim(x0 + L * S + 24, y, x0 + L * S + 24, y + t * S, f"{t:g}: {t - z - flat:.1f} above the hole, {z - r:.1f} below")
+
+    S, reach, y, z = 21, 8, 940, SKIN + r                          # cuts along the pin, two tiles meeting
+    lead, d = C["PIN_LEAD"], C["OCT_GROOVE_D"]
+    s.text(x0, 868, "Cut through the joint along a pin, two tiles meeting", 19, True)
+    for k, (t, fill, name) in enumerate(((8, 0, "8mm"), (THIN_TILE, 0, f"{THIN_TILE:g}mm"),
+                                         (THIN_TILE, 1, f"{THIN_TILE:g}mm, groove filled above the pin"))):
+        cx, base = x0 + (reach + k * 18.2) * S, y + 8 * S           # undersides level
+        at = lambda u, v: (cx + u * S, base - v * S)
+        s.text(cx - reach * S, 912, name, 17, True)
+        for m in (-1, 1):
+            face = [(0, t)] if fill else [(d, t), (0, t - d)]
+            s.poly([at(m * u, v) for u, v in [(reach, 0), (reach, t)] + face + [(0, 0)]], PLASTIC, EDGE)
+            s.poly([at(m * u, v) for u, v in ((0, z + flat + lead), (lead, z + flat), (HOLE[-1][0], z + flat),
+                                              (HOLE[-1][0], z - r), (lead, z - r), (0, z - r - lead))], "#fff", EDGE, sw=1)
+        s.poly([at(u, v) for u, v in ((-PIN_L / 2, z - PIN_D / 2), (PIN_L / 2, z - PIN_D / 2),
+                                      (PIN_L / 2, z + flat - FIT), (-PIN_L / 2, z + flat - FIT))], PIN)
+        seam = t - z - flat - (0 if fill else d)
+        s.text(cx - reach * S, base + 30, f"At the seam: {seam:.1f}mm above the hole,", 16, color=BAD if seam < 1 else INK)
+        s.text(cx - reach * S, base + 53, f"{seam - lead:.1f}mm at the very lip", 16, color=BAD if seam < 1 else INK)
+    s.text(x0, 1195, "Purple is the pin. White is the gap around it, wider at the mouth so the pin finds its way in.", 16, color=MUTED)
     s.save(path)
 
 
