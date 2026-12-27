@@ -156,3 +156,11 @@ pin_test:
   slots: 0
   pin_holes: 10      # five pairs of blocks, one per bump height
   max_volume_cm3: 10
+
+# Joining edge of the 6.8mm floor tile (issue #109, decisions 143, 144).
+edge_test:
+  footprint: ["3*OCT_PITCH + 2*5", "2*(OCT_PITCH + 5) + PIN_L"]
+  height: "OCT_PITCH"
+  slots: 0
+  pin_holes: 6       # three pairs: printed flat, standing on edge, standing on its side
+  max_volume_cm3: 8

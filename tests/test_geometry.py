@@ -136,7 +136,8 @@ def test_pin_hole_material(part):
     name, spec, r = part
     _ok(r)
     far, d = CONST["PIN_HOLE_D"] / 2 + CONST["MIN_FEATURE"] - 0.05, CONST["PIN_HOLE_DEPTH"]
-    pts = [(far * np.cos(a), v, far * np.sin(a)) for v in np.linspace(1, d, 5)
+    roof = CONST["PIN_H"] - CONST["PIN_D"] / 2 + CONST["FIT_CLEARANCE"] + CONST["MIN_FEATURE"] - 0.05   # over the flat
+    pts = [(far * np.cos(a), v, min(far * np.sin(a), roof)) for v in np.linspace(1, d, 5)
            for a in np.linspace(0, 2 * np.pi, 16, endpoint=False)]
     pts += [(u, d + CONST["MIN_FEATURE"] - 0.05, 0) for u in (-1.5, 0, 1.5)]
     loc = np.array(pts)
