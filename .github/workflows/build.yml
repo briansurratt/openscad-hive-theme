@@ -46,7 +46,7 @@ jobs:
         timeout-minutes: 5
         # gzipped and folded: one very long line hangs the runner's log
         run: |
-          for f in out/previews/*.png out/pin.stl out/pin_test.stl; do
+          for f in out/previews/*.png out/pin.stl out/pin_test.stl out/edge_test.stl; do
             echo "BEGIN64 $f.gz"; gzip -c "$f" | base64 -w 4000; echo "END64"
           done
 

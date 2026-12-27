@@ -12,10 +12,11 @@ use <parts/risers/riser.scad>
 use <parts/facades/facade.scad>
 use <parts/test/fit_test.scad>
 use <parts/test/pin_test.scad>
+use <parts/test/edge_test.scad>
 
-part = "support_tall_full"; // [clip, fit_test, support_tall_full, support_tall_half, support_low_full, support_low_half, support_tall_3x3, support_low_3x3, tile_full, tile_half, facade_tall_full_plain, facade_tall_half_plain, facade_low_full_plain, facade_low_half_plain, facade_tall_full_fluted, facade_tall_half_fluted, riser_full, pin, pin_test]
+part = "support_tall_full"; // [clip, fit_test, support_tall_full, support_tall_half, support_low_full, support_low_half, support_tall_3x3, support_low_3x3, tile_full, tile_half, facade_tall_full_plain, facade_tall_half_plain, facade_low_full_plain, facade_low_half_plain, facade_tall_full_fluted, facade_tall_half_fluted, riser_full, pin, pin_test, edge_test]
 
-PARTS = ["clip", "fit_test", "support_tall_full", "support_tall_half", "support_low_full", "support_low_half", "support_tall_3x3", "support_low_3x3", "tile_full", "tile_half", "facade_tall_full_plain", "facade_tall_half_plain", "facade_low_full_plain", "facade_low_half_plain", "facade_tall_full_fluted", "facade_tall_half_fluted", "riser_full", "pin", "pin_test"];
+PARTS = ["clip", "fit_test", "support_tall_full", "support_tall_half", "support_low_full", "support_low_half", "support_tall_3x3", "support_low_3x3", "tile_full", "tile_half", "facade_tall_full_plain", "facade_tall_half_plain", "facade_low_full_plain", "facade_low_half_plain", "facade_tall_full_fluted", "facade_tall_half_fluted", "riser_full", "pin", "pin_test", "edge_test"];
 
 ID = [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]];
 // Tile: stand on its use y = 0 edge, paving facing -Y in print (decision 38).
@@ -56,6 +57,7 @@ module render_part(name) {
         else if (name == "riser_full") riser_full();
         else if (name == "pin") pin();
         else if (name == "pin_test") pin_test();
+        else if (name == "edge_test") edge_test();
         else assert(false, str("unknown part: ", name, " (known: ", PARTS, ")"));
     }
 }
