@@ -140,7 +140,7 @@ Not affected: the grid and support heights, the pegs, the paving, upright facade
 - **Taking blocks apart.** The facades hold the tile, so they come off before the tile lifts.
 - **Thin upright prints.** An 8mm deep, 90mm tall facade is more likely to wobble than a 15mm one. It may need a brim.
 
-**Hole direction:** put the hole's flat on top, as the part stands in use. Two parts then always match, however a tile or support is turned. On parts printed upright, the flat is a bridge under 3mm wide and the curve below it stays at about 45°. Holes that face up or down need their own rule.
+**Hole direction:** the flat stays horizontal in edge holes. Brian ruled out a vertical flat (decision 145): it would end up on opposite sides when a part is turned round, so some joints wouldn't line up. It would also push the prongs up into the thin seam and make the hole taller. For now, put the hole's flat on top, as the part stands in use. If the 6.8mm tile's seam cracks in the test print, flat down is worth trying. Two parts then always match, however a tile or support is turned. On parts printed upright, the flat is a bridge under 3mm wide and the curve below it stays at about 45°. Holes that face up or down need their own rule.
 
 ## 7. Suggested order
 
