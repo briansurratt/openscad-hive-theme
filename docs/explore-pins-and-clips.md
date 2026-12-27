@@ -73,23 +73,25 @@ Estimated grams per part, today and pin-only:
 
 ### Thinner tiles
 
+> **Decided 2026-12-27 (decision 143): Brian chose 6.8mm with the paving unchanged.** The 0.6mm above the pin at the seam still has to survive a test print. The figures elsewhere in this document still use a 14mm tile.
+
 Brian asked on 2026-12-27 whether the tile's joining edges can be thinner if the pins line up with the middle of the paving octagons.
 
 Brian then asked for a third version with 1.6mm above the pin, textured surface included. That is 6.8mm.
 
 ![Edge pins under the octagons, at 14mm, 8mm and 6.8mm, with cuts through the joint](images/explore-pins-and-clips/tiles.png)
 
-**Yes: 8mm instead of 14mm works with the paving as it is, and 6.8mm works if the seam groove is filled in above each pin.** The proposed spacing already puts every edge pin in the middle of an octagon. The octagons repeat every 0.5" and the pins every 1.5", starting at 0.75".
+**Yes: 8mm instead of 14mm works with the paving as it is. 6.8mm is thin at the seam unless the groove is filled in above each pin.** The proposed spacing already puts every edge pin in the middle of an octagon. The octagons repeat every 0.5" and the pins every 1.5", starting at 0.75".
 
 | Tile | Plastic above the hole, under the octagon | At the joint face, under the seam groove | Below the hole |
 |---|---|---|---|
 | 14mm, hole at mid-height | 5.5mm | 4.5mm | 4.9mm |
 | **8mm, hole 3.7mm up** | 2.8mm | 1.8mm | 1.6mm |
-| 6.8mm, hole 3.7mm up | 1.6mm | 0.6mm, too thin | 1.6mm |
+| 6.8mm, hole 3.7mm up | 1.6mm | 0.6mm, thin (chosen) | 1.6mm |
 | 6.8mm, seam groove filled above each pin | 1.6mm | 1.6mm | 1.6mm |
 
 - **What the alignment gains is 1mm above the pin.** In an 8mm tile a pin under a groove would have 1.8mm above its whole length, and under an octagon it has 2.8mm. The hole's lead-in takes another 0.4mm right at the mouth, which leaves 0.2mm on the plain 6.8mm tile.
-- **The seam sets the limit.** Half a groove runs along every joining edge, so the face is always 1mm thinner. A 6.8mm tile works only if that groove is filled in above each pin, which would show as two short gaps in the paving line per 3" of seam.
+- **The seam sets the limit.** Half a groove runs along every joining edge, so the face is always 1mm thinner. On a 6.8mm tile that leaves 0.6mm, which could crack when a pin is pushed in or pulled. If it does, the fallback is to fill that groove in above each pin, which would show as two short gaps in the paving line per 3" of seam.
 - **One set of holes does both jobs.** The same edge holes join tile to tile and hold the facades on outer edges, so every edge is the same and tiles can be turned any way round. The facade's top holes move to 3.7mm above the tile's underside.
 - **The corner peg holes still fit.** They are 4.6mm deep and also sit under octagons, which leaves 3.4mm above them at 8mm and 2.2mm at 6.8mm.
 
@@ -122,7 +124,7 @@ A 6mm facade would save more: 15 g at 5% infill (-33%) and 18 g at 15% (-42%) fo
 | 34, 40 | Joints every 3" | Joints every 1.5", first at 0.75" |
 | 36 | One row on low supports | Two rows on every facade: support ring and tile edge |
 | 35, 131 to 133 | 12.7mm members, posts beside the clips | 8mm members, middle posts and arches |
-| 28, 53 | 14mm tile and 14.25mm riser | 8mm tile and 8.25mm riser, or 6.8mm and 7.05mm, if chosen (decision 143) |
+| 28, 53 | 14mm tile and 14.25mm riser | 6.8mm tile and 7.05mm riser (decision 143), with new riser sockets |
 | 55 | No joints on the riser | Pin holes in its edge |
 | 62, 63, 100 | Two end slots per facade end; one clip per facade at a corner post | Four end holes; two pins per facade |
 | 77 | 12.5mm straight ends on curved facades, for the end clip | About 5.5mm |
@@ -143,9 +145,10 @@ Not affected: the grid and support heights, the pegs, the paving, upright facade
 ## 7. Suggested order
 
 1. **Pin test.** Pins and small hole blocks with several bump heights (#109). This is cheap and decides everything else.
-2. **One low 3" set:** 3x3 support, 3x3 tile and a plain 3" facade, all pin-only.
-3. **Tall 3" set,** to check the arches and thin upright facades.
-4. **The remaining sizes,** then the patterns and corners.
+2. **Tile edge test:** a short piece of 6.8mm tile edge with the paving and one pin hole, to see if the thin seam holds.
+3. **One low 3" set:** 3x3 support, 3x3 tile and a plain 3" facade, all pin-only.
+4. **Tall 3" set,** to check the arches and thin upright facades.
+5. **The remaining sizes,** then the patterns and corners.
 
 Until step 1 passes, it makes sense to hold `ridged_texture` (#18), `spiked` (#19), the corners (#86 to #91, #93) and the lighter supports (#102 to #107), because their depths would change.
 
