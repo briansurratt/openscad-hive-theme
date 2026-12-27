@@ -32,7 +32,7 @@ So pins save depth and width, but not height. The hole is the reference pin plus
 ![Sections with clips and with pins](images/explore-pins-and-clips/section.png)
 
 - **One hole spacing everywhere:** first hole 0.75" from the end of a piece, then every 1.5". Every 3" of length gets two holes, so 3" and 6" pieces line up at any 1.5" step. 1.5" pieces such as the covers (#41) fit too. On `fluted` facades the holes fall behind ribs, where the plastic is thickest.
-- **Two rows:** 4mm above the table in the support, and the middle of the tile's edge (32.4mm up on low facades, 83.2mm on tall ones). This is as far apart as the joints can get.
+- **Two rows:** 4mm above the table in the support, and the middle of the tile's edge (32.4mm up on low facades, 83.2mm on tall ones, with a 14mm tile). This is as far apart as the joints can get.
 - **Not every hole needs a pin.** A 6" facade has eight on its back. Four, two at the bottom and two at the top, are a sensible start.
 - **Facade ends** have four pin holes. Neighbours use any of them. At an outside corner the post takes the first and third from one facade and the second and fourth from the other, so each facade gets two pins instead of one clip.
 - **Supports** have members 8mm deep, 11mm corner posts, an 8mm high ring and a 12.7mm wide post in the middle of each 6" side. Tall ones add pointed arches. Nothing pushes into the top rail any more, so it can be slim.
@@ -71,14 +71,42 @@ Estimated grams per part, today and pin-only:
 - Savings are smaller at low infill, because the outer walls make up most of the part and barely shrink.
 - The lighter supports are partly the #79 idea of 8mm members. Brian went back to 12.7mm (decision 133), for a top edge that stays stiff when a clip is pushed in. With pins that reason goes away, but a support this light still needs a test print.
 
-### Going further
+### Thinner tiles
 
-| Option | Low 6" facade or 6x6 tile | Cost |
+Brian asked on 2026-12-27 whether the tile's joining edges can be thinner if the pins line up with the middle of the paving octagons.
+
+![Edge pins under the octagons, at 14mm and 8mm](images/explore-pins-and-clips/tiles.png)
+
+**Yes: 8mm instead of 14mm.** The proposed spacing already puts every edge pin in the middle of an octagon. The octagons repeat every 0.5" and the pins every 1.5", starting at 0.75".
+
+| Tile | Plastic above the hole, under the octagon | At the joint face, under the seam groove | Below the hole |
+|---|---|---|---|
+| 14mm, hole at mid-height | 5.5mm | 4.5mm | 4.9mm |
+| **8mm, hole 3.7mm up** | 2.8mm | 1.8mm | 1.6mm |
+| 7mm, hole 3.7mm up | 1.8mm | 0.8mm, too thin | 1.6mm |
+
+- **What the alignment gains is 1mm above the pin.** In an 8mm tile a pin under a groove would have 1.8mm above its whole length, and under an octagon it has 2.8mm. The hole's lead-in takes another 0.4mm right at the mouth.
+- **The seam sets the limit.** Half a groove runs along every joining edge, so the face is always 1mm thinner. A 7mm tile would work only if that groove were filled in above each pin, which would show as short gaps in the paving line.
+- **One set of holes does both jobs.** The same edge holes join tile to tile and hold the facades on outer edges, so every edge is the same and tiles can be turned any way round. The facade's top holes move to 3.7mm above the tile's underside.
+- **The corner peg holes still fit.** They are 4.6mm deep and also sit under octagons, which leaves 3.4mm above them.
+
+Estimated grams with pins, at 5% and 15% infill:
+
+| | 14mm tile | 8mm tile |
 |---|---|---|
-| 6mm facades | 15 g at 5% (-33%), 18 g at 15% (-42%) | No end holes, so no facade-to-facade joint and no corner post as designed |
-| 10mm tile instead of 14mm | 64 g at 5% (-13%), 87 g at 15% (-19%) | Walkways, facades and riser drop 4mm; more likely to wobble when printed on edge |
+| Tile, 6x6 | 72 / 106 | 60 / 77 (-17% / -27%) |
+| Low 6" facade | 17 / 22 | 15 / 19 |
+| Low 6x6 block, tile and 4 facades | 166 / 223 | 145 / 182 (-13% / -18%) |
 
-The 14mm tile comes from the reference system, not from the clips. An edge pin and the paving grooves need about 8.4mm.
+What else changes:
+
+- Walkways drop 6mm, to 33.4mm (low) and 84.2mm (tall), and so do the facades.
+- The riser drops to 8.25mm. Its sockets then leave only about 1mm of plastic under the pegs above, so it needs a closer look.
+- An 8mm tile standing on its edge is more likely to wobble while printing (decision 38). Printing it flat, paving up, looks possible: the grooves are 45° and the edge holes' flats would be on top. That needs a test print.
+
+### Thinner facades still
+
+A 6mm facade would save more: 15 g at 5% infill (-33%) and 18 g at 15% (-42%) for the low 6" one with a 14mm tile. It has no room for end holes, so it loses the facade-to-facade joint and the corner post as designed.
 
 ## 5. Decisions this would change
 
@@ -89,12 +117,13 @@ The 14mm tile comes from the reference system, not from the clips. An edge pin a
 | 34, 40 | Joints every 3" | Joints every 1.5", first at 0.75" |
 | 36 | One row on low supports | Two rows on every facade: support ring and tile edge |
 | 35, 131 to 133 | 12.7mm members, posts beside the clips | 8mm members, middle posts and arches |
+| 28, 53 | 14mm tile and 14.25mm riser | 8mm tile and 8.25mm riser, if chosen (decision 143) |
 | 55 | No joints on the riser | Pin holes in its edge |
 | 62, 63, 100 | Two end slots per facade end; one clip per facade at a corner post | Four end holes; two pins per facade |
 | 77 | 12.5mm straight ends on curved facades, for the end clip | About 5.5mm |
 | 138 | Pins on accent parts only | Pins everywhere |
 
-Not affected: the grid and heights, the pegs, the paving, upright facade printing and the 45° rule. The relief of `ridged_texture` and `spiked` can stay the same on a thinner body. `fluted` needs a new section, because its flutes and taper were fitted around the 15mm body.
+Not affected: the grid and support heights, the pegs, the paving, upright facade printing and the 45° rule. The relief of `ridged_texture` and `spiked` can stay the same on a thinner body. `fluted` needs a new section, because its flutes and taper were fitted around the 15mm body.
 
 ## 6. Risks
 

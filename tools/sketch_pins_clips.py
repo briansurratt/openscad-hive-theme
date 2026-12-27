@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from compare_pins_clips import C, FIT, HOLE, PIN_D, PIN_HOLE_D, PIN_L, SKIN, SLOT, envelope
-from estimate_pin_system import BODY, DEPTH, RING, ROW
+from estimate_pin_system import BODY, DEPTH, RING, ROW, columns
 
 INK, PLASTIC, EDGE, CLIP, PIN, BAD, MUTED = "#1e2624", "#b9d3c9", "#3e7062", "#d98a1f", "#5b4bb0", "#c62828", "#5d6b67"
 SLOT_H = C["SLOT_H"]
@@ -129,7 +129,45 @@ def section(path):
     s.save(path)
 
 
+def tiles(path):
+    """Edge pins against the paving, and the tile at 14mm and 8mm."""
+    s, S = Sheet(1240, 720), 11
+    p, w, L = C["OCT_PITCH"], C["OCT_GROOVE_W"], C["HALF"]
+    x0 = 60
+    s.text(40, 46, "Edge pins line up with the middle of an octagon", 25, True)
+    s.text(x0, 92, "From above, 3 inches of a joining edge (dots left out)", 19, True)
+    y0, depth = 110, 1.5 * p                                       # joint face along the top
+    s.rect(x0, y0, L * S, depth * S, "#8fb0a4", EDGE)
+    top = y0 + depth * S
+    a, side = (p - w) / 2, (p - w) * (2 ** .5 - 1) / 2
+    for i in range(round(L / p)):
+        for j in (0, 1):
+            cx, cy = x0 + (i + .5) * p * S, y0 + (j + .5) * p * S
+            s.poly([(cx + u * S, min(cy + v * S, top)) for u, v in
+                    ((side, -a), (a, -side), (a, side), (side, a), (-side, a), (-a, side), (-a, -side), (-side, -a))],
+                   PLASTIC)
+    for c in columns(L):
+        s.rect(x0 + (c - PIN_HOLE_D / 2) * S, y0, PIN_HOLE_D * S, HOLE[-1][0] * S, PIN)
+    s.text(x0 + L * S + 24, y0 + 30, "purple: pin holes,", 16)
+    s.text(x0 + L * S + 24, y0 + 54, "inside the edge", 16)
+    r, flat = PIN_HOLE_D / 2, 1.305 + FIT
+    half = (r * r - flat * flat) ** .5
+    for y, t, z, name in ((400, C["TILE_T"], C["TILE_T"] / 2, "14mm"), (600, 8, SKIN + r, "8mm")):
+        s.text(x0, y - 14, f"Joining edge, {name}, cut 1mm in from the face", 19, True)
+        d = C["OCT_GROOVE_D"]
+        pts = [(0, t - d)]
+        for i in range(round(L / p)):
+            pts += [(i * p + w / 2, t), ((i + 1) * p - w / 2, t), ((i + 1) * p, t - d)]
+        s.poly([(x0 + u * S, y + (t - v) * S) for u, v in pts + [(L, 0), (0, 0)]], PLASTIC, EDGE)
+        for c in columns(L):
+            cx, cy = x0 + c * S, y + (t - z) * S
+            s.out.append(f'<path d="M{cx - half * S} {cy - flat * S}L{cx + half * S} {cy - flat * S}'
+                         f'A{r * S} {r * S} 0 1 1 {cx - half * S} {cy - flat * S}Z" fill="{PIN}"/>')
+        s.dim(x0 + L * S + 24, y, x0 + L * S + 24, y + t * S, f"{t:g}: {t - z - flat:.1f} above the hole, {z - r:.1f} below")
+    s.save(path)
+
+
 if __name__ == "__main__":
     out = Path(sys.argv[1])
-    for f in (space, pieces, section):
+    for f in (space, pieces, section, tiles):
         f(out / f"{f.__name__}.svg")
