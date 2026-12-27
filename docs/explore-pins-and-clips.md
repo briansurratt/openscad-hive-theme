@@ -145,7 +145,7 @@ Not affected: the grid and support heights, the pegs, the paving, upright facade
 ## 7. Suggested order
 
 1. **Pin test.** Pins and small hole blocks with several bump heights (#109). This is cheap and decides everything else.
-2. **Tile edge test:** a short piece of 6.8mm tile edge with the paving and one pin hole, to see if the thin seam holds.
+2. **Tile edge test:** three pairs of 6.8mm tile edge pieces with the paving and a pin hole each, printed flat, on edge and on the side, to see if the thin seam holds (`edge_test`, decision 144).
 3. **One low 3" set:** 3x3 support, 3x3 tile and a plain 3" facade, all pin-only.
 4. **Tall 3" set,** to check the arches and thin upright facades.
 5. **The remaining sizes,** then the patterns and corners.
