@@ -154,7 +154,11 @@ def dilate(m, r, outside=False):
 
 def measure(job):
     name, side, L, D, H, kw = job
-    v, slotmask = quarter(side, L, D, H, kw=kw)
+    return weigh(name, *quarter(side, L, D, H, kw=kw))
+
+
+def weigh(name, v, slotmask):
+    """Filament in a quarter of a part, sampled as v; ceilings under slotmask may bridge."""
     nz = len(v)
     cell = 4 * PX * PX * DZ / 1000                      # cm3 for the whole part
     pad = np.zeros((5,) + v.shape[1:], bool)
