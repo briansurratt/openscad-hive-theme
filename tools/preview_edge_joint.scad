@@ -9,7 +9,7 @@ cut = true;
 Z = MIN_FEATURE + PIN_HOLE_D / 2;
 
 // Keeps x >= at; the parts are cut a hair apart, as faces in one plane share a colour in preview.
-module beyond(at) intersection() {
+module beyond(at) render() intersection() {
     children();
     translate([cut ? at : -50, -50, -50]) cube(100);
 }

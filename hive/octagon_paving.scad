@@ -62,7 +62,7 @@ module octagon_paving(L, D, p, w, d, dot_drop = 0) {
 // pin hole there (decision 147). It carries the octagon's flat side on to the tile edge, with the
 // same 45° flanks. Local frame: centred on the octagon, tile edge at y = 0, groove floor at z = 0.
 module groove_fill(p, w, d) {
-    side = (p - w) * SQ2M1;
+    side = (p - w) * SQ2M1 + 0.1;       // a hair wider, so its corners cross the octagon's flanks cleanly
     intersection() {
         frustum(d) translate([-side / 2, 0]) square([side, w]);
         translate([-p / 2, 0, 0]) cube([p, p / 2, d + 1]);
