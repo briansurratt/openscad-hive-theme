@@ -134,7 +134,7 @@ Not affected: the grid and support heights, the pegs, the paving, upright facade
 
 ## 6. Risks
 
-- **The bumps look too high for PLA.** With 0.2mm clearance and 0.5mm bumps, each prong bends 0.3mm. A simple beam estimate gives about 12% strain, and PLA usually breaks at a few percent. The estimate is pessimistic for such short prongs, but the gap is large. Bumps of 0.25 to 0.4mm, or a longer pin, may be needed. A longer pin needs deeper holes, which would add to the facade depth.
+- **The prongs may wear or snap.** Brian's test print on 2026-12-28 showed that only the 0.5mm bumps hold the pin (decision 146). Each prong then bends about 0.3mm. A rough beam estimate gives about 12% strain, far more than PLA usually takes, though it is pessimistic for such short prongs. How many times a pin can go in and out still needs checking. 0.5mm was also the highest bump on the plate, so a slightly higher one, or less clearance, might hold better.
 - **Strength.** A pin has 10mm² of plastic at the joint and a clip 52mm². Four pins on a 6" low facade give about 40% of the two clips it has today, but they hold it at both top and bottom.
 - **Small loose parts.** Four pins per 6" facade is 16 for a 6" block, each 7mm long. They print in batches and weigh about 0.06 g each.
 - **Taking blocks apart.** The facades hold the tile, so they come off before the tile lifts.
@@ -144,7 +144,7 @@ Not affected: the grid and support heights, the pegs, the paving, upright facade
 
 ## 7. Suggested order
 
-1. **Pin test.** Pins and small hole blocks with several bump heights (#109). This is cheap and decides everything else.
+1. **Pin test.** Pins and small hole blocks with several bump heights (#109). Printed 2026-12-28: only the 0.5mm bumps hold.
 2. **Tile edge test:** three pairs of 6.8mm tile edge pieces with the paving and a pin hole each, printed flat, on edge and on the side, to see if the thin seam holds (`edge_test`, decision 144).
 3. **One low 3" set:** 3x3 support, 3x3 tile and a plain 3" facade, all pin-only.
 4. **Tall 3" set,** to check the arches and thin upright facades.

@@ -16,7 +16,7 @@ Dots on top give the bump height: none = no bump, then 0.25, 0.3, 0.4 and 0.5mm.
 
 ![Hole](pin_hole_closeup.png)
 
-## Close-up: a seated pin, cut level through its axis (0.4mm bumps)
+## Close-up: a seated pin, cut level through its axis (0.5mm bumps)
 
 ![Seated pin](pin_seated_closeup.png)
 
