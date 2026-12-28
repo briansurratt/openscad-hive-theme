@@ -94,7 +94,11 @@ def test_every_real_bump_catches_the_pin():
     """The prongs have to squeeze past the bump, by its height less the clearance."""
     for b in BUMPS[1:]:
         assert b > CONST["FIT_CLEARANCE"]
-    assert CONST["PIN_BUMP"] in BUMPS
+
+
+def test_default_bump_is_the_one_that_held():
+    """Decision 146: of the printed pairs, only the 0.5mm bumps (4 dots) held the pin."""
+    assert CONST["PIN_BUMP"] == pytest.approx(0.5)
 
 
 def test_the_flat_keys_the_pin(pin, plate):
