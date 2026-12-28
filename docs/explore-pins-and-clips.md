@@ -73,7 +73,7 @@ Estimated grams per part, today and pin-only:
 
 ### Thinner tiles
 
-> **Decided 2026-12-27 (decision 143): Brian chose 6.8mm with the paving unchanged.** The 0.6mm above the pin at the seam still has to survive a test print. The figures elsewhere in this document still use a 14mm tile.
+> **Decided (decisions 143 and 147): Brian chose a 6.8mm tile, printed standing up, with the seam groove filled in over the pins.** He first left the paving unchanged, but in the test print the 0.6mm wall over the side pins didn't print. The figures elsewhere in this document still use a 14mm tile.
 
 Brian asked on 2026-12-27 whether the tile's joining edges can be thinner if the pins line up with the middle of the paving octagons.
 
@@ -87,11 +87,11 @@ Brian then asked for a third version with 1.6mm above the pin, textured surface 
 |---|---|---|---|
 | 14mm, hole at mid-height | 5.5mm | 4.5mm | 4.9mm |
 | **8mm, hole 3.7mm up** | 2.8mm | 1.8mm | 1.6mm |
-| 6.8mm, hole 3.7mm up | 1.6mm | 0.6mm, thin (chosen) | 1.6mm |
-| 6.8mm, seam groove filled above each pin | 1.6mm | 1.6mm | 1.6mm |
+| 6.8mm, hole 3.7mm up | 1.6mm | 0.6mm, too thin on side edges | 1.6mm |
+| **6.8mm, seam groove filled above each pin (chosen)** | 1.6mm | 1.6mm | 1.6mm |
 
 - **What the alignment gains is 1mm above the pin.** In an 8mm tile a pin under a groove would have 1.8mm above its whole length, and under an octagon it has 2.8mm. The hole's lead-in takes another 0.4mm right at the mouth, which leaves 0.2mm on the plain 6.8mm tile.
-- **The seam sets the limit.** Half a groove runs along every joining edge, so the face is always 1mm thinner. On a 6.8mm tile that leaves 0.6mm, which could crack when a pin is pushed in or pulled. If it does, the fallback is to fill that groove in above each pin, which would show as two short gaps in the paving line per 3" of seam.
+- **The seam sets the limit.** Half a groove runs along every joining edge, so the face is always 1mm thinner. On a 6.8mm tile that leaves only 0.6mm, so the groove is filled in above each pin, which shows as two short gaps in the paving line per 3" of seam.
 - **One set of holes does both jobs.** The same edge holes join tile to tile and hold the facades on outer edges, so every edge is the same and tiles can be turned any way round. The facade's top holes move to 3.7mm above the tile's underside.
 - **The corner peg holes still fit.** They are 4.6mm deep and also sit under octagons, which leaves 3.4mm above them at 8mm and 2.2mm at 6.8mm.
 
@@ -112,6 +112,8 @@ What else changes, for 8mm unless it says otherwise:
 - An 8mm tile standing on its edge is more likely to wobble while printing (decision 38). Printing it flat, paving up, looks possible: the grooves are 45° and the edge holes' flats would be on top. That needs a test print.
 
 The tile edge test (decision 147) showed which edges print well when a tile stands up:
+
+This is why the groove gets filled in over the pins. All four edges get the fill, so tiles still match whichever way they are turned.
 
 ![A standing tile: top and bottom edges are fine, left and right edges show a gap](images/explore-pins-and-clips/standing.png)
 
@@ -149,7 +151,7 @@ Not affected: the grid and support heights, the pegs, the paving, upright facade
 ## 7. Suggested order
 
 1. **Pin test.** Pins and small hole blocks with several bump heights (#109). Printed 2026-12-28: only the 0.5mm bumps hold.
-2. **Tile edge test:** three pairs of 6.8mm tile edge pieces with the paving and a pin hole each, printed flat, on edge and on the side, to see if the thin seam holds (`edge_test`, decision 144). Printed 2026-12-28: flat and on edge are fine, but on the side the wall over the pin didn't print and the pin shows. A standing tile has that problem on its left and right edges, so the print direction is open (decision 147).
+2. **Tile edge test:** three pairs of 6.8mm tile edge pieces with the paving and a pin hole each, printed flat, on edge and on the side, to see if the thin seam holds (`edge_test`, decision 144). Printed 2026-12-28: flat and on edge are fine, but on the side the wall over the pin didn't print and the pin shows. A standing tile has that problem on its left and right edges, so the seam groove is now filled in over the pins (decision 147). The new `edge_test` still has to be printed.
 3. **One low 3" set:** 3x3 support, 3x3 tile and a plain 3" facade, all pin-only.
 4. **Tall 3" set,** to check the arches and thin upright facades.
 5. **The remaining sizes,** then the patterns and corners.

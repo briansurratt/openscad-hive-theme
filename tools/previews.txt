@@ -16,5 +16,6 @@ pin_hole_closeup      | head | catalogue.scad | part="pin_test" | 65,0,5,85,0,12
 pin_seated_closeup    | head | tools/preview_pin.scad | | 0,0,0,0,0,0,45 | --projection=o
 # Issue #109, decision 143: joining edge of the 6.8mm floor tile (new part).
 edge_test_after       | head | catalogue.scad | part="edge_test" | 0,0,0,50,0,20,0 | --viewall --autocenter
-edge_test_closeup     | head | catalogue.scad | part="edge_test" | 6,0,4,65,0,15,55 |
+edge_test_closeup     | head | catalogue.scad | part="edge_test" | 24,3,6,65,0,35,60 |
 edge_joint_section    | head | tools/preview_edge_joint.scad | | 0,0,3.4,90,0,270,45 | --projection=o
+edge_joint_above      | head | tools/preview_edge_joint.scad | cut=false | 6.35,0,5,35,0,20,75 |

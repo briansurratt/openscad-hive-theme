@@ -1,15 +1,17 @@
 // Preview: two 6.8mm tile edge pieces joined by a snap pin, cut along the pin's axis and seen
-// from the side (issue #109, decision 143). The seam groove runs over the pin.
+// from the side (issue #109, decisions 143 and 147). The seam groove
+// is filled over the pin. cut = false shows the whole joint.
 include <../core/standard.scad>
 use <../core/pin.scad>
 use <../parts/test/edge_test.scad>
 
+cut = true;
 Z = MIN_FEATURE + PIN_HOLE_D / 2;
 
 // Keeps x >= at; the parts are cut a hair apart, as faces in one plane share a colour in preview.
 module beyond(at) intersection() {
     children();
-    translate([at, -50, -50]) cube(100);
+    translate([cut ? at : -50, -50, -50]) cube(100);
 }
 
 color("#8a8f7a") beyond(OCT_PITCH / 2) edge_piece();
