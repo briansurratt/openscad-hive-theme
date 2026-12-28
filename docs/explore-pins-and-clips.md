@@ -111,6 +111,10 @@ What else changes, for 8mm unless it says otherwise:
 - The riser drops to 8.25mm. Its sockets then leave only about 1mm of plastic under the pegs above, so it needs a closer look. At 6.8mm the riser would be 7.05mm, less than its 7.3mm deep sockets, so the sockets would need a new shape.
 - An 8mm tile standing on its edge is more likely to wobble while printing (decision 38). Printing it flat, paving up, looks possible: the grooves are 45° and the edge holes' flats would be on top. That needs a test print.
 
+The tile edge test (decision 147) showed which edges print well when a tile stands up:
+
+![A standing tile: top and bottom edges are fine, left and right edges show a gap](images/explore-pins-and-clips/standing.png)
+
 ### Thinner facades still
 
 A 6mm facade would save more: 15 g at 5% infill (-33%) and 18 g at 15% (-42%) for the low 6" one with a 14mm tile. It has no room for end holes, so it loses the facade-to-facade joint and the corner post as designed.

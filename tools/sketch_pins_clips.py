@@ -189,7 +189,43 @@ def tiles(path):
     s.save(path)
 
 
+def standing(path):
+    """A 6x6 tile printed standing on its edge: which test pair each of its edges prints like."""
+    s, S, GOOD = Sheet(1240, 700), 3, "#2e7d4f"
+    p, w, L = C["OCT_PITCH"], C["OCT_GROOVE_W"], C["MODULE"]
+    x0, y0 = 250, 120
+    s.text(40, 46, "One 6x6 tile, printed standing up: it has both kinds of edge", 25, True)
+    s.rect(x0, y0, L * S, L * S, "#8fb0a4", EDGE)
+    a, side = (p - w) / 2, (p - w) * (2 ** .5 - 1) / 2
+    for i in range(round(L / p)):
+        for j in range(round(L / p)):
+            cx, cy = x0 + (i + .5) * p * S, y0 + (j + .5) * p * S
+            s.poly([(cx + u * S, cy + v * S) for u, v in
+                    ((side, -a), (a, -side), (a, side), (side, a), (-side, a), (-a, side), (-a, -side), (-side, -a))], PLASTIC)
+    d, e = PIN_HOLE_D * S, HOLE[-1][0] * S
+    for c in columns(L):
+        for y in (y0, y0 + L * S - e):
+            s.rect(x0 + c * S - d / 2, y, d, e, GOOD)
+        for x in (x0, x0 + L * S - e):
+            s.rect(x, y0 + c * S - d / 2, e, d, BAD)
+    s.rect(x0 - 70, y0 + L * S, L * S + 140, 12, "#c9ceca")
+    s.text(x0 + L * S / 2, y0 + L * S + 34, "print bed", 16, anchor="middle", color=MUTED)
+    s.text(x0 + L * S / 2, y0 - 12, "Top edge: like the 1-pip pieces, fine", 18, True, "middle", GOOD)
+    s.text(x0 + L * S / 2, y0 + L * S + 62, "Bottom edge: like the 1-pip pieces, fine", 18, True, "middle", GOOD)
+    y = y0 + L * S / 2
+    for x, anchor, name in ((x0 - 18, "end", "Left edge:"), (x0 + L * S + 18, "start", "Right edge:")):
+        for k, line in enumerate((name, "like the 2-pip", "pieces, gap")):
+            s.text(x, y - 20 + 24 * k, line, 18, True, anchor, BAD)
+    for k, (col, line) in enumerate(((GOOD, "Holes point up or down,"), (GOOD, "as in the 1-pip pieces"),
+                                     (BAD, "Holes point sideways,"), (BAD, "as in the 2-pip pieces"))):
+        yy = 165 + 26 * k + (14 if k > 1 else 0)
+        if k % 2 == 0:
+            s.rect(925, yy - 14, 16, 16, col)
+        s.text(952, yy, line, 17)
+    s.save(path)
+
+
 if __name__ == "__main__":
     out = Path(sys.argv[1])
-    for f in (space, pieces, section, tiles):
+    for f in (space, pieces, section, tiles, standing):
         f(out / f"{f.__name__}.svg")
