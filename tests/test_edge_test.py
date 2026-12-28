@@ -1,4 +1,4 @@
-"""Test pieces for the 6.8mm floor tile's joining edge (issue #109, decisions 143 and 144)."""
+"""Test pieces for the 6.8mm floor tile's joining edge (issue #109, decisions 143, 144 and 147)."""
 import numpy as np
 import pytest
 
@@ -24,10 +24,10 @@ def way_up(h):
     return {1: "face down", -1: "face up", 0: "on its side"}[round(h.pv[2])]
 
 
-def test_one_pair_per_way_of_printing(plate):
-    """A tile standing on its edge has joining edges at the bottom, top and sides."""
+def test_one_pair_per_kind_of_edge(plate):
+    """A tile printed standing up has joining edges at the bottom, top and sides (decision 147)."""
     assert sorted(way_up(h) for h in plate.pin_holes()) == \
-        ["face down", "face up", "flat", "flat", "on its side", "on its side"]
+        ["face down", "face up", "on its side", "on its side"]
 
 
 def test_holes_use_the_default_bump(plate):
@@ -45,13 +45,19 @@ def test_skin_is_1_6_above_and_below_the_hole(plate):
         assert not plate.mesh.contains(in_hole(h, empty)).any()
 
 
-def test_seam_groove_is_left_as_it_is(plate):
-    """Decision 143: the paving is unchanged, so half a groove runs over the hole's mouth."""
-    v = 0.5                                    # past the lead-in, on the groove's 45° flank
-    surface = TOP - CONST["OCT_GROOVE_D"] + v
+def test_groove_is_filled_over_the_pin(plate):
+    """Decision 147: MIN_FEATURE of plastic around the hole right up to its lead-in."""
+    far = CONST["PIN_HOLE_D"] / 2 + SKIN - 0.05
+    pts = [[far * np.cos(a), v, min(far * np.sin(a), TOP - 0.05)] for v in (CONST["PIN_LEAD"] + 0.05, 0.7, 1.0)
+           for a in np.linspace(0, 2 * np.pi, 48, endpoint=False)]
+    pts += [[0, 0.05, TOP - 0.05]]                                            # level with the octagon at the seam
     for h in plate.pin_holes():
-        assert plate.mesh.contains(in_hole(h, [[0, v, ROOF + 0.05], [0, v, surface - 0.05]])).all()
-        assert not plate.mesh.contains(in_hole(h, [[0, v, surface + 0.05]]))[0]
+        assert plate.mesh.contains(in_hole(h, pts)).all()
+
+
+def test_groove_stays_open_beside_the_fill(plate):
+    for h in plate.pin_holes():
+        assert not plate.mesh.contains(in_hole(h, [[u, 0.3, TOP - 0.3] for u in (-3.5, 3.5)])).any()
 
 
 def test_seated_pin_touches_nothing(plate):
