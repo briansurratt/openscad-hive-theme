@@ -103,24 +103,28 @@ class Rendered:
 _cache = {}
 
 
-def render(part):
-    if part in _cache:
-        return _cache[part]
+def render(part, **options):
+    """Render a catalogue part; options override constants, as in render(p, SPIKED_BLUNT_TOP=True)."""
+    defs = [f"{k}={str(v).lower()}" for k, v in sorted(options.items())]
+    name = "-".join([part, *defs])
+    if name in _cache:
+        return _cache[name]
     OUT.mkdir(exist_ok=True)
     local = ROOT / "local.scad"
     if not local.exists():
         local.write_text("// local overrides (git-ignored)\n")
-    stl = OUT / f"{part}.stl"
+    stl = OUT / f"{name}.stl"
     if stl.exists():
         stl.unlink()
     t0 = time.monotonic()
     proc = subprocess.run(
-        [OPENSCAD, "-o", str(stl), "-D", f'part="{part}"', str(ROOT / "catalogue.scad")],
+        [OPENSCAD, "-o", str(stl), "-D", f'part="{part}"',
+         *[a for d in defs for a in ("-D", d)], str(ROOT / "catalogue.scad")],
         capture_output=True, text=True, timeout=600,
     )
-    r = Rendered(part, stl, proc.stderr, time.monotonic() - t0, proc.returncode)
-    (OUT / f"{part}.log").write_text(proc.stderr)
-    _cache[part] = r
+    r = Rendered(name, stl, proc.stderr, time.monotonic() - t0, proc.returncode)
+    (OUT / f"{name}.log").write_text(proc.stderr)
+    _cache[name] = r
     return r
 
 
