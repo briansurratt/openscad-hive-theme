@@ -144,7 +144,7 @@ Sub-patterns come from the kit sheet. Each one sets its own extra depth (decisio
 | `ridged_texture` | Mostly flat wall: 8 bays per 6", 4 per 3", split by spikes 1/3 of the height at top and bottom, 2mm wide and 3mm proud at the edge, tapering to flush, with 3 half-size ridges (1mm wide, 1.5mm proud, 2/3 as long) in each bay; both heights (#18, decisions 110–117) |
 | `spiked` | Low facades only: 4 ribs per 3", made of tapered spikes that stand proud of a flare at the top and foot and meet at mid-height, with a smaller spike halfway between; scalloped edges, flat top; large spikes 6mm out at the top, foot 7.2mm; quarter-circle flare at the foot, shallow arc at the top; optional blunt top and foot edges, off by default (#19, decisions 118–126) |
 
-Hive shapes (pointed arch, flutes, spikes, ribs, inset panel) live in `hive/` as shape modules that don't know about the grid. They are the same primitives as in v1, §4.2.
+Hive shapes live in `hive/` as shape modules that don't know about the grid: paving, flutes and tapered spikes now (a fine rib is a half-size spike), and the pointed arch and inset panel with the facades that need them (#15, #17). They are the same primitives as in v1, §4.2.
 
 ### 5.5 Later families
 
@@ -195,7 +195,7 @@ Because the slot pitch is 3", full and half pieces can be mixed in a run and the
 hive-ramparts/
 ├── catalogue.scad              part= selector
 ├── core/   standard.scad  grid.scad  slot.scad  peg.scad  clip.scad
-├── hive/   arch.scad  flute.scad  spike.scad  rib.scad  panel.scad
+├── hive/   octagon_paving.scad  flute.scad  spike.scad  (later: arch.scad  panel.scad)
 ├── parts/  supports/  tiles/  facades/  test/
 ├── tests/  specs.yaml  test_geometry.py  test_assembly.py  checks.py  conftest.py
 ├── tools/  render_all.sh
