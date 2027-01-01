@@ -1,11 +1,8 @@
 # Preview views rendered by tools/render_previews.sh.
 # name | source (head or base) | scad file | -D defines (;-separated) | camera | extra flags
-# Issue #14: facade_tall_*_fluted (new parts: after + close-ups only).
-flute_tall_full_after | head | catalogue.scad | part="facade_tall_full_fluted" | 0,0,0,65,0,335,0 | --viewall --autocenter
-flute_tall_half_after | head | catalogue.scad | part="facade_tall_half_fluted" | 0,0,0,65,0,335,0 | --viewall --autocenter
-flute_back_after      | head | catalogue.scad | part="facade_tall_full_fluted" | 0,0,0,65,0,155,0 | --viewall --autocenter
-flute_in_run_after    | head | tools/preview_facade_fluted.scad | | 0,0,0,62,0,330,0 | --viewall --autocenter
-flute_head_closeup    | head | catalogue.scad | part="facade_tall_full_fluted" | 38,0,74,75,0,335,130 |
-flute_base_closeup    | head | catalogue.scad | part="facade_tall_full_fluted" | 38,0,12,60,0,335,130 |
-flute_joint_closeup   | head | tools/preview_facade_fluted.scad | | 152,-15,60,62,0,340,190 |
-flute_section_after   | head | tools/cutaway.scad | part="facade_tall_full_fluted"; cut_x=32 | 32,10.5,45,90,0,270,260 | --projection=o
+# Issue #20: hive/spike.scad on its test plate (new: after + close-ups only).
+spike_after         | head | catalogue.scad | part="spike_test" | 0,0,0,65,0,335,0 | --viewall --autocenter
+spike_front_after   | head | catalogue.scad | part="spike_test" | 0,0,0,90,0,0,0 | --viewall --autocenter --projection=o
+spike_foot_closeup  | head | catalogue.scad | part="spike_test" | 11,3,6,60,0,330,62 |
+spike_top_closeup   | head | catalogue.scad | part="spike_test" | 11,3,34,62,0,330,62 |
+spike_side_closeup  | head | catalogue.scad | part="spike_test" | 12,3,20,90,0,270,120 | --projection=o
