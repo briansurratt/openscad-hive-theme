@@ -142,3 +142,9 @@ facade_tall_half_fluted:
   slots: 6
   slot_kinds: {flat: 2, edge: 4}
   pitch_kinds: [flat]
+
+spike_test:
+  footprint: ["0.75*GRID + 2*3", "6 + 3"]
+  height: "FACADE_H(SUPPORT_H_LOW)"
+  slots: 0
+  max_volume_cm3: 8
