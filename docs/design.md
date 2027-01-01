@@ -195,7 +195,7 @@ Because the slot pitch is 3", full and half pieces can be mixed in a run and the
 hive-ramparts/
 ├── catalogue.scad              part= selector
 ├── core/   standard.scad  grid.scad  slot.scad  peg.scad  clip.scad
-├── hive/   octagon_paving.scad  flute.scad  spike.scad  (later: arch.scad  panel.scad)
+├── hive/   octagon_paving.scad  flute.scad  spike.scad  spiked_relief.scad  (later: arch.scad  panel.scad)
 ├── parts/  supports/  tiles/  facades/  test/
 ├── tests/  specs.yaml  test_geometry.py  test_assembly.py  checks.py  conftest.py
 ├── tools/  render_all.sh

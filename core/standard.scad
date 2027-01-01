@@ -80,5 +80,19 @@ FLUTE_BAND_H   = 5;             // cap and base band height, without the 45° ed
 FLUTE_FOOT     = 13;            // facade thickness at the ribs, tapered down to the table (decision 106)
 FLUTE_RELIEF   = FLUTE_RIB_D + FLUTE_STEP; // cap depth in front of the body (decision 32)
 
+// --- Spiked facade, low only (decisions 118-126) --------------------------------------
+SPIKED_BLUNT_TOP  = false;      // true: the top edge gets a 2mm blunt face (decision 124)
+SPIKED_BLUNT_FOOT = false;      // true: the foot edge gets a 2mm blunt face
+SPIKED_BLUNT_H = 2;             // height of a blunt face
+SPIKED_PITCH   = 0.75 * GRID;   // 19.05: 4 ribs per 3" (decision 121)
+SPIKED_W       = 2;             // spike width clear of the spurs, as in #18
+SPIKED_FLARE   = 3;             // top flare, in front of the body
+SPIKED_PROUD   = 3;             // large spike in front of the top flare; small ones half
+SPIKED_FOOT    = 1.2;           // the foot projects 20% farther than the top (decision 126)
+SPIKED_LEAN_TOP  = 38;          // top flare's lean at the edge: shallow arc, r = 14.2, 8.7 tall (decision 125)
+SPIKED_LEAN_FOOT = 90;          // foot flare: a quarter circle (decision 125)
+SPIKED_SPUR    = 11;            // the spikes widen into scallops over this distance from an edge
+SPIKED_RELIEF  = (SPIKED_FLARE + SPIKED_PROUD) * SPIKED_FOOT; // 7.2, foot depth in front of the body
+
 // Local overrides (git-ignored). Later assignments win, so this must stay last.
 include <../local.scad>

@@ -148,3 +148,18 @@ spike_test:
   height: "FACADE_H(SUPPORT_H_LOW)"
   slots: 0
   max_volume_cm3: 8
+
+# Spiked facades (issue #19, low only: decision 119): the plain body and slots, plus the foot's relief in front.
+facade_low_full_spiked:
+  footprint: ["MODULE", "FACADE_BODY + SPIKED_RELIEF"]
+  height: "FACADE_H(SUPPORT_H_LOW)"
+  slots: 6
+  slot_kinds: {flat: 2, edge: 4}
+  pitch_kinds: [flat]
+
+facade_low_half_spiked:
+  footprint: ["HALF", "FACADE_BODY + SPIKED_RELIEF"]
+  height: "FACADE_H(SUPPORT_H_LOW)"
+  slots: 5
+  slot_kinds: {flat: 1, edge: 4}
+  pitch_kinds: [flat]

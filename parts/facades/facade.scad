@@ -9,6 +9,7 @@ use <../../core/grid.scad>
 use <../../core/slot.scad>
 use <../supports/support.scad>
 use <../../hive/flute.scad>
+use <../../hive/spiked_relief.scad>
 
 // Slot negatives shared by every pattern: back slots (matching the support's front slots)
 // and on-edge end slots.
@@ -63,10 +64,25 @@ module fluted_wall(L, H) {
         [front(rib_t(H, 0) + FLUTE_STEP), 0]]);
 }
 
-module facade(L, h, pattern = "plain") {
+// Spiked (decisions 118-126; low facades only): ribs of large tapered spikes meeting at
+// mid-height, a small spike halfway between, all standing proud of a flare at the top and foot.
+module spiked_solid(L, h, blunt_top, blunt_foot) {
+    H = FACADE_H(h);
+    function edge(scale, lean, blunt) = spiked_edge(
+        SPIKED_FLARE * scale, lean,
+        [SPIKED_PROUD * scale, SPIKED_PROUD * scale / 2],
+        [H / 2, H * 2 / 9],                         // decisions 123, 126
+        SPIKED_SPUR, blunt ? SPIKED_BLUNT_H : 0);
+    spiked_wall(L, H, FACADE_BODY, SPIKED_PITCH, SPIKED_W,
+                top = edge(1, SPIKED_LEAN_TOP, blunt_top),
+                foot = edge(SPIKED_FOOT, SPIKED_LEAN_FOOT, blunt_foot));
+}
+
+module facade(L, h, pattern = "plain", blunt_top = SPIKED_BLUNT_TOP, blunt_foot = SPIKED_BLUNT_FOOT) {
     difference() {
         if (pattern == "plain") plain_solid(L, h);
         else if (pattern == "fluted") fluted_solid(L, h);
+        else if (pattern == "spiked") spiked_solid(L, h, blunt_top, blunt_foot);
         else assert(false, str("unknown facade pattern: ", pattern));
         facade_slots(L, h);
     }
@@ -79,3 +95,8 @@ module facade_low_half_plain()  facade(HALF, SUPPORT_H_LOW, "plain");
 
 module facade_tall_full_fluted() facade(MODULE, SUPPORT_H_TALL, "fluted");
 module facade_tall_half_fluted() facade(HALF, SUPPORT_H_TALL, "fluted");
+
+module facade_low_full_spiked(blunt_top = SPIKED_BLUNT_TOP, blunt_foot = SPIKED_BLUNT_FOOT)
+    facade(MODULE, SUPPORT_H_LOW, "spiked", blunt_top, blunt_foot);
+module facade_low_half_spiked(blunt_top = SPIKED_BLUNT_TOP, blunt_foot = SPIKED_BLUNT_FOOT)
+    facade(HALF, SUPPORT_H_LOW, "spiked", blunt_top, blunt_foot);

@@ -1,8 +1,14 @@
 # Preview views rendered by tools/render_previews.sh.
 # name | source (head or base) | scad file | -D defines (;-separated) | camera | extra flags
-# Issue #20: hive/spike.scad on its test plate (new: after + close-ups only).
-spike_after         | head | catalogue.scad | part="spike_test" | 0,0,0,65,0,335,0 | --viewall --autocenter
-spike_front_after   | head | catalogue.scad | part="spike_test" | 0,0,0,90,0,0,0 | --viewall --autocenter --projection=o
-spike_foot_closeup  | head | catalogue.scad | part="spike_test" | 11,3,6,60,0,330,62 |
-spike_top_closeup   | head | catalogue.scad | part="spike_test" | 11,3,34,62,0,330,62 |
-spike_side_closeup  | head | catalogue.scad | part="spike_test" | 12,3,20,90,0,270,120 | --projection=o
+# Issue #19: spiked low facades (new: after + close-ups only).
+spiked_full_after      | head | catalogue.scad | part="facade_low_full_spiked" | 0,0,0,65,0,335,0 | --viewall --autocenter
+spiked_half_after      | head | catalogue.scad | part="facade_low_half_spiked" | 0,0,0,65,0,335,0 | --viewall --autocenter
+spiked_half_blunt      | head | catalogue.scad | part="facade_low_half_spiked";SPIKED_BLUNT_TOP=true;SPIKED_BLUNT_FOOT=true | 0,0,0,65,0,335,0 | --viewall --autocenter
+spiked_front_after     | head | catalogue.scad | part="facade_low_half_spiked" | 0,0,0,90,0,0,0 | --viewall --autocenter --projection=o
+spiked_end_after       | head | catalogue.scad | part="facade_low_half_spiked" | 0,0,0,90,0,270,0 | --viewall --autocenter --projection=o
+spiked_back_after      | head | catalogue.scad | part="facade_low_half_spiked" | 0,0,0,65,0,155,0 | --viewall --autocenter
+spiked_top_closeup     | head | catalogue.scad | part="facade_low_half_spiked" | 29,3,32,100,0,330,95 |
+spiked_foot_closeup    | head | catalogue.scad | part="facade_low_half_spiked" | 29,3,6,55,0,330,95 |
+spiked_blunt_closeup   | head | catalogue.scad | part="facade_low_half_spiked";SPIKED_BLUNT_TOP=true;SPIKED_BLUNT_FOOT=true | 29,3,6,55,0,330,95 |
+spiked_joint_closeup   | head | tools/preview_facade_spiked.scad | | 152.4,-15,20,65,0,335,190 |
+spiked_in_run_after    | head | tools/preview_facade_spiked.scad | | 0,0,0,60,0,335,0 | --viewall --autocenter
