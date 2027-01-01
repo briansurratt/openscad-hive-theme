@@ -28,6 +28,8 @@ Parametric OpenSCAD terrain for **exterior** 28–32mm tabletop play, in the sty
 | `facade_low_half_plain` | 76.2 × 15 × 39.4 | ~44 cm³ | Low half length, printed upright; 1 back slot at 38.1 that matches `support_low_half` or either column of a full low support, 4 on-edge end slots at 10 and 29.4 |
 | `facade_tall_full_fluted` | 152.4 × 21 × 90.2 | — | Fluted, tall only (issue #14, decisions 104–106), printed upright; 8 pointed flutes between ribs under a 21mm cap band, tapering to 13mm at the foot (14.5mm at the base strip), same slots as the plain facade |
 | `facade_tall_half_fluted` | 76.2 × 21 × 90.2 | — | Half length, 4 flutes |
+| `facade_low_full_spiked` | 152.4 × 22.2 × 39.4 | — | Spiked, low only (issue #19, decisions 118–126), printed upright; 8 ribs of large tapered spikes with a small spike between each pair, proud of a flare at the top and foot, same slots as the plain facade |
+| `facade_low_half_spiked` | 76.2 × 22.2 × 39.4 | — | Half length, 4 ribs |
 
 Stacked heights: support 76.2, plus a 14mm tile, gives a walkway at 90.2mm. The facade top is flush with the walkway, also at 90.2mm (decision 90).
 
@@ -58,6 +60,12 @@ python -m pytest -v tests                 # renders and checks every part
 2. Join the two flat-slot coupons with a clip, then the two on-edge coupons. A clip should snap past the slot's detent and hold without forcing.
 3. Drop the hole coupon over the peg coupon.
 4. If something is too tight or too loose, copy `local.scad.example` to `local.scad` and adjust `FIT_CLEARANCE` (default 0.2). It sets the clip's and the peg hole's play; the slot keeps the reference shape.
+
+## Options
+
+`SPIKED_BLUNT_TOP` and `SPIKED_BLUNT_FOOT` (default `false`) give the spiked facades a 2mm blunt face at that edge instead of a sharp one: stronger and safer to handle, but less aggressive (decision 124). Set them in `local.scad`, or for one render:
+
+`openscad -o out/x.stl -D 'part="facade_low_full_spiked"' -D SPIKED_BLUNT_TOP=true catalogue.scad`
 
 ## Layout
 
